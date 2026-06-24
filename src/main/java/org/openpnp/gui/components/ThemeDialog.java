@@ -134,6 +134,6 @@ public class ThemeDialog {
         if (component == null) {
             return null;
         }
-        return component instanceof Window ? (Window) component : SwingUtilities.getWindowAncestor(component);
+        return component instanceof Window w ? w : SwingUtilities.getWindowAncestor(component);
     }
 }

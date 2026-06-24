@@ -98,8 +98,8 @@ public class JBindings {
             if (converter != null) {
                 wrappedBinding.setConverter(converter);
             }
-            if (target instanceof JComponent) {
-                componentBackgroundUpdater = new JComponentBackgroundUpdater((JComponent) target);
+            if (target instanceof JComponent component) {
+                componentBackgroundUpdater = new JComponentBackgroundUpdater(component);
                 wrappedBinding.addBindingListener(componentBackgroundUpdater);
             }
             if (listeners != null) {

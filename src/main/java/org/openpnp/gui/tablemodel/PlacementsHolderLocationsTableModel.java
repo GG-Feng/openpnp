@@ -354,8 +354,8 @@ public class PlacementsHolderLocationsTableModel extends AbstractObjectTableMode
     protected void fireTableCellDecendantsUpdated(int row, int column) {
         PlacementsHolderLocation<?> placementsHolderLocation = getPlacementsHolderLocation(row);
         int endRow = row;
-        if (placementsHolderLocation instanceof PanelLocation) {
-            List<PlacementsHolderLocation<?>> list = ((PanelLocation) placementsHolderLocation).
+        if (placementsHolderLocation instanceof PanelLocation location) {
+            List<PlacementsHolderLocation<?>> list = location.
                     getChildren();
             if (list.size() > 0) {
                 endRow = indexOf(list.get(list.size()-1));

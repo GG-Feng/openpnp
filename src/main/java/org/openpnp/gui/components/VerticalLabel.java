@@ -25,11 +25,13 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Insets;
+import java.io.Serial;
 
 import javax.swing.Icon;
 import javax.swing.JLabel;
 
 public class VerticalLabel extends JLabel {
+    @Serial
     private static final long serialVersionUID = -4519801790471870582L;
 
     public final static int ROTATE_RIGHT = 1;

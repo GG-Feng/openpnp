@@ -232,9 +232,9 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
             showLocations = true;
             viewingOption = ViewingOption.CHILDREN;
         }
-        else if (placementsHolderLocation instanceof PanelLocation) {
+        else if (placementsHolderLocation instanceof PanelLocation location) {
             if (!isJob) {
-                PanelLocation.setParentsOfAllDescendants((PanelLocation) placementsHolderLocation);
+                PanelLocation.setParentsOfAllDescendants(location);
             }
             placementsHolder = (Panel) placementsHolderLocation.getPlacementsHolder();
             showPlacements = false;
@@ -578,8 +578,8 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
                 regenerate();
             });
         }
-        else if ((evt.definition instanceof Board) && (placementsHolderLocation instanceof BoardLocation) &&
-                (placementsHolderLocation.getPlacementsHolder().getDefinition() == ((Board) evt.definition).getDefinition())) {
+        else if ((evt.definition instanceof Board board) && (placementsHolderLocation instanceof BoardLocation) &&
+                (placementsHolderLocation.getPlacementsHolder().getDefinition() == board.getDefinition())) {
             SwingUtilities.invokeLater(() -> {
                 regenerate();
             });
@@ -598,11 +598,11 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
         }
         this.placementsHolder = placementsHolder;
         this.selections = selections;
-        if (placementsHolder instanceof Board) {
-            placementsHolderLocation = new BoardLocation((Board) placementsHolder);
+        if (placementsHolder instanceof Board board) {
+            placementsHolderLocation = new BoardLocation(board);
         }
-        else if (placementsHolder instanceof Panel) {
-            placementsHolderLocation = new PanelLocation((Panel) placementsHolder);
+        else if (placementsHolder instanceof Panel panel) {
+            placementsHolderLocation = new PanelLocation(panel);
             if (!isJob) {
                 PanelLocation.setParentsOfAllDescendants((PanelLocation) placementsHolderLocation);
             }
@@ -859,8 +859,8 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
                 graphicsBounds.add(profile.getBounds2D());
             }
             List<Placement> placements = new ArrayList<>(placementsHolderLocation.getPlacementsHolder().getPlacements());
-            if ((atRoot || jobTopChild) && placementsHolderLocation instanceof PanelLocation) {
-                placements.addAll(((PanelLocation) placementsHolderLocation).getPanel().getPseudoPlacements()); 
+            if ((atRoot || jobTopChild) && placementsHolderLocation instanceof PanelLocation location) {
+                placements.addAll(location.getPanel().getPseudoPlacements()); 
             }
             for (Placement placement : placements) {
                 Location loc = Utils2D.calculateBoardPlacementLocation(placementsHolderLocation, placement).
@@ -894,8 +894,8 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
             }
             profileMap.put(new Area(profile), placementsHolderLocation);
         }
-        if ((atRoot || viewingOption != ViewingOption.CHILDREN) && placementsHolderLocation instanceof PanelLocation) {
-            for (PlacementsHolderLocation<?> child : ((PanelLocation) placementsHolderLocation).getChildren()) {
+        if ((atRoot || viewingOption != ViewingOption.CHILDREN) && placementsHolderLocation instanceof PanelLocation location1) {
+            for (PlacementsHolderLocation<?> child : location1.getChildren()) {
                 if (viewingOption == ViewingOption.SELECTED && selections.indexOf(child) < 0 && !(child instanceof PanelLocation)) {
                     continue;
                 }
@@ -938,8 +938,8 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
                         boolean atRoot = phl == this.placementsHolderLocation;
                         boolean jobTopChild = isJob && phl.getParent() == this.placementsHolderLocation;
 
-                        if ((atRoot || jobTopChild) && phl instanceof PanelLocation) {
-                            placements.addAll(((PanelLocation) phl).getPanel().getPseudoPlacements()); 
+                        if ((atRoot || jobTopChild) && phl instanceof PanelLocation location) {
+                            placements.addAll(location.getPanel().getPseudoPlacements()); 
                         }
                         for (Placement placement : placements) {
                             if ((viewFromTop && placement.getSide() == phl.getGlobalSide()) ||
@@ -1098,8 +1098,8 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
             List<Placement> placements = new ArrayList<>(placementsHolderLocation.getPlacementsHolder().getPlacements());
             boolean atRoot = placementsHolderLocation == this.placementsHolderLocation;
             boolean jobTopChild = isJob && placementsHolderLocation.getParent() == this.placementsHolderLocation;
-            if ((atRoot || jobTopChild) && placementsHolderLocation instanceof PanelLocation) {
-                placements.addAll(((PanelLocation) placementsHolderLocation).getPanel().getPseudoPlacements()); 
+            if ((atRoot || jobTopChild) && placementsHolderLocation instanceof PanelLocation location) {
+                placements.addAll(location.getPanel().getPseudoPlacements()); 
             }
             for (Placement placement : placements) {
                 if (placement.getType() == Placement.Type.Placement && 
@@ -1120,8 +1120,8 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
             List<Placement> placements = new ArrayList<>(placementsHolderLocation.getPlacementsHolder().getPlacements());
             boolean atRoot = placementsHolderLocation == this.placementsHolderLocation;
             boolean jobTopChild = isJob && placementsHolderLocation.getParent() == this.placementsHolderLocation;
-            if ((atRoot || jobTopChild) && placementsHolderLocation instanceof PanelLocation) {
-                placements.addAll(((PanelLocation) placementsHolderLocation).getPanel().getPseudoPlacements()); 
+            if ((atRoot || jobTopChild) && placementsHolderLocation instanceof PanelLocation location) {
+                placements.addAll(location.getPanel().getPseudoPlacements()); 
             }
             for (Placement placement : placements) {
                 if (placement.getType() == Placement.Type.Fiducial && 
@@ -1420,8 +1420,8 @@ public class PlacementsHolderLocationViewer extends JPanel implements PropertyCh
         }
         
         boolean enablable = isJob || ((uniqueId.equals("") && placement != null)) || //$NON-NLS-1$
-                (phl != null && placementsHolder instanceof Panel &&
-                ((Panel) placementsHolder).getChildren().contains(phl) && (placement == null)) ||
+                (phl != null && placementsHolder instanceof Panel p &&
+                p.getChildren().contains(phl) && (placement == null)) ||
                 ((phl == null) && (placement != null));
         
         if (placement != null) {

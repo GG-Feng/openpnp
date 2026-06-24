@@ -135,7 +135,7 @@ public class GcodeDriverSolutions implements Solutions.Subject {
         }
         else {
             // Conservative settings. 
-            if (gcodeDriver instanceof GcodeAsyncDriver) {
+            if (gcodeDriver instanceof GcodeAsyncDriver driver) {
                 Solutions.Issue issue = new Solutions.Issue(
                         gcodeDriver, 
                         "Use the GcodeDriver for simpler setup. Accept or Dismiss to continue.", 
@@ -159,7 +159,7 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     @Override
                     public void setState(Solutions.State state) throws Exception {
                         if (state == Solutions.State.Solved) {
-                            convertToPlain((GcodeAsyncDriver) gcodeDriver);
+                            convertToPlain(driver);
                         }
                         else if (getState() == Solutions.State.Solved) {
                             // Place the old one back (from the captured gcodeDriver).
@@ -412,9 +412,9 @@ public class GcodeDriverSolutions implements Solutions.Subject {
             }
 
             if (solutions.isTargeting(Milestone.Basics)) {
-                if (gcodeDriver instanceof GcodeAsyncDriver) {
-                    boolean locationConfirmation = ((GcodeAsyncDriver)gcodeDriver).isReportedLocationConfirmation();
-                    boolean confirmationFlowControl = ((GcodeAsyncDriver)gcodeDriver).isConfirmationFlowControl();
+                if (gcodeDriver instanceof GcodeAsyncDriver driver1) {
+                    boolean locationConfirmation = driver1.isReportedLocationConfirmation();
+                    boolean confirmationFlowControl = driver1.isConfirmationFlowControl();
                     boolean locationConfirmationRecommended = hasAxes && firmware!=FirmwareType.Marlin;
                     if (locationConfirmationRecommended != locationConfirmation) {
                         solutions.add(new Solutions.Issue(
@@ -432,7 +432,7 @@ public class GcodeDriverSolutions implements Solutions.Subject {
 
                             @Override
                             public void setState(Solutions.State state) throws Exception {
-                                ((GcodeAsyncDriver) gcodeDriver)
+                                driver1
                                 .setReportedLocationConfirmation(locationConfirmation ^ (state == Solutions.State.Solved));
                                 super.setState(state);
                             }
@@ -458,7 +458,7 @@ public class GcodeDriverSolutions implements Solutions.Subject {
 
                             @Override
                             public void setState(Solutions.State state) throws Exception {
-                                ((GcodeAsyncDriver) gcodeDriver)
+                                driver1
                                 .setConfirmationFlowControl(confirmationFlowControl ^ (state == Solutions.State.Solved));
                                 super.setState(state);
                             }
@@ -672,14 +672,14 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                     if (axis.getLetter().isEmpty()) {
                         lettersOk = false;
                     }
-                    else if (axis instanceof ReferenceControllerAxis) {
+                    else if (axis instanceof ReferenceControllerAxis controllerAxis) {
                         // Find the index of the axis.
                         int index = gcodeDriver.getReportedAxesLetters().indexOf(axis.getLetter());
                         if (firmwarePrimaryAxesCount != null 
                                 && firmwarePrimaryAxesCount > index) {
                             // Check rotation axes handled as primary have the linear switch set.
                             if (axis.isRotationalOnController()) {
-                                final boolean oldInvertLinearRotational = ((ReferenceControllerAxis) axis).isInvertLinearRotational();
+                                final boolean oldInvertLinearRotational = controllerAxis.isInvertLinearRotational();
                                 solutions.add(new Solutions.Issue(
                                         axis, 
                                         "Axis should be treated as a linear for detected firmware (all-primary axes mode).", 
@@ -689,7 +689,7 @@ public class GcodeDriverSolutions implements Solutions.Subject {
 
                                     @Override
                                     public void setState(Solutions.State state) throws Exception {
-                                        ((ReferenceControllerAxis) axis).setInvertLinearRotational(
+                                        controllerAxis.setInvertLinearRotational(
                                                 (state == Solutions.State.Solved) ^ oldInvertLinearRotational);
                                         super.setState(state);
                                     }
@@ -699,7 +699,7 @@ public class GcodeDriverSolutions implements Solutions.Subject {
                         else if("XYZABC".contains(axis.getLetter())) {
                             boolean rotational = "ABC".contains(axis.getLetter());
                             if (rotational ^ axis.isRotationalOnController()) {
-                                final boolean oldInvertLinearRotational = ((ReferenceControllerAxis) axis).isInvertLinearRotational();
+                                final boolean oldInvertLinearRotational = controllerAxis.isInvertLinearRotational();
                                 solutions.add(new Solutions.Issue(
                                         axis, 
                                         "Axis should be treated as "+(rotational ? "rotational" : "linear")+" according to its letter.", 
@@ -709,7 +709,7 @@ public class GcodeDriverSolutions implements Solutions.Subject {
 
                                     @Override
                                     public void setState(Solutions.State state) throws Exception {
-                                        ((ReferenceControllerAxis) axis).setInvertLinearRotational(
+                                        controllerAxis.setInvertLinearRotational(
                                                 (state == Solutions.State.Solved) ^ oldInvertLinearRotational);
                                         super.setState(state);
                                     }
@@ -1061,8 +1061,8 @@ public class GcodeDriverSolutions implements Solutions.Subject {
         int digits = 4;
         for (ControllerAxis axis : gcodeDriver.getAxes(machine)) {
             if (variable.equals(axis.getLetter())) {
-                if (axis instanceof ReferenceControllerAxis) {
-                    double res = ((ReferenceControllerAxis) axis).getResolution();
+                if (axis instanceof ReferenceControllerAxis controllerAxis) {
+                    double res = controllerAxis.getResolution();
                     digits = digitsToExpress(res);
                 }
             }

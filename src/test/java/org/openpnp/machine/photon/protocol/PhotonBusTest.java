@@ -35,7 +35,7 @@ public class PhotonBusTest {
             String commandString = invocation.getArgument(0);
             // Decode the packet
             Optional<Packet> optionalPacket = Packet.decode(commandString);
-            if(! optionalPacket.isPresent()) {
+            if(optionalPacket.isEmpty()) {
                 return null;
             }
 

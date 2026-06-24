@@ -693,7 +693,7 @@ public class ReferenceHeapFeederConfigurationWizard
             }
             boolean isUsed = false;
             for (Feeder tFeeder: Configuration.get().getMachine().getFeeders()) {
-                if (tFeeder != feeder && tFeeder instanceof ReferenceHeapFeeder && ((ReferenceHeapFeeder)tFeeder).getDropBox() == box) {
+                if (tFeeder != feeder && tFeeder instanceof ReferenceHeapFeeder heapFeeder && heapFeeder.getDropBox() == box) {
                     isUsed = true;
                 }
             }

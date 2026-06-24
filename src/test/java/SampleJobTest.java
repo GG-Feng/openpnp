@@ -168,10 +168,10 @@ public class SampleJobTest {
         NullDriver driver = (NullDriver) machine.getDefaultDriver();
         driver.setFeedRateMmPerMinute(0);
         for (Axis axis : machine.getAxes()) {
-            if (axis instanceof ReferenceControllerAxis) {
-                ((ReferenceControllerAxis) axis).setFeedratePerSecond(new Length(1000000, LengthUnit.Millimeters));
-                ((ReferenceControllerAxis) axis).setAccelerationPerSecond2(new Length(2000000, LengthUnit.Millimeters));
-                ((ReferenceControllerAxis) axis).setJerkPerSecond3(new Length(0, LengthUnit.Millimeters));
+            if (axis instanceof ReferenceControllerAxis controllerAxis) {
+                controllerAxis.setFeedratePerSecond(new Length(1000000, LengthUnit.Millimeters));
+                controllerAxis.setAccelerationPerSecond2(new Length(2000000, LengthUnit.Millimeters));
+                controllerAxis.setJerkPerSecond3(new Length(0, LengthUnit.Millimeters));
             }
         }
         SimulatedUpCamera camera = (SimulatedUpCamera) VisionUtils.getBottomVisionCamera();

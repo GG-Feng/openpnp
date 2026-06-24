@@ -871,12 +871,12 @@ public class PanelArrayBuilderDialog extends JDialog {
                             offset = offset.deriveLengths(columnSpacing.multiply(j).add(rowOffset),
                                     rowSpacing.multiply(i), null, null);
                             PlacementsHolderLocation<?> newChildLocation = null;
-                            if (rootChildLocation instanceof BoardLocation) {
-                                newChildLocation = new BoardLocation(new Board(((BoardLocation) rootChildLocation).getBoard()));
+                            if (rootChildLocation instanceof BoardLocation location1) {
+                                newChildLocation = new BoardLocation(new Board(location1.getBoard()));
                                 ((BoardLocation) newChildLocation).setDefinition((BoardLocation) newChildLocation);
                             }
-                            else if (rootChildLocation instanceof PanelLocation) {
-                                newChildLocation = new PanelLocation(new Panel(((PanelLocation) rootChildLocation).getPanel()));
+                            else if (rootChildLocation instanceof PanelLocation location) {
+                                newChildLocation = new PanelLocation(new Panel(location.getPanel()));
                                 ((PanelLocation) newChildLocation).setDefinition((PanelLocation) newChildLocation);
                             }
                             newChildLocation.setCheckFiducials(rootChildLocation.isCheckFiducials());
@@ -919,11 +919,11 @@ public class PanelArrayBuilderDialog extends JDialog {
                             loc = loc.add(center);
                             loc = loc.derive(null, null, null, rootChildLocation.getLocation().getRotation() + angleStep*j);
                             PlacementsHolderLocation<?> newChildLocation = null;
-                            if (rootChildLocation instanceof BoardLocation) {
-                                newChildLocation = new BoardLocation(new Board(((BoardLocation) rootChildLocation).getBoard()));
+                            if (rootChildLocation instanceof BoardLocation location3) {
+                                newChildLocation = new BoardLocation(new Board(location3.getBoard()));
                             }
-                            else if (rootChildLocation instanceof PanelLocation) {
-                                newChildLocation = new PanelLocation(new Panel(((PanelLocation) rootChildLocation).getPanel()));
+                            else if (rootChildLocation instanceof PanelLocation location2) {
+                                newChildLocation = new PanelLocation(new Panel(location2.getPanel()));
                             }
                             newChildLocation.setCheckFiducials(rootChildLocation.isCheckFiducials());
                             newChildLocation.setId(String.format("%s[%d,%d]", rootChildId, i+1, j+1)); //$NON-NLS-1$

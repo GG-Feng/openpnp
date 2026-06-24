@@ -483,8 +483,8 @@ public class PartsPanel extends JPanel implements WizardContainer {
         }
         
         for (Component comp : tabbedPane.getComponents()) {
-            if (comp instanceof AbstractConfigurationWizard) {
-                ((AbstractConfigurationWizard) comp).dispose();
+            if (comp instanceof AbstractConfigurationWizard wizard) {
+                wizard.dispose();
             }
         }
         tabbedPane.removeAll();

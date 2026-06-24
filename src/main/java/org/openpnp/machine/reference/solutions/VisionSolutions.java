@@ -230,8 +230,7 @@ public class VisionSolutions implements Solutions.Subject {
         }
         if (solutions.isTargeting(Milestone.Vision)) {
             for (Head h : machine.getHeads()) {
-                if (h instanceof ReferenceHead) {
-                    ReferenceHead head = (ReferenceHead) h;
+                if (h instanceof ReferenceHead head) {
                     ReferenceCamera defaultCamera = null;
                     try {
                         if (head.getDefaultCamera() instanceof ReferenceCamera) {
@@ -249,13 +248,13 @@ public class VisionSolutions implements Solutions.Subject {
                     }
                     if (defaultCamera != null) {
                         for (Camera camera : head.getCameras()) {
-                            if (camera instanceof ReferenceCamera) {
-                                perDownLookingCameraSolutions(solutions, head, defaultCamera, defaultNozzle, (ReferenceCamera) camera);
+                            if (camera instanceof ReferenceCamera referenceCamera) {
+                                perDownLookingCameraSolutions(solutions, head, defaultCamera, defaultNozzle, referenceCamera);
                             }
                         }
                         for (Nozzle nozzle : head.getNozzles()) {
-                            if (nozzle instanceof ReferenceNozzle) {
-                                perNozzleSolutions(solutions, head, defaultCamera, defaultNozzle, (ReferenceNozzle) nozzle);
+                            if (nozzle instanceof ReferenceNozzle referenceNozzle) {
+                                perNozzleSolutions(solutions, head, defaultCamera, defaultNozzle, referenceNozzle);
                             }
                         }
                         perHeadSolutions(solutions, head, defaultCamera);
@@ -269,8 +268,8 @@ public class VisionSolutions implements Solutions.Subject {
             try {
                 defaultCamera = VisionUtils.getBottomVisionCamera();
                 Head head = machine.getDefaultHead();
-                if (head instanceof ReferenceHead) {
-                    defaultHead = (ReferenceHead) head;
+                if (head instanceof ReferenceHead referenceHead) {
+                    defaultHead = referenceHead;
                 }
                 if (head.getDefaultNozzle() instanceof ReferenceNozzle) {
                     defaultNozzle = (ReferenceNozzle) head.getDefaultNozzle();
@@ -280,8 +279,8 @@ public class VisionSolutions implements Solutions.Subject {
             }
             if (defaultHead != null && defaultCamera != null && defaultNozzle  != null) {
                 for (Camera camera : machine.getCameras()) {
-                    if (camera instanceof ReferenceCamera) {
-                        perUpLookingCameraSolutions(solutions, defaultHead, defaultCamera, defaultNozzle, (ReferenceCamera) camera);
+                    if (camera instanceof ReferenceCamera referenceCamera1) {
+                        perUpLookingCameraSolutions(solutions, defaultHead, defaultCamera, defaultNozzle, referenceCamera1);
                     }
                 }
             }
@@ -1470,8 +1469,8 @@ public class VisionSolutions implements Solutions.Subject {
                 int da = 360/zeroKnowledgeRunoutCompensationShots;
                 int angle0 = 0;
                 int angle1 = 360-da;
-                if (movable instanceof Nozzle
-                        && ((Nozzle) movable).getRotationMode() == RotationMode.LimitedArticulation) {
+                if (movable instanceof Nozzle nozzle
+                        && nozzle.getRotationMode() == RotationMode.LimitedArticulation) {
                     // Make sure it is compliant.
                     zeroKnowledgeRunoutCompensationShots = Math.min(zeroKnowledgeRunoutCompensationShots, 2);
                     da = 360/zeroKnowledgeRunoutCompensationShots;
@@ -1479,7 +1478,7 @@ public class VisionSolutions implements Solutions.Subject {
                     angle1 = 360-da;
                     Location l0 = l.derive(new Location(l.getUnits(), 0, 0, 0, angle0), false, false, false, true);
                     Location l1 = l.derive(new Location(l.getUnits(), 0, 0, 0, angle1), false, false, false, true);
-                    ((Nozzle) movable).prepareForPickAndPlaceArticulation(l0, l1);
+                    nozzle.prepareForPickAndPlaceArticulation(l0, l1);
                 }
                 for (int angle = angle0; angle <= angle1; angle += da) {
                     l = l.derive(new Location(l.getUnits(), 0, 0, 0, angle), false, false, false, true);

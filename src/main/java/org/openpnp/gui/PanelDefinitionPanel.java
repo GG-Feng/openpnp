@@ -867,8 +867,8 @@ public class PanelDefinitionPanel extends JPanel implements PropertyChangeListen
             throw new Exception(Translations.getString("PanelDefinition.Children.Add.CircularReferenceError")); //$NON-NLS-1$
         }
         for (PlacementsHolderLocation<?> child : decendant.getChildren()) {
-            if (child instanceof PanelLocation) {
-                verifyNoCircularReferences(root, (PanelLocation) child);
+            if (child instanceof PanelLocation location) {
+                verifyNoCircularReferences(root, location);
             }
         }
     }

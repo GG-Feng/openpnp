@@ -35,6 +35,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
@@ -451,12 +452,12 @@ public abstract class CalibrateCameraProcess {
         centralLocation = movable.getLocation().convertToUnits(LengthUnit.Millimeters).
                 derive(null, null, movableZ, 0.0);
         try {
-            if (movable instanceof Nozzle
-                    && ((Nozzle) movable).getRotationMode() == RotationMode.LimitedArticulation
+            if (movable instanceof Nozzle nozzle1
+                    && nozzle1.getRotationMode() == RotationMode.LimitedArticulation
                     && angleIncrement < 360) {
                 // Make sure it is compliant with limited articulation.
                 Location l1 = centralLocation.derive(null, null, null, (double) angleIncrement);
-                ((Nozzle) movable).prepareForPickAndPlaceArticulation(centralLocation, l1);
+                nozzle1.prepareForPickAndPlaceArticulation(centralLocation, l1);
             } 
         }
         catch (Exception e) {
@@ -585,7 +586,7 @@ public abstract class CalibrateCameraProcess {
                     double scaling = advCal.getTestPatternFillFraction()*
                             Math.min(coverageX / (2*Math.abs(unitVector[0])),
                                     coverageY / (2*Math.abs(unitVector[1])));
-                    double r0 = 3 + Math.random()*5;
+                    double r0 = 3 + ThreadLocalRandom.current().nextDouble()*5;
                     Location startLocation = centralLocation.derive(null, null, movable.getLocation().getLengthZ().
                             convertToUnits(LengthUnit.Millimeters).getValue(), 
                             movable.getLocation().getRotation()).subtract(new Location(LengthUnit.Millimeters,

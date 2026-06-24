@@ -72,8 +72,8 @@ public class CameraSolutions implements Solutions.Subject  {
     @Override
     public void findIssues(Solutions solutions) {
         if (solutions.isTargeting(Milestone.Connect)) {
-            if (camera instanceof OpenPnpCaptureCamera
-                && ((OpenPnpCaptureCamera) camera).getDevice() == null) {
+            if (camera instanceof OpenPnpCaptureCamera captureCamera
+                && captureCamera.getDevice() == null) {
                 solutions.add(new Solutions.PlainIssue(
                         camera, 
                         Translations.getString("CameraSolutions.Connect.Issue"),  //$NON-NLS-1$
@@ -85,8 +85,8 @@ public class CameraSolutions implements Solutions.Subject  {
         if (solutions.isTargeting(Milestone.Basics)) {
             ActuatorSolutions.findActuateIssues(solutions, camera, camera.getLightActuator(), "camera light",
                 "https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration%3A-Camera-Lighting");
-            if (camera instanceof SwitcherCamera) {
-                ActuatorSolutions.findActuateIssues(solutions, camera, ((SwitcherCamera)camera).getActuator(), "camera switcher",
+            if (camera instanceof SwitcherCamera switcherCamera) {
+                ActuatorSolutions.findActuateIssues(solutions, camera, switcherCamera.getActuator(), "camera switcher",
                     "https://github.com/openpnp/openpnp/wiki/SwitcherCamera#configuration");
             }
         }
@@ -161,9 +161,9 @@ public class CameraSolutions implements Solutions.Subject  {
                 }
             }
             Machine machine = Configuration.get().getMachine();
-            if (machine instanceof ReferenceMachine 
+            if (machine instanceof ReferenceMachine referenceMachine 
                     && (camera.getHead() == null || camera.getHead() instanceof ReferenceHead)) {
-                VisionSolutions visionSolutions = ((ReferenceMachine)machine).getVisionSolutions();
+                VisionSolutions visionSolutions = referenceMachine.getVisionSolutions();
                 ReferenceHead head = (ReferenceHead) camera.getHead();
                 if ((head == null || visionSolutions.isSolvedPrimaryXY(head)) 
                         && camera.getUnitsPerPixelPrimary().isInitialized()) {
@@ -238,7 +238,7 @@ public class CameraSolutions implements Solutions.Subject  {
                                     final State oldState = getState();
                                     UiUtils.submitUiMachineTask(
                                             () -> {
-                                                calibrateCameraSettling(this, (ReferenceMachine) machine, movable, location);
+                                                calibrateCameraSettling(this, referenceMachine, movable, location);
                                                 return true;
                                             },
                                             (result) -> {
@@ -260,8 +260,7 @@ public class CameraSolutions implements Solutions.Subject  {
                 }
             }
             boolean propertiesOK = true;
-            if (camera instanceof OpenPnpCaptureCamera) {
-                OpenPnpCaptureCamera pnpCamera = (OpenPnpCaptureCamera) camera;
+            if (camera instanceof OpenPnpCaptureCamera pnpCamera) {
                 // Some properties just need to be set to best values.
                 propertiesOK = addCapturePropertyValueSolution(solutions, 
                         "brightness", pnpCamera.getBrightness(), 
@@ -629,9 +628,9 @@ public class CameraSolutions implements Solutions.Subject  {
                     cameraHead.removeCamera(replaced);
                 }
                 MainFrame.get().getCameraViews().removeCamera(replaced);
-                if (replaced instanceof AutoCloseable) {
+                if (replaced instanceof AutoCloseable closeable) {
                     try {
-                        ((AutoCloseable) replaced).close();
+                        closeable.close();
                     }
                     catch (Exception e) {
                         Logger.warn(e);
@@ -659,8 +658,8 @@ public class CameraSolutions implements Solutions.Subject  {
                     cameraHead.permutateCamera(camera, -1);
                 }
             }
-            if (camera instanceof AbstractBroadcastingCamera) {
-                ((AbstractBroadcastingCamera) camera).reinitialize();
+            if (camera instanceof AbstractBroadcastingCamera broadcastingCamera) {
+                broadcastingCamera.reinitialize();
             }
             MainFrame.get().getCameraViews().addCamera(camera);
         });

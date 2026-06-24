@@ -418,8 +418,9 @@ public class GcodeDriverGcodes extends AbstractConfigurationWizard {
         public void actionPerformed(ActionEvent arg0) {
             try {
                 int ret = JOptionPane.showConfirmDialog(getTopLevelAncestor(),
-                        "This will delete all your Gcode and reset it to minimal defaults.\n"
-                        + "Are you absolutely sure?", 
+                        """
+                        This will delete all your Gcode and reset it to minimal defaults.
+                        Are you absolutely sure?""", 
                         "Reset to defaults",
                         JOptionPane.YES_NO_OPTION,
                         JOptionPane.WARNING_MESSAGE);

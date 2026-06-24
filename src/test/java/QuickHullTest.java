@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.junit.jupiter.api.Test;
 import org.openpnp.model.Abstract2DLocatable.Side;
@@ -16,7 +17,7 @@ import org.pmw.tinylog.Logger;
 
 public class QuickHullTest {
     public static Placement randomPlacement() {
-        Placement placement = new Placement("" + Math.random());
+        Placement placement = new Placement("" + ThreadLocalRandom.current().nextDouble());
         placement.setLocation(randomLocation());
         return placement;
     }
@@ -29,12 +30,12 @@ public class QuickHullTest {
     }
 
     public static Side randomSide() {
-        return Math.random() > 0.5d ? Side.Bottom : Side.Top;
+        return ThreadLocalRandom.current().nextDouble() > 0.5d ? Side.Bottom : Side.Top;
     }
 
     public static Location randomLocation() {
-        return new Location(LengthUnit.Millimeters, Math.random() * 100, Math.random() * 100, 0,
-                Math.random() * 720 - 360);
+        return new Location(LengthUnit.Millimeters, ThreadLocalRandom.current().nextDouble() * 100, ThreadLocalRandom.current().nextDouble() * 100, 0,
+                ThreadLocalRandom.current().nextDouble() * 720 - 360);
     }
 
     public static void checkNormalized(Location loc, Location tst) throws Exception {
@@ -76,8 +77,8 @@ public class QuickHullTest {
     public void testQuickHull() throws Exception {
         List<Point> randomPoints = new ArrayList<>();
         for (int i=0; i<100000; i++) {
-            double r = 100*Math.sqrt(-2*Math.log(Math.random()));
-            double a = 2*Math.PI*Math.random();
+            double r = 100*Math.sqrt(-2*Math.log(ThreadLocalRandom.current().nextDouble()));
+            double a = 2*Math.PI*ThreadLocalRandom.current().nextDouble();
             randomPoints.add(new Point(r*Math.cos(a), r*Math.sin(a)));
         }
         

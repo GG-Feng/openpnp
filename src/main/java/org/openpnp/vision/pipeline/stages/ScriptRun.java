@@ -61,8 +61,8 @@ public class ScriptRun extends CvStage {
 
         try (FileReader reader = new FileReader(file)) {
             Object result = engine.eval(reader);
-            if (result instanceof Result) {
-                return (Result) result;
+            if (result instanceof Result result1) {
+                return result1;
             }
             return null;
         }

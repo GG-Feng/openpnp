@@ -277,7 +277,7 @@ public class PipelinePanel extends JPanel {
                 return;
             }
             try {
-                CvStage stage = stageClass.newInstance();
+                CvStage stage = stageClass.getDeclaredConstructor().newInstance();
                 editor.getPipeline().add(stage);
                 stagesTableModel.refresh();
                 Helpers.selectLastTableRow(stagesTable);

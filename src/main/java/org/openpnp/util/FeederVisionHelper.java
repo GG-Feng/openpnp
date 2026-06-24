@@ -481,8 +481,8 @@ public class FeederVisionHelper {
                 // Convert eligible results into circles
                 List<CvStage.Result.Circle> results = new ArrayList<>();;
                 for (Object result : resultsList) {
-                    if ((result) instanceof Result.Circle) {
-                        Result.Circle circle = ((Result.Circle) result);
+                    if ((result) instanceof Result.Circle circle1) {
+                        Result.Circle circle = circle1;
                         if (Math.abs(circle.diameter*mmScale.getX() - sprocketHoleDiameterMm) < sprocketHoleToleranceMm) {
                             results.add(circle);
                         }
@@ -491,8 +491,8 @@ public class FeederVisionHelper {
                                     + "allowed tolerance is ±"+sprocketHoleToleranceMm+"mm");
                         }
                     }
-                    else if ((result) instanceof RotatedRect) {
-                        RotatedRect rect = ((RotatedRect) result);
+                    else if ((result) instanceof RotatedRect rotatedRect) {
+                        RotatedRect rect = rotatedRect;
                         double diameter = (rect.size.width+rect.size.height)/2.0;
                         if (Math.abs(rect.size.width*mmScale.getX() - sprocketHoleDiameterMm) < sprocketHoleToleranceMm
                                 && Math.abs(rect.size.height*mmScale.getX() - sprocketHoleDiameterMm) < sprocketHoleToleranceMm) {
@@ -504,8 +504,8 @@ public class FeederVisionHelper {
                                             + "allowed tolerance is ±"+sprocketHoleToleranceMm+"mm");
                         }
                     }
-                    else if ((result) instanceof KeyPoint) {
-                        KeyPoint keyPoint = ((KeyPoint) result);
+                    else if ((result) instanceof KeyPoint point) {
+                        KeyPoint keyPoint = point;
                         results.add(new Result.Circle(keyPoint.pt.x, keyPoint.pt.y, sprocketHoleDiameterPx));
                     }
                 }

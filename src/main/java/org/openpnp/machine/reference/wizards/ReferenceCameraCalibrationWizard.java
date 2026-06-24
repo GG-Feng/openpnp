@@ -176,9 +176,9 @@ public class ReferenceCameraCalibrationWizard extends AbstractConfigurationWizar
         primaryDiameter = Double.NaN;
         secondaryDiameter = Double.NaN;
         if (isMovable) {
-            if (referenceCamera instanceof ImageCamera) {
-                primaryLocation = ((ImageCamera) referenceCamera).getPrimaryFiducial();
-                secondaryLocation = ((ImageCamera) referenceCamera).getSecondaryFiducial();
+            if (referenceCamera instanceof ImageCamera camera) {
+                primaryLocation = camera.getPrimaryFiducial();
+                secondaryLocation = camera.getSecondaryFiducial();
             }
             else {
                 primaryLocation = referenceHead.getCalibrationPrimaryFiducialLocation();
@@ -807,10 +807,10 @@ public class ReferenceCameraCalibrationWizard extends AbstractConfigurationWizar
         DoubleConverter doubleConverter = new DoubleConverter("%.3f");
         
         if (isMovable) {
-            if (referenceCamera instanceof ImageCamera) {
-                bind(UpdateStrategy.READ, (ImageCamera) referenceCamera, "primaryFiducial",
+            if (referenceCamera instanceof ImageCamera camera) {
+                bind(UpdateStrategy.READ, camera, "primaryFiducial",
                         advCal, "primaryLocation" );
-                bind(UpdateStrategy.READ, (ImageCamera) referenceCamera, "secondaryFiducial",
+                bind(UpdateStrategy.READ, camera, "secondaryFiducial",
                         advCal, "secondaryLocation" );
             }
             else {

@@ -58,7 +58,7 @@ public class CamerasPropertySheetHolder extends SimplePropertySheetHolder {
                 return;
             }
             try {
-                Camera camera = cameraClass.newInstance();
+                Camera camera = cameraClass.getDeclaredConstructor().newInstance();
 
                 if (camera.getUnitsPerPixel() == null) {
                     camera.setUnitsPerPixel(new Location(Configuration.get().getSystemUnits()));

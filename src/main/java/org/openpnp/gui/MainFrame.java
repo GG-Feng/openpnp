@@ -573,12 +573,12 @@ public class MainFrame extends JFrame {
         Toolkit.getDefaultToolkit().getSystemEventQueue().push(new EventQueue() {
             @Override
             protected void dispatchEvent(AWTEvent event) {
-                if (event instanceof KeyEvent) {
+                if (event instanceof KeyEvent keyEvent) {
                     // Skip hotkey processing if a text input component has focus.
                     // This prevents accidental machine motion when editing text
                     // (e.g., using Ctrl+Shift+Arrow to select words).
                     if (!UiUtils.isTextInputFocused()) {
-                        KeyStroke ks = KeyStroke.getKeyStrokeForEvent((KeyEvent) event);
+                        KeyStroke ks = KeyStroke.getKeyStrokeForEvent(keyEvent);
                         Action action = hotkeyActionMap.get(ks);
                         if (action != null && action.isEnabled()) {
                             action.actionPerformed(null);

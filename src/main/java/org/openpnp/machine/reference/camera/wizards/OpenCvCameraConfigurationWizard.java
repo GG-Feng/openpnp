@@ -90,7 +90,7 @@ public class OpenCvCameraConfigurationWizard extends AbstractConfigurationWizard
 
         comboBoxDeviceIndex = new JComboBox();
         for (int i = 0; i < 10; i++) {
-            comboBoxDeviceIndex.addItem(new Integer(i));
+            comboBoxDeviceIndex.addItem(Integer.valueOf(i));
         }
         panelGeneral.add(comboBoxDeviceIndex, "4, 2, left, default");
 

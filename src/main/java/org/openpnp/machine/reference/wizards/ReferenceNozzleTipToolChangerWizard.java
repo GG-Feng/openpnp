@@ -867,8 +867,8 @@ public class ReferenceNozzleTipToolChangerWizard extends AbstractConfigurationWi
             applyAction.actionPerformed(e);
             UiUtils.submitUiMachineTask(() -> {
                 ReferenceNozzle nozzle = ReferenceNozzleTipCalibrationWizard.getUiCalibrationNozzle(nozzleTip);
-                if (nozzle instanceof ContactProbeNozzle) {
-                    ((ContactProbeNozzle) nozzle).calibrateZ(nozzleTip);
+                if (nozzle instanceof ContactProbeNozzle probeNozzle) {
+                    probeNozzle.calibrateZ(nozzleTip);
                     nozzle.moveToSafeZ();
                 }
                 else {
@@ -890,8 +890,8 @@ public class ReferenceNozzleTipToolChangerWizard extends AbstractConfigurationWi
             applyAction.actionPerformed(e);
             UiUtils.submitUiMachineTask(() -> {
                 ReferenceNozzle nozzle = ReferenceNozzleTipCalibrationWizard.getUiCalibrationNozzle(nozzleTip);
-                if (nozzle instanceof ContactProbeNozzle) {
-                    ((ContactProbeNozzle) nozzle).resetZCalibration();
+                if (nozzle instanceof ContactProbeNozzle probeNozzle) {
+                    probeNozzle.resetZCalibration();
                 }
                 else {
                     throw new Exception("Nozzle "+nozzle.getName()+" is no ContactProbeNozzle.");
@@ -935,8 +935,8 @@ public class ReferenceNozzleTipToolChangerWizard extends AbstractConfigurationWi
             UiUtils.messageBoxOnException(() -> {
                 for (NozzleTip nt : Configuration.get().getMachine().getNozzleTips()) {
                     if (nt != nozzleTip 
-                            && nt instanceof ReferenceNozzleTip) {
-                        ((ReferenceNozzleTip) nt).assignNozzleTipChangerSettings(nozzleTip, 
+                            && nt instanceof ReferenceNozzleTip tip) {
+                        tip.assignNozzleTipChangerSettings(nozzleTip, 
                                 cloneLocations.isSelected(), cloneZCalibration.isSelected(), cloneVisionCalibration.isSelected());
                     }
                 }

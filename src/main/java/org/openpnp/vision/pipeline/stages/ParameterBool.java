@@ -61,8 +61,8 @@ public class ParameterBool extends CvAbstractScalarParameterStage {
 
     @Override
     public Object appliedValue(CvPipeline pipeline, Object value) {
-        if (value instanceof Boolean) {
-            return (boolean)value;
+        if (value instanceof Boolean boolean1) {
+            return boolean1;
         }
         return defaultValue; 
     }
@@ -85,8 +85,8 @@ public class ParameterBool extends CvAbstractScalarParameterStage {
     @Override
     public int convertToScalar(Object value) {
         boolean val = defaultValue;
-        if (value instanceof Boolean) {
-            val = isInvert() ^ (boolean)value;
+        if (value instanceof Boolean boolean1) {
+            val = isInvert() ^ boolean1;
         }
         return super.convertToScalar(val ? maximumScalar() : minimumScalar());
     }

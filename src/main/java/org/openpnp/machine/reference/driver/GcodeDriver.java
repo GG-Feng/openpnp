@@ -986,9 +986,9 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
                 }
                 command = substituteVariable(command, variable+"Decreasing", direction < 0 ? true : null);
                 command = substituteVariable(command, variable+"Increasing", direction > 0 ? true : null);
-                if (isSupportingPreMove() && axis instanceof ReferenceControllerAxis) {
+                if (isSupportingPreMove() && axis instanceof ReferenceControllerAxis controllerAxis) {
                     // Check for a pre-move command.
-                    String preMoveCommand = ((ReferenceControllerAxis) axis).getPreMoveCommand();
+                    String preMoveCommand = controllerAxis.getPreMoveCommand();
                     if (preMoveCommand != null && !preMoveCommand.isEmpty()) {
                         preMoveCommand = substituteVariable(preMoveCommand, "Coordinate", previousCoordinate);
                         sendGcode(preMoveCommand);
@@ -1088,8 +1088,8 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
 
         command = substituteVariable(command, "Id", actuator.getId());
         command = substituteVariable(command, "Name", actuator.getName());
-        if (actuator instanceof ReferenceActuator) {
-            command = substituteVariable(command, "Index", ((ReferenceActuator)actuator).getIndex());
+        if (actuator instanceof ReferenceActuator referenceActuator) {
+            command = substituteVariable(command, "Index", referenceActuator.getIndex());
         }
         command = substituteVariable(command, "BooleanValue", on);
         sendGcode(command);
@@ -1101,8 +1101,8 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
         String command = getCommand(actuator, CommandType.ACTUATE_DOUBLE_COMMAND);
         command = substituteVariable(command, "Id", actuator.getId());
         command = substituteVariable(command, "Name", actuator.getName());
-        if (actuator instanceof ReferenceActuator) {
-            command = substituteVariable(command, "Index", ((ReferenceActuator)actuator).getIndex());
+        if (actuator instanceof ReferenceActuator referenceActuator) {
+            command = substituteVariable(command, "Index", referenceActuator.getIndex());
         }
         command = substituteVariable(command, "DoubleValue", value);
         command = substituteVariable(command, "IntegerValue", (int) value);
@@ -1115,8 +1115,8 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
         String command = getCommand(actuator, CommandType.ACTUATE_STRING_COMMAND);
         command = substituteVariable(command, "Id", actuator.getId());
         command = substituteVariable(command, "Name", actuator.getName());
-        if (actuator instanceof ReferenceActuator) {
-            command = substituteVariable(command, "Index", ((ReferenceActuator)actuator).getIndex());
+        if (actuator instanceof ReferenceActuator referenceActuator) {
+            command = substituteVariable(command, "Index", referenceActuator.getIndex());
         }
         command = substituteVariable(command, "StringValue", value);
         sendGcode(command);
@@ -1134,12 +1134,11 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
         if (command != null && regex != null) {
             command = substituteVariable(command, "Id", actuator.getId());
             command = substituteVariable(command, "Name", actuator.getName());
-            if (actuator instanceof ReferenceActuator) {
-                command = substituteVariable(command, "Index", ((ReferenceActuator)actuator).getIndex());
+            if (actuator instanceof ReferenceActuator referenceActuator) {
+                command = substituteVariable(command, "Index", referenceActuator.getIndex());
             }
             if (parameter != null) {
-                if (parameter instanceof Double) { // Backwards compatibility
-                    Double doubleParameter = (Double) parameter;
+                if (parameter instanceof Double doubleParameter) {
                     command = substituteVariable(command, "DoubleValue", doubleParameter);
                     command = substituteVariable(command, "IntegerValue", (int) doubleParameter.doubleValue());
                 }
@@ -2069,15 +2068,15 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
     @Deprecated
     protected AbstractTransformedAxis migrateAxis(ReferenceMachine machine, ReferenceControllerAxis inputAxis, AxisTransform legacyAxis)
             throws Exception {
-        if (legacyAxis instanceof CamTransform) {
+        if (legacyAxis instanceof CamTransform transform1) {
             // Create the counter-clockwise  ...
             ReferenceCamCounterClockwiseAxis axisMaster = new ReferenceCamCounterClockwiseAxis();
             axisMaster.setName(inputAxis.getName()+"-cam-counter-clockwise");
             axisMaster.setType(inputAxis.getType());
             axisMaster.setInputAxis(inputAxis);
-            axisMaster.setCamRadius(new Length(((CamTransform) legacyAxis).camRadius, getUnits()));
-            axisMaster.setCamWheelRadius(new Length(((CamTransform) legacyAxis).camWheelRadius, getUnits()));
-            axisMaster.setCamWheelGap(new Length(((CamTransform) legacyAxis).camWheelGap, getUnits()));
+            axisMaster.setCamRadius(new Length(transform1.camRadius, getUnits()));
+            axisMaster.setCamWheelRadius(new Length(transform1.camWheelRadius, getUnits()));
+            axisMaster.setCamWheelGap(new Length(transform1.camWheelGap, getUnits()));
             machine.addAxis(axisMaster);
             // ... and the clockwise axis.
             ReferenceCamClockwiseAxis axisSlave = new ReferenceCamClockwiseAxis();
@@ -2100,14 +2099,14 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
             machine.addAxis(axisTransform);
             return axisTransform;
         }
-        else if (legacyAxis instanceof ScalingTransform) {
+        else if (legacyAxis instanceof ScalingTransform transform) {
             ReferenceMappedAxis axisTransform = new ReferenceMappedAxis();
             axisTransform.setName(inputAxis.getName()+"-scaled");
             axisTransform.setType(inputAxis.getType());
             axisTransform.setInputAxis(inputAxis);
             axisTransform.setMapInput0(new Length(0.0, getUnits()));
             axisTransform.setMapOutput0(new Length(0.0, getUnits()));
-            axisTransform.setMapInput1(new Length(((ScalingTransform) legacyAxis).scaleFactor, getUnits()));
+            axisTransform.setMapInput1(new Length(transform.scaleFactor, getUnits()));
             axisTransform.setMapOutput1(new Length(1.0, getUnits()));
             machine.addAxis(axisTransform);
             return axisTransform;
@@ -2122,7 +2121,7 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
     @Override
     public void migrateDriver(Machine machine) throws Exception {
         machine.addDriver(this);
-        if (machine instanceof ReferenceMachine) {
+        if (machine instanceof ReferenceMachine referenceMachine) {
             // Legacy type variables.
             this.usingLetterVariables = false;
             if (machine.getDrivers().size() > 1 
@@ -2133,11 +2132,11 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
             if (axes != null) {
                 ReferenceLinearTransformAxis nonSquarenessAxis = null;
                 for (Axis legacyAxis : axes) {
-                    ReferenceControllerAxis controllerAxis = migrateAxis((ReferenceMachine) machine, legacyAxis);
+                    ReferenceControllerAxis controllerAxis = migrateAxis(referenceMachine, legacyAxis);
                     AbstractTransformedAxis transformedAxis = null;
                     AbstractAxis axis = controllerAxis;
                     if (legacyAxis.transform != null) {
-                        transformedAxis = migrateAxis((ReferenceMachine) machine, controllerAxis, legacyAxis.transform);
+                        transformedAxis = migrateAxis(referenceMachine, controllerAxis, legacyAxis.transform);
                         axis = transformedAxis;
                     }
                     if (axis != null) { 
@@ -2171,7 +2170,7 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
                         // Migrate axes on the default head. 
                         for (Camera hm : machine.getDefaultHead().getCameras()) {
                             migrateAssignAxis(legacyAxis, axis, hm);
-                            assignCameraVirtualAxes((ReferenceMachine) machine, hm);
+                            assignCameraVirtualAxes(referenceMachine, hm);
                         }
                         for (Nozzle hm : machine.getDefaultHead().getNozzles()) {
                             migrateAssignAxis(legacyAxis, axis, hm);
@@ -2246,14 +2245,14 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
     protected void migrateAssignAxis(Axis legacyAxis, AbstractAxis axis, HeadMountable hm) {
         AbstractAxis assignAxis = axis; 
         if (legacyAxis.transform != null) { 
-            if (legacyAxis.transform instanceof CamTransform) {
-                if (!((CamTransform) legacyAxis.transform).negatedHeadMountableId.equals(hm.getId())) {
+            if (legacyAxis.transform instanceof CamTransform transform1) {
+                if (!transform1.negatedHeadMountableId.equals(hm.getId())) {
                     // Not the negated axis, take the input axis.
                     assignAxis = ((AbstractSingleTransformedAxis)axis).getInputAxis();
                 }
             }
-            else if (legacyAxis.transform instanceof NegatingTransform) {
-                if (!((NegatingTransform) legacyAxis.transform).negatedHeadMountableId.equals(hm.getId())) {
+            else if (legacyAxis.transform instanceof NegatingTransform transform) {
+                if (!transform.negatedHeadMountableId.equals(hm.getId())) {
                     // Not the negated axis, take the input axis.
                     assignAxis = ((AbstractSingleTransformedAxis)axis).getInputAxis();
                 }
@@ -2268,15 +2267,15 @@ public class GcodeDriver extends AbstractReferenceDriver implements Named {
         }
         if (getLegacyAxis(hm, Type.Z) == legacyAxis) {
             ((AbstractHeadMountable)hm).setAxisZ(assignAxis);
-            if (hm instanceof ReferenceNozzle) {
-                ((ReferenceNozzle)hm).migrateSafeZ();
+            if (hm instanceof ReferenceNozzle nozzle) {
+                nozzle.migrateSafeZ();
             }
         }
         if (getLegacyAxis(hm, Type.Rotation) == legacyAxis) {
             ((AbstractHeadMountable)hm).setAxisRotation(assignAxis);
-            if (hm instanceof ReferenceNozzle && 
-                    assignAxis instanceof ReferenceControllerAxis) {
-                ((ReferenceControllerAxis) assignAxis).setLimitRotation(((ReferenceNozzle) hm).isLimitRotation());
+            if (hm instanceof ReferenceNozzle nozzle1 && 
+                    assignAxis instanceof ReferenceControllerAxis controllerAxis) {
+                controllerAxis.setLimitRotation(nozzle1.isLimitRotation());
             }
         }
     }

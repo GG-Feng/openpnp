@@ -115,9 +115,10 @@ public class ReferenceCameraCalibrationConfigurationWizard extends AbstractConfi
 
             CameraView cameraView = MainFrame.get().getCameraViews().getCameraView(referenceCamera);
             String message =
-                    "Go to https://github.com/openpnp/openpnp/wiki/Camera-Lens-Calibration for detailed instructions.\n"
-                            + "When you have your calibration card ready, hold it in front of the camera so that the entire card is visible.\n"
-                            + "Each time the screen flashes an image is captured. After the flash you should move the card to a new orientation.";
+                    """
+                    Go to https://github.com/openpnp/openpnp/wiki/Camera-Lens-Calibration for detailed instructions.
+                    When you have your calibration card ready, hold it in front of the camera so that the entire card is visible.
+                    Each time the screen flashes an image is captured. After the flash you should move the card to a new orientation.""";
             cameraView.setText(message);
             cameraView.flash();
 

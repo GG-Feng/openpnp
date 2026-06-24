@@ -602,8 +602,7 @@ public class JogControlsPanel extends JPanel {
                 HeadMountable hm = machineControlsPanel.getSelectedTool();
                 Location location = hm.getLocation();
                 double parkAngle = 0;
-                if (hm instanceof AbstractNozzle) {
-                    AbstractNozzle nozzle = (AbstractNozzle) hm;
+                if (hm instanceof AbstractNozzle nozzle) {
                     if (nozzle.getRotationMode() == RotationMode.LimitedArticulation) {
                         if (nozzle.getPart() == null) {
                             // Make sure any lingering rotation offset is reset.
@@ -822,8 +821,7 @@ public class JogControlsPanel extends JPanel {
             // add to all nozzles
             for (Head head : Configuration.get().getMachine().getHeads()) {
                 for (Nozzle nozzle : head.getNozzles()) {
-                    if (nozzle instanceof AbstractNozzle) {
-                        AbstractNozzle aNozzle = (AbstractNozzle) nozzle;
+                    if (nozzle instanceof AbstractNozzle aNozzle) {
                         aNozzle.addPropertyChangeListener("part", recyclePropertyListener);
                     }
                 }

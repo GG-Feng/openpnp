@@ -518,13 +518,13 @@ public class ReferenceActuatorProfiles extends AbstractTableModel {
                 profile.setName(aValue.toString());
                 break;
             case 1:
-                if (aValue instanceof Boolean) {
-                    profile.setDefaultOn((Boolean)aValue);
+                if (aValue instanceof Boolean boolean1) {
+                    profile.setDefaultOn(boolean1);
                 }
                 break;
             case 2:
-                if (aValue instanceof Boolean) {
-                    profile.setDefaultOff((Boolean)aValue);
+                if (aValue instanceof Boolean boolean11) {
+                    profile.setDefaultOff(boolean11);
                 }
                 break;
             case 3:

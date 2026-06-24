@@ -57,8 +57,8 @@ public class DrawKeyPoints extends CvStage {
         if (model == null ){
             return null;
         }
-        else if (model instanceof KeyPoint) {
-            keyPoints = Collections.singletonList((KeyPoint) model);
+        else if (model instanceof KeyPoint point) {
+            keyPoints = Collections.singletonList(point);
         }
         else {
             keyPoints = (List<KeyPoint>) result.model;

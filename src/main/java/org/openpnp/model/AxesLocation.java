@@ -163,8 +163,8 @@ public class AxesLocation {
     public AxesLocation(Machine machine, Function<CoordinateAxis, Length> initializer) {
         location = new LinkedHashMap<>();
         for (Axis axis : machine.getAxes()) {
-            if (axis instanceof CoordinateAxis) {
-                Length coordinate = initializer.apply((CoordinateAxis) axis);
+            if (axis instanceof CoordinateAxis coordinateAxis) {
+                Length coordinate = initializer.apply(coordinateAxis);
                 if (coordinate != null) {
                     location.put(axis, coordinate.convertToUnits(getUnits()).getValue());
                 }
@@ -182,9 +182,9 @@ public class AxesLocation {
     public AxesLocation(Machine machine, Driver driver, Function<ControllerAxis, Length> initializer) {
         location = new LinkedHashMap<>();
         for (Axis axis : machine.getAxes()) {
-            if (axis instanceof ControllerAxis) {
-                if (((ControllerAxis) axis).getDriver() == driver) {
-                    Length coordinate = initializer.apply((ControllerAxis) axis);
+            if (axis instanceof ControllerAxis controllerAxis) {
+                if (controllerAxis.getDriver() == driver) {
+                    Length coordinate = initializer.apply(controllerAxis);
                     if (coordinate != null) {
                         location.put(axis, coordinate.convertToUnits(getUnits()).getValue());
                     }

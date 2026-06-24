@@ -111,8 +111,7 @@ public class KinematicSolutions implements Solutions.Subject {
             boolean okDynamicSafeZ = true;
             for (Head head : machine.getHeads()) {
                 for (Nozzle nozzle : head.getNozzles()) {
-                    if (nozzle instanceof ReferenceNozzle) {
-                        final ReferenceNozzle refNozzle = (ReferenceNozzle) nozzle;
+                    if (nozzle instanceof ReferenceNozzle refNozzle) {
                         final boolean oldDynamicSafeZ = refNozzle.isEnableDynamicSafeZ();
                         Issue issue = new Solutions.Issue(
                                 nozzle, 
@@ -167,9 +166,7 @@ public class KinematicSolutions implements Solutions.Subject {
                 for (Head head : machine.getHeads()) {
                     for (HeadMountable hm: head.getHeadMountables()) {
                         CoordinateAxis rawAxisZ = HeadSolutions.getRawAxis(machine, hm.getAxisZ());
-                        if (rawAxisZ instanceof ReferenceControllerAxis) {
-                            // We got a head-mountable that has a controller raw Z axis. Needs Safe Z.
-                            ReferenceControllerAxis axisZ = (ReferenceControllerAxis) rawAxisZ;
+                        if (rawAxisZ instanceof ReferenceControllerAxis axisZ) {
                             if (axisZ.getDriver() != null) {
                                 try {
                                     // Driver seems configured. Guess the direction of any transformation by probing two Z coordinates.
@@ -179,7 +176,7 @@ public class KinematicSolutions implements Solutions.Subject {
                                     AxesLocation axesLocation0 = hm.toRaw(location0);
                                     double zUnit = axesLocation1.subtract(axesLocation0).getCoordinate(axisZ);
                                     boolean isShared = isSharedAxis(head, hm, axisZ);
-                                    final boolean partClearance = (hm instanceof ReferenceNozzle) && !(((ReferenceNozzle) hm).isEnableDynamicSafeZ());
+                                    final boolean partClearance = (hm instanceof ReferenceNozzle rn) && !(rn.isEnableDynamicSafeZ());
                                     final boolean limitLow = (zUnit > 0);
                                     final Length oldLimitLow = axisZ.getSafeZoneLow();
                                     final Length oldLimitHigh = axisZ.getSafeZoneHigh();  
@@ -281,13 +278,12 @@ public class KinematicSolutions implements Solutions.Subject {
                                             }
                                         });
                                     }
-                                    if (safeZSolved && hm instanceof ReferenceNozzle) {
+                                    if (safeZSolved && hm instanceof ReferenceNozzle nozzle) {
                                         // try to find a shared Z axis nozzle
                                         ReferenceNozzle sharedZNozzle = null;
                                         for (Nozzle nozzle2 : head.getNozzles()) {
-                                            if (nozzle2 instanceof ReferenceNozzle 
+                                            if (nozzle2 instanceof ReferenceNozzle refNozzle2 
                                                     && nozzle2 != hm) {
-                                                ReferenceNozzle refNozzle2 = (ReferenceNozzle) nozzle2;
                                                 if (refNozzle2.isEnableDynamicSafeZ() 
                                                         && HeadSolutions.getRawAxis(machine, refNozzle2.getAxisZ()) == axisZ) {
                                                     sharedZNozzle = refNozzle2;
@@ -295,7 +291,7 @@ public class KinematicSolutions implements Solutions.Subject {
                                                 }
                                             }
                                         }
-                                        dynamicSafeZSolution(solutions, (ReferenceNozzle)hm, sharedZNozzle, axisZ);
+                                        dynamicSafeZSolution(solutions, nozzle, sharedZNozzle, axisZ);
                                     }
                                 }
                                 catch (Exception e) {
@@ -309,9 +305,8 @@ public class KinematicSolutions implements Solutions.Subject {
 
             // Cam Transform axes.
             for (Axis axis : machine.getAxes()) {
-                if (axis instanceof ReferenceCamClockwiseAxis
+                if (axis instanceof ReferenceCamClockwiseAxis cam2Axis
                         && axis.getType() == Type.Z) {
-                    ReferenceCamClockwiseAxis cam2Axis = (ReferenceCamClockwiseAxis) axis;
                     ReferenceCamCounterClockwiseAxis cam1Axis = cam2Axis.getCounterClockwiseAxis();
                     AbstractHeadMountable hm1x = null;
                     AbstractHeadMountable hm2x = null;
@@ -420,9 +415,8 @@ public class KinematicSolutions implements Solutions.Subject {
 
             // Soft-limits
             for (Axis axis : machine.getAxes()) {
-                if (axis instanceof ReferenceControllerAxis 
+                if (axis instanceof ReferenceControllerAxis controllerAxis 
                         && axis.getType() != Type.Rotation) {
-                    ReferenceControllerAxis controllerAxis = (ReferenceControllerAxis) axis;
                     HeadMountable hm = controllerAxis.getDefaultHeadMountable();
                     if (hm != null) {
                         final Length oldLimitLow = controllerAxis.getSoftLimitLow();
@@ -499,9 +493,9 @@ public class KinematicSolutions implements Solutions.Subject {
             Length zone = zoneZ[1].subtract(zoneZ[0]);
             LengthConverter lengthConverter = new LengthConverter();
             for (NozzleTip nt : nozzle.getCompatibleNozzleTips()) {
-                if (nt instanceof ReferenceNozzleTip) {
+                if (nt instanceof ReferenceNozzleTip tip) {
                     // Check the maximum part height on a nozzle tip to the Safe Z zone.
-                    Length maxHeight = ((ReferenceNozzleTip) nt).getMaxPartHeight();
+                    Length maxHeight = tip.getMaxPartHeight();
                     Location z0 = new Location(AxesLocation.getUnits(), 
                             0, 0, nozzle.getSafeZ().convertToUnits(AxesLocation.getUnits()).getValue(), 0);
                     Location z1 = new Location(AxesLocation.getUnits(), 
@@ -601,9 +595,8 @@ public class KinematicSolutions implements Solutions.Subject {
     protected ReferenceNozzleTip getCompatibleNozzleTipMaxPartHeight(ReferenceNozzle nozzle, NozzleTip nt1) {
         ReferenceNozzleTip ntMax = null;
         for (NozzleTip nt : nozzle.getCompatibleNozzleTips()) {
-            if (nt instanceof ReferenceNozzleTip
+            if (nt instanceof ReferenceNozzleTip ntRef
                     && nt1 != nt) {
-                ReferenceNozzleTip ntRef = (ReferenceNozzleTip) nt;
                 if (ntMax == null 
                         || ntMax.getMaxPartHeight().compareTo(ntRef.getMaxPartHeight()) < 0) {
                     ntMax = ntRef;

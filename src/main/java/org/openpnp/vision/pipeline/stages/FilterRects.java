@@ -145,8 +145,8 @@ public class FilterRects extends CvStage {
         }
 
         List<RotatedRect> rects;
-        if (result.model instanceof RotatedRect) {
-            rects = Collections.singletonList((RotatedRect) result.model);
+        if (result.model instanceof RotatedRect rect) {
+            rects = Collections.singletonList(rect);
         }
         else {
             rects = result.getExpectedListModel(RotatedRect.class, null);

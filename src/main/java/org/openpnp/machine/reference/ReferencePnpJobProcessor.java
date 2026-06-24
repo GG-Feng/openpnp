@@ -560,14 +560,12 @@ public class ReferencePnpJobProcessor extends AbstractPnpJobProcessor {
         private List <ExtendedPlacementsHolderLocation> collectAllBoardLocations(PlacementsHolderLocation<?> rootLocation, int nestingLevel) {
             List<ExtendedPlacementsHolderLocation> locations = new ArrayList<>();
 
-            if (rootLocation instanceof BoardLocation) {
-                BoardLocation boardLocation = (BoardLocation)rootLocation;
+            if (rootLocation instanceof BoardLocation boardLocation) {
                 if (boardLocation.isEnabled() && boardLocation.isCheckFiducials()) {
                     locations.add(new ExtendedPlacementsHolderLocation(boardLocation, nestingLevel));
                 }
             }
-            else if (rootLocation instanceof PanelLocation) {
-                PanelLocation panelLocation = (PanelLocation)rootLocation;
+            else if (rootLocation instanceof PanelLocation panelLocation) {
 
                 // only continue if the panel is enabled
                 if (panelLocation.isEnabled()) {
@@ -1769,8 +1767,8 @@ public class ReferencePnpJobProcessor extends AbstractPnpJobProcessor {
             
             checkPartOff(nozzle, part);
             
-            if (partsFeeder instanceof ReferenceFeeder) {
-                ((ReferenceFeeder)partsFeeder).recordJobSuccess(getFeederFaultWindowSize());
+            if (partsFeeder instanceof ReferenceFeeder feeder) {
+                feeder.recordJobSuccess(getFeederFaultWindowSize());
             }
 
             // Mark the placement as finished

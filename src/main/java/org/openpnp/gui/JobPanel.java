@@ -978,8 +978,7 @@ public class JobPanel extends JPanel {
              * both dispense and PnP this is not possible. Once dispense is removed we can include
              * the current placement in the thrown error and add this feature.
              */
-            if (t instanceof JobProcessorException) {
-                JobProcessorException jpe = (JobProcessorException)t;
+            if (t instanceof JobProcessorException jpe) {
                 selectJobProcessorExceptionSource(jpe.getSecondarySource(),false);
                 selectJobProcessorExceptionSource(jpe.getSource(),true);
             }
@@ -1002,8 +1001,7 @@ public class JobPanel extends JPanel {
         if (source==null)
         {
         }
-        else if (source instanceof BoardLocation) {
-            BoardLocation b = (BoardLocation)source;
+        else if (source instanceof BoardLocation b) {
             Logger.debug("Exception source is board location: {}", b);
             // select the board
             Helpers.selectObjectTableRow(jobTable, b);
@@ -1011,8 +1009,7 @@ public class JobPanel extends JPanel {
                 // focus the job tab
                 MainFrame.get().getTabs().setSelectedComponent(MainFrame.get().getJobTab());
             }
-        } else if (source instanceof Placement) {
-            Placement p = (Placement)source;
+        } else if (source instanceof Placement p) {
             Logger.debug("Exception source is placement: {}", p);
 
             // select the board this placement belongs to
@@ -1029,8 +1026,7 @@ public class JobPanel extends JPanel {
                 // focus the job tab
                 MainFrame.get().getTabs().setSelectedComponent(MainFrame.get().getJobTab());
             }
-        } else if (source instanceof Part) {
-            Part p = (Part)source;
+        } else if (source instanceof Part p) {
             Logger.debug("Exception source is part: {}", p);
             // select part in parts tab
             MainFrame.get().getPartsTab().selectPartInTableAndUpdateLinks(p);
@@ -1038,8 +1034,7 @@ public class JobPanel extends JPanel {
                 // focus the parts tab
                 MainFrame.get().getTabs().setSelectedComponent(MainFrame.get().getPartsTab());
             }
-        } else if (source instanceof Feeder) {
-            Feeder f = (Feeder)source;
+        } else if (source instanceof Feeder f) {
             Logger.debug("Exception source is feeder: {}", f);
             // select the feeder in the feeders tab
             MainFrame.get().getFeedersTab().selectFeederInTable(f);
@@ -1047,8 +1042,7 @@ public class JobPanel extends JPanel {
                 // focus the feeder tab
                 MainFrame.get().getTabs().setSelectedComponent(MainFrame.get().getFeedersTab());
             }
-        } else if (source instanceof Nozzle) {
-            Nozzle n = (Nozzle)source;
+        } else if (source instanceof Nozzle n) {
             Logger.debug("Exception source is nozzle: {}", n);
             // select the nozzle and part in the table
             MainFrame.get().getMachineControls().setSelectedTool(n);

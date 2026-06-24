@@ -211,8 +211,8 @@ public class MachineSetupPanel extends JPanel implements WizardContainer {
         disableLastSelectedListener = true;
 
         for (Component comp : tabbedPane.getComponents()) {
-            if (comp instanceof AbstractConfigurationWizard) {
-                ((AbstractConfigurationWizard) comp).dispose();
+            if (comp instanceof AbstractConfigurationWizard wizard) {
+                wizard.dispose();
             }
         }
         tabbedPane.removeAll();
@@ -241,8 +241,7 @@ public class MachineSetupPanel extends JPanel implements WizardContainer {
                     for (PropertySheet propertySheet : propertySheets) {
                         String title = propertySheet.getPropertySheetTitle();
                         JPanel panel = propertySheet.getPropertySheetPanel();
-                        if(panel instanceof AbstractConfigurationWizard) {
-                            AbstractConfigurationWizard wizard = (AbstractConfigurationWizard) panel;
+                        if(panel instanceof AbstractConfigurationWizard wizard) {
                             if (wizard.getWizardContainer() == null) {
                                 wizard.setWizardContainer(MachineSetupPanel.this);
                             }
@@ -373,8 +372,7 @@ public class MachineSetupPanel extends JPanel implements WizardContainer {
                 boolean expanded, boolean leaf, int row, boolean hasFocus) {
             super.getTreeCellRendererComponent(tree, value, selected, expanded, leaf, row,
                     hasFocus);
-            if (value instanceof PropertySheetHolderTreeNode) {
-                PropertySheetHolderTreeNode node = (PropertySheetHolderTreeNode) value;
+            if (value instanceof PropertySheetHolderTreeNode node) {
                 PropertySheetHolder psh = node.getPropertySheetHolder();
                 setIcon(psh.getPropertySheetHolderIcon());
             }

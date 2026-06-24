@@ -202,10 +202,10 @@ public class ReferenceMachine extends AbstractMachine {
                                  partAlignments.add(new ReferenceBottomVision());
                              }
                              // Migrate the driver.
-                             if (driver != null && driver instanceof AbstractDriver) {
+                             if (driver != null && driver instanceof AbstractDriver abstractDriver) {
                                  // Note, the migrated driver will add itself to the machine driver list 
                                  // and for GcodeDrivers it will recurse into the sub-drivers.
-                                 ((AbstractDriver)driver).migrateDriver(ReferenceMachine.this);
+                                 abstractDriver.migrateDriver(ReferenceMachine.this);
                                  driver = null;
                              }
                          }

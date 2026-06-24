@@ -238,8 +238,8 @@ public class Job extends AbstractModelObject implements PropertyChangeListener {
                 }
             }
         }
-        else if (placementsHolderLocation instanceof PanelLocation) {
-            for (PlacementsHolderLocation<?> child : ((PanelLocation) placementsHolderLocation).getPanel().getChildren()) {
+        else if (placementsHolderLocation instanceof PanelLocation location) {
+            for (PlacementsHolderLocation<?> child : location.getPanel().getChildren()) {
                 counter += getTotalActivePlacements(child);
             }
         }
@@ -272,8 +272,8 @@ public class Job extends AbstractModelObject implements PropertyChangeListener {
                 }
             }
         }
-        else if (placementsHolderLocation instanceof PanelLocation) {
-            for (PlacementsHolderLocation<?> child : ((PanelLocation) placementsHolderLocation).getPanel().getChildren()) {
+        else if (placementsHolderLocation instanceof PanelLocation location) {
+            for (PlacementsHolderLocation<?> child : location.getPanel().getChildren()) {
                 counter += getActivePlacements(child);
             }
         }

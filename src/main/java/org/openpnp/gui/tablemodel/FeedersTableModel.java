@@ -60,8 +60,8 @@ public class FeedersTableModel extends AbstractObjectTableModel {
     public void refresh() {
         feeders = new ArrayList<>(configuration.getMachine().getFeeders());
         for (Feeder f : feeders) {
-            if ((f instanceof ReferenceFeeder) && ((ReferenceFeeder)f).supportsFeedOptions()) {
-                ((ReferenceFeeder)f).addPropertyChangeListener("feedOptions",  event-> {
+            if ((f instanceof ReferenceFeeder feeder) && feeder.supportsFeedOptions()) {
+                feeder.addPropertyChangeListener("feedOptions",  event-> {
                     fireTableRowsUpdated(0, feeders.size()-1);
                 });
             }
@@ -108,7 +108,7 @@ public class FeedersTableModel extends AbstractObjectTableModel {
         }
         if (!result && columnIndex == 6)  {
             Feeder feeder = feeders.get(rowIndex);
-            result = feeder instanceof ReferenceFeeder && ((ReferenceFeeder)feeder).supportsFeedOptions();
+            result = feeder instanceof ReferenceFeeder rf && rf.supportsFeedOptions();
         }
         return result;
     }
@@ -166,8 +166,8 @@ public class FeedersTableModel extends AbstractObjectTableModel {
                 return feeders.get(row).getPriority();
             case 4: {
                 Feeder feeder = feeders.get(row);
-                if (feeder instanceof ReferenceFeeder) {
-                    return ((ReferenceFeeder)feeder).summariseJobFaults();
+                if (feeder instanceof ReferenceFeeder referenceFeeder) {
+                    return referenceFeeder.summariseJobFaults();
                 } else {
                     return null;
                 }
@@ -176,8 +176,8 @@ public class FeedersTableModel extends AbstractObjectTableModel {
                 return feeders.get(row).isEnabled();
             case 6: {
                 Feeder feeder = feeders.get(row);
-                if (feeder instanceof ReferenceFeeder) {
-                    return ((ReferenceFeeder)feeder).getFeedOptions();
+                if (feeder instanceof ReferenceFeeder referenceFeeder1) {
+                    return referenceFeeder1.getFeedOptions();
                 } else {
                     return null;
                 }

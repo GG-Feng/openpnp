@@ -54,7 +54,7 @@ public class DriversPropertySheetHolder extends SimplePropertySheetHolder {
                 return;
             }
             try {
-                Driver driver = driverClass.newInstance();
+                Driver driver = driverClass.getDeclaredConstructor().newInstance();
 
                 machine.addDriver(driver);
             }

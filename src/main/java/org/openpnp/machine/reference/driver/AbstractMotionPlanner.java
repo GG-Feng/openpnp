@@ -234,8 +234,8 @@ public abstract class AbstractMotionPlanner extends AbstractModelObject implemen
         }
         // Home virtual axes to their homing coordinates (and check for unassigned axes).
         for (Axis axis : getMachine().getAxes()) {
-            if (axis instanceof ControllerAxis) {
-                if (((ControllerAxis) axis).getDriver() == null) {
+            if (axis instanceof ControllerAxis controllerAxis) {
+                if (controllerAxis.getDriver() == null) {
                     throw new Exception("Axis "+axis.getName()+" has no driver set.");
                 }
             }
@@ -272,8 +272,8 @@ public abstract class AbstractMotionPlanner extends AbstractModelObject implemen
             // only consider each driver once to avoid executing the delay multiple times
             for (HeadMountable hm : hms) {
                 // 1. the driver for the actuator itself
-                if (hm instanceof AbstractActuator) {
-                    Driver driver = ((AbstractActuator)hm).getDriver();
+                if (hm instanceof AbstractActuator actuator) {
+                    Driver driver = actuator.getDriver();
                     if (!drivers.contains(driver)) {
                         drivers.add(driver);
                     }
@@ -326,8 +326,8 @@ public abstract class AbstractMotionPlanner extends AbstractModelObject implemen
         }
         // Offset all the axes (including virtual ones) to their new coordinates.
         for (Axis axis : axesLocation.getAxes()) {
-            if (axis instanceof CoordinateAxis) {
-                ((CoordinateAxis) axis).setLengthCoordinate(axesLocation.getLengthCoordinate(axis));
+            if (axis instanceof CoordinateAxis coordinateAxis) {
+                coordinateAxis.setLengthCoordinate(axesLocation.getLengthCoordinate(axis));
             }
         }
     }
@@ -423,8 +423,8 @@ public abstract class AbstractMotionPlanner extends AbstractModelObject implemen
 
         // Set all the axes (including virtual ones) to their new coordinates.
         for (Axis axis : axesLocation.getAxes()) {
-            if (axis instanceof CoordinateAxis) {
-                ((CoordinateAxis) axis).setLengthCoordinate(newLocation.getLengthCoordinate(axis));
+            if (axis instanceof CoordinateAxis coordinateAxis) {
+                coordinateAxis.setLengthCoordinate(newLocation.getLengthCoordinate(axis));
             }
         }
 
@@ -498,8 +498,8 @@ public abstract class AbstractMotionPlanner extends AbstractModelObject implemen
         // Go through all the axes.
         for (ControllerAxis axis : currentLocation.getControllerAxes()) {
             if (segment.contains(axis)) {
-                if (axis instanceof ReferenceControllerAxis) {
-                    ReferenceControllerAxis refAxis = ((ReferenceControllerAxis) axis);
+                if (axis instanceof ReferenceControllerAxis controllerAxis) {
+                    ReferenceControllerAxis refAxis = controllerAxis;
                     Length backlashOffset = refAxis.getBacklashOffset(); 
                     if (backlashOffset.getValue() == 0 
                             || refAxis.getBacklashCompensationMethod() == BacklashCompensationMethod.None) {
@@ -758,8 +758,7 @@ public abstract class AbstractMotionPlanner extends AbstractModelObject implemen
     protected AxesLocation limitAxesLocation(HeadMountable hm, AxesLocation axesLocation, boolean silent)
             throws Exception {
         for (ControllerAxis axis : axesLocation.getControllerAxes()) {
-            if (axis instanceof ReferenceControllerAxis) {
-                ReferenceControllerAxis refAxis = (ReferenceControllerAxis) axis;
+            if (axis instanceof ReferenceControllerAxis refAxis) {
                 if (refAxis.getType() == Axis.Type.Rotation) {
                     // Handle rotation axes. 
                     // TODO: if this will ever be used with multiple source axes "reverse kinematics" style transforms, 
@@ -986,8 +985,8 @@ public abstract class AbstractMotionPlanner extends AbstractModelObject implemen
             // The drivers might have reported new coordinates back. Propagate to planned axis coordinates, 
             // applying the backlash offset in reverse.
             AxesLocation reportedLocation = new AxesLocation(getMachine().getAxes(), 
-                (axis) -> ((axis instanceof ControllerAxis) ?
-                    ((ControllerAxis) axis).getDriverLengthCoordinate()
+                (axis) -> ((axis instanceof ControllerAxis ca) ?
+                    ca.getDriverLengthCoordinate()
                         .subtract(lastDirectionalBacklashOffset.getLengthCoordinate(axis)) :
                         null));
             AxesLocation currentLocation = new AxesLocation(reportedLocation.getControllerAxes(),
@@ -1020,12 +1019,11 @@ public abstract class AbstractMotionPlanner extends AbstractModelObject implemen
                 hm.getMappedAxes(getMachine()) 
                 : new AxesLocation(getMachine())).byType(Type.Rotation);
         for (ControllerAxis axis : mappedAxes.getControllerAxes()) {
-            if (axis instanceof ReferenceControllerAxis) {
-                ReferenceControllerAxis refAxis = (ReferenceControllerAxis) axis;
+            if (axis instanceof ReferenceControllerAxis refAxis) {
                 if (refAxis.isLimitRotation() && refAxis.isWrapAroundRotation()) {
                     AxesLocation axesLocation = new AxesLocation(mappedAxes.getAxes(), 
-                            (axis1) -> ((axis1 instanceof ControllerAxis) ?
-                                ((ControllerAxis) axis1).getDriverLengthCoordinate() : null));
+                            (axis1) -> ((axis1 instanceof ControllerAxis ca) ?
+                                ca.getDriverLengthCoordinate() : null));
                     AxesLocation limitedAxesLocation = limitRotationAxis(hm, axesLocation, refAxis);
                     AxesLocation changed = axesLocation.motionSegmentTo(limitedAxesLocation);
                     if (changed.size() > 0) {

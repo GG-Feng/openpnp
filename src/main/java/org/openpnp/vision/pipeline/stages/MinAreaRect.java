@@ -23,8 +23,9 @@ import org.simpleframework.xml.Attribute;
  * Finds the smallest rotated rectangle that encloses pixels that fall within the given range.
  * Input should be a grayscale image. 
  */
-@Stage(description="Finds the smallest rotated rectangle that encloses pixels that fall within the given range.\n"
-        + "Input should be a grayscale image.")
+@Stage(description="""
+        Finds the smallest rotated rectangle that encloses pixels that fall within the given range.
+        Input should be a grayscale image.""")
 public class MinAreaRect extends CvStage {
     @Attribute
     @Property(description = "Threshold minimum grayscale value of the pixel to be considered \"set\".")

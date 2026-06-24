@@ -315,8 +315,7 @@ public class ReferenceNozzleTipCalibrationWizard extends AbstractConfigurationWi
         });
         for (Head head : Configuration.get().getMachine().getHeads()) {
             for (Nozzle nozzle : head.getNozzles()) {
-                if (nozzle instanceof ReferenceNozzle) {
-                    ReferenceNozzle refNozzle = (ReferenceNozzle)nozzle;
+                if (nozzle instanceof ReferenceNozzle refNozzle) {
                     refNozzle.addPropertyChangeListener("nozzleTip", e -> {
                         firePropertyChange("calibrationStatus", null, null);
                     });
@@ -586,8 +585,8 @@ public class ReferenceNozzleTipCalibrationWizard extends AbstractConfigurationWi
             // if multiple nozzles are bare at the same time. Therefore the currently selected nozzle 
             // from the machine controls is preferred.
             Nozzle nozzle = MainFrame.get().getMachineControls().getSelectedNozzle();
-            if (nozzle instanceof ReferenceNozzle) {
-                refNozzle = (ReferenceNozzle)nozzle;
+            if (nozzle instanceof ReferenceNozzle referenceNozzle) {
+                refNozzle = referenceNozzle;
                 if (refNozzle.getCalibrationNozzleTip() == nozzleTip) {
                     // Yes, it's a match.
                     return refNozzle; 
@@ -753,8 +752,8 @@ public class ReferenceNozzleTipCalibrationWizard extends AbstractConfigurationWi
 
         try {
             Camera camera = VisionUtils.getBottomVisionCamera();
-            if (camera instanceof ReferenceCamera) {
-                if (((ReferenceCamera) camera).getAdvancedCalibration().isOverridingOldTransformsAndDistortionCorrectionSettings()) {
+            if (camera instanceof ReferenceCamera referenceCamera) {
+                if (referenceCamera.getAdvancedCalibration().isOverridingOldTransformsAndDistortionCorrectionSettings()) {
                     btnCalibrateCamera.setVisible(false);
                 }
             }

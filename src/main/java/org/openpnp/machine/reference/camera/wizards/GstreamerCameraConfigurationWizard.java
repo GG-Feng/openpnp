@@ -23,7 +23,10 @@
 package org.openpnp.machine.reference.camera.wizards;
 
 import javax.swing.border.TitledBorder;
+
 import javax.swing.JLabel;
+
+import java.io.Serial;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
@@ -36,6 +39,7 @@ import com.jgoodies.forms.layout.FormSpecs;
 import com.jgoodies.forms.layout.RowSpec;
 
 public class GstreamerCameraConfigurationWizard extends AbstractConfigurationWizard {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private final GstreamerCamera camera;

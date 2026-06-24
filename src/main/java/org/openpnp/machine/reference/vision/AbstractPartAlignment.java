@@ -17,8 +17,8 @@ public abstract class AbstractPartAlignment extends AbstractPartSettingsHolder i
 
     @Override 
     public PartSettingsHolder getParentHolder(PartSettingsHolder partSettingsHolder) {
-        if (partSettingsHolder instanceof Part) {
-            return ((Part) partSettingsHolder).getPackage();
+        if (partSettingsHolder instanceof Part part) {
+            return part.getPackage();
         }
         else if (partSettingsHolder instanceof org.openpnp.model.Package) {
             return this;
@@ -62,8 +62,8 @@ public abstract class AbstractPartAlignment extends AbstractPartSettingsHolder i
             for (PartAlignment partAlignment : Configuration.get().getMachine().getPartAlignments()) {
                 if (partAlignment.isEnabled() || allowDisabledPass) {
                     // TODO: if there are ever multiple Alignment<->VisionSettings classes, they would have to be matched up here. 
-                    if (partAlignment instanceof AbstractPartAlignment) {
-                        return (AbstractPartAlignment) partAlignment;
+                    if (partAlignment instanceof AbstractPartAlignment alignment) {
+                        return alignment;
                     }
                 }
             }

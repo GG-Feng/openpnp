@@ -1,5 +1,7 @@
 package org.openpnp.machine.reference.wizards;
 
+import java.io.Serial;
+
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -28,6 +30,7 @@ import com.jgoodies.forms.layout.RowSpec;
 
 public class ReferenceMachineConfigurationWizard extends AbstractConfigurationWizard {
 
+    @Serial
     private static final long serialVersionUID = 1L;
     
     private final ReferenceMachine machine;
@@ -294,7 +297,7 @@ public class ReferenceMachineConfigurationWizard extends AbstractConfigurationWi
         }
         for (Class<? extends MotionPlanner> motionPlannerClass : machine.getCompatibleMotionPlannerClasses()) {
             if (motionPlannerClass.getSimpleName().equals(motionPlannerClassName)) {
-                MotionPlanner motionPlanner = (MotionPlanner) motionPlannerClass.newInstance();
+                MotionPlanner motionPlanner = (MotionPlanner) motionPlannerClass.getDeclaredConstructor().newInstance();
                 machine.setMotionPlanner(motionPlanner);
                 this.motionPlannerClassName = motionPlannerClassName;
                 reloadWizard = true;

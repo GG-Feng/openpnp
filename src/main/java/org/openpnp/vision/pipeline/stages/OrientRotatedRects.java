@@ -78,19 +78,17 @@ public class OrientRotatedRects extends CvStage {
             return null;
         }
         
-        if (model instanceof List) {
+        if (model instanceof List<?> list) {
             List<RotatedRect> results = new ArrayList<>();
-            for (Object o : (List<?>) model) {
-                if (o instanceof RotatedRect) {
-                    RotatedRect r = (RotatedRect) o;
+            for (Object o : list) {
+                if (o instanceof RotatedRect r) {
                     r = orient(r);
                     results.add(r);
                 }
             }
             return new Result(null, results);
         }
-        else if (model instanceof RotatedRect) {
-            RotatedRect r = (RotatedRect) model;
+        else if (model instanceof RotatedRect r) {
             r = orient(r);
             return new Result(null, r);
         }

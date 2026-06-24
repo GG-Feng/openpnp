@@ -82,11 +82,11 @@ public abstract class PlacementsHolderLocation<T extends PlacementsHolderLocatio
         this.checkFiducials = placementsHolderLocationToCopy.checkFiducials;
         this.locallyEnabled = placementsHolderLocationToCopy.locallyEnabled;
         this.parent = placementsHolderLocationToCopy.parent;
-        if (placementsHolderLocationToCopy.placementsHolder instanceof Board) {
-            this.placementsHolder = new Board((Board) placementsHolderLocationToCopy.placementsHolder);
+        if (placementsHolderLocationToCopy.placementsHolder instanceof Board board) {
+            this.placementsHolder = new Board(board);
         }
-        else if (placementsHolderLocationToCopy.placementsHolder instanceof Panel) {
-            this.placementsHolder = new Panel((Panel) placementsHolderLocationToCopy.placementsHolder);
+        else if (placementsHolderLocationToCopy.placementsHolder instanceof Panel panel) {
+            this.placementsHolder = new Panel(panel);
         }
         if (placementsHolderLocationToCopy.localToParentTransform != null) {
             this.localToParentTransform = 

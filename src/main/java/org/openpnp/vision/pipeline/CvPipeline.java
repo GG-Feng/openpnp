@@ -193,8 +193,8 @@ public class CvPipeline implements AutoCloseable {
         if (result == null) {
             throw new Exception("Stage \""+name+"\" returned no result.");
         }
-        if (result.model instanceof Exception) {
-            throw (Exception)(result.model);
+        if (result.model instanceof Exception exception) {
+            throw exception;
         }
         return result;
     }
@@ -411,9 +411,9 @@ public class CvPipeline implements AutoCloseable {
         if (other == this) {
             return true;
         }
-        else if (other instanceof CvPipeline) {
+        else if (other instanceof CvPipeline pipeline) {
             try {
-                return toXmlString().equals(((CvPipeline) other).toXmlString());
+                return toXmlString().equals(pipeline.toXmlString());
             }
             catch (Exception e) {
                 //ignore

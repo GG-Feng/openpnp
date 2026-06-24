@@ -43,8 +43,8 @@ public class Neoden4SwitcherCamera extends ReferenceCamera {
 			
 			Neoden4Camera neodenCam = null;
 			for (Camera c : Configuration.get().getMachine().getAllCameras()) {
-				if (c instanceof Neoden4Camera) {
-					neodenCam = (Neoden4Camera) c;
+				if (c instanceof Neoden4Camera camera) {
+					neodenCam = camera;
 					break;
 				}
 			}

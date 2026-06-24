@@ -1,10 +1,12 @@
 package org.openpnp.gui.components;
 
 import java.io.File;
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
 public class ThemeInfo implements Serializable {
+    @Serial
     private static final long serialVersionUID = -3860795927157635051L;
     final String name;
     final String resourceName;

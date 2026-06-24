@@ -1,4 +1,5 @@
 import java.awt.geom.AffineTransform;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.junit.jupiter.api.Test;
 import org.openpnp.model.Board;
@@ -58,7 +59,7 @@ public class Utils2DTest {
 //    }
 //
     public static Placement randomPlacement() {
-        Placement placement = new Placement("" + Math.random());
+        Placement placement = new Placement("" + ThreadLocalRandom.current().nextDouble());
         placement.setLocation(randomLocation());
         return placement;
     }
@@ -71,12 +72,12 @@ public class Utils2DTest {
     }
 
     public static Side randomSide() {
-        return Math.random() > 0.5d ? Side.Bottom : Side.Top;
+        return ThreadLocalRandom.current().nextDouble() > 0.5d ? Side.Bottom : Side.Top;
     }
 
     public static Location randomLocation() {
-        return new Location(LengthUnit.Millimeters, Math.random() * 100, Math.random() * 100, 0,
-                Math.random() * 720 - 360);
+        return new Location(LengthUnit.Millimeters, ThreadLocalRandom.current().nextDouble() * 100, ThreadLocalRandom.current().nextDouble() * 100, 0,
+                ThreadLocalRandom.current().nextDouble() * 720 - 360);
     }
 
     public static void checkNormalized(Location loc, Location tst) throws Exception {

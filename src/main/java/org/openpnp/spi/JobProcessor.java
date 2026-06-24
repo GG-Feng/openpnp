@@ -51,8 +51,8 @@ public interface JobProcessor extends PropertySheetHolder, WizardConfigurable {
         private static void inheritInterruptingAndSecondarySource(JobProcessorException exception, final Throwable throwable) {
             // loop the chain to throwables/causes
             for (Throwable t = throwable; t != null; t = t.getCause()) {
-                if (t instanceof JobProcessorException) {
-                    JobProcessorException e = ((JobProcessorException) t);
+                if (t instanceof JobProcessorException processorException) {
+                    JobProcessorException e = processorException;
                     exception.interrupting = e.isInterrupting();
                     exception.secondarySource = e.secondarySource;
                     // leave the loop here at the first JobProcessorException

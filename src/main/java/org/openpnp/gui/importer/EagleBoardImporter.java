@@ -158,13 +158,13 @@ public class EagleBoardImporter implements BoardImporter {
             Double x_boundary = 0.0;
             for (Object e : boardToProcess.board.getPlain()
                                                 .getPolygonOrWireOrTextOrDimensionOrCircleOrRectangleOrFrameOrHole()) {
-                if (e instanceof org.openpnp.model.eagle.xml.Wire) {
-                    if (((org.openpnp.model.eagle.xml.Wire) e).getLayer()
+                if (e instanceof org.openpnp.model.eagle.xml.Wire wire) {
+                    if (wire.getLayer()
                                                               .equalsIgnoreCase(dimensionLayer)) {
                         x_boundary = Math.max(x_boundary,
-                                Double.parseDouble(((org.openpnp.model.eagle.xml.Wire) e).getX1()));
+                                Double.parseDouble(wire.getX1()));
                         x_boundary = Math.max(x_boundary,
-                                Double.parseDouble(((org.openpnp.model.eagle.xml.Wire) e).getX2()));
+                                Double.parseDouble(wire.getX2()));
                     }
                 }
             }
@@ -344,9 +344,7 @@ public class EagleBoardImporter implements BoardImporter {
                                 org.openpnp.model.Footprint fp = new org.openpnp.model.Footprint();
 
                                 for (Object e : polys) {
-                                    if (e instanceof org.openpnp.model.eagle.xml.Smd) {
-                                        org.openpnp.model.eagle.xml.Smd s =
-                                                (org.openpnp.model.eagle.xml.Smd) e;
+                                    if (e instanceof org.openpnp.model.eagle.xml.Smd s) {
                                         org.openpnp.model.Footprint.Pad p =
                                                 new org.openpnp.model.Footprint.Pad();
 
@@ -396,11 +394,11 @@ public class EagleBoardImporter implements BoardImporter {
                     // TODO: This desperately needs to be broken up into functions. This function is
                     // way too long and wide.
                     for (Object e : polys) {
-                        if (e instanceof org.openpnp.model.eagle.xml.Smd) {
+                        if (e instanceof org.openpnp.model.eagle.xml.Smd smd) {
                             // we have found the correct package in the correct library and we need
                             // to to add the pad to the boardPads
 
-                            if (!((org.openpnp.model.eagle.xml.Smd) e).getCream()
+                            if (!smd.getCream()
                                                                       .equalsIgnoreCase("No")) { // if //$NON-NLS-1$
                                                                                                  // cream="no"
                                                                                                  // then
@@ -417,22 +415,22 @@ public class EagleBoardImporter implements BoardImporter {
                                 // TODO check that these reduce the pad to the halfway between the
                                 // minimum & maximum tolerances
                                 pad.setHeight(Double.parseDouble(
-                                        ((org.openpnp.model.eagle.xml.Smd) e).getDx())
+                                        smd.getDx())
                                         - (mmMaxCreamFrame_number - mmMinCreamFrame_number) / 2);
                                 pad.setWidth(Double.parseDouble(
-                                        ((org.openpnp.model.eagle.xml.Smd) e).getDy())
+                                        smd.getDy())
                                         - (mmMaxCreamFrame_number - mmMinCreamFrame_number) / 2);
 
                                 pad.setRoundness(0);
                                 pad.setRoundness(Double.parseDouble(
-                                        ((org.openpnp.model.eagle.xml.Smd) e).getRoundness()));
+                                        smd.getRoundness()));
 
                                 // first find out how is the package defined
                                 Double pad_rotation = Double.parseDouble(rot_number);
                                 // now rotate the pad by its own rotation relative to its origin and
                                 // make sure we don't turn through 360 degrees
                                 pad_rotation += Double.parseDouble(
-                                        ((org.openpnp.model.eagle.xml.Smd) e).getRot()
+                                        smd.getRot()
                                                                              .replaceAll(
                                                                                      "[A-Za-z ]", //$NON-NLS-1$
                                                                                      "")) //$NON-NLS-1$
@@ -440,9 +438,9 @@ public class EagleBoardImporter implements BoardImporter {
 
                                 Point a = new Point(
                                         Double.parseDouble(
-                                                ((org.openpnp.model.eagle.xml.Smd) e).getX()) + x,
+                                                smd.getX()) + x,
                                         Double.parseDouble(
-                                                ((org.openpnp.model.eagle.xml.Smd) e).getY()) + y);
+                                                smd.getY()) + y);
 
                                 Point part_center = new Point(x, y);
 
@@ -503,9 +501,9 @@ public class EagleBoardImporter implements BoardImporter {
                                 // TODO add support for Circle pads
 
                                 boardPad.setName(element.getName() + "-" //$NON-NLS-1$
-                                        + ((org.openpnp.model.eagle.xml.Smd) e).getName());
+                                        + smd.getName());
 
-                                if (((org.openpnp.model.eagle.xml.Smd) e).getLayer()
+                                if (smd.getLayer()
                                                                          .equalsIgnoreCase(
                                                                                  topLayer)) { // is
                                                                                               // the
@@ -520,7 +518,7 @@ public class EagleBoardImporter implements BoardImporter {
                                                                        // on the bottom
                                     }
                                 }
-                                else if (((org.openpnp.model.eagle.xml.Smd) e).getLayer()
+                                else if (smd.getLayer()
                                                                               .equalsIgnoreCase(
                                                                                       bottomLayer)) { // is
                                                                                                       // the
@@ -556,26 +554,26 @@ public class EagleBoardImporter implements BoardImporter {
                             // TODO implement pasting for through hole pads
 
                         }
-                        else if (e instanceof org.openpnp.model.eagle.xml.Polygon) {
+                        else if (e instanceof org.openpnp.model.eagle.xml.Polygon polygon) {
                             // We have a polygon is it on a tCream or bCream layer, otherwise ignore
                             // it
-                            if (((org.openpnp.model.eagle.xml.Polygon) e).getLayer()
+                            if (polygon.getLayer()
                                                                          .equalsIgnoreCase(
                                                                                  tCreamLayer)
-                                    || ((org.openpnp.model.eagle.xml.Polygon) e).getLayer()
+                                    || polygon.getLayer()
                                                                                 .equalsIgnoreCase(
                                                                                         bCreamLayer)) {
                                 Logger.info("Warning: " + file //$NON-NLS-1$
                                         + " contains a Polygon pad - this functionality has been implmented as the smallest bounded rectangle and may over paste the area"); //$NON-NLS-1$
                                 Logger.info("Layer" //$NON-NLS-1$
-                                        + ((org.openpnp.model.eagle.xml.Polygon) e).getLayer()
+                                        + polygon.getLayer()
                                                                                    .toString());
                                 Double vertex_x_min = 0.0;
                                 Double vertex_x_max = 0.0;
                                 Double vertex_y_min = 0.0;
                                 Double vertex_y_max = 0.0;
                                 ListIterator<org.openpnp.model.eagle.xml.Vertex> vertex_it =
-                                        ((org.openpnp.model.eagle.xml.Polygon) e).getVertex()
+                                        polygon.getVertex()
                                                                                  .listIterator();
                                 while (vertex_it.hasNext()) {
                                     org.openpnp.model.eagle.xml.Vertex vertex =
@@ -615,7 +613,7 @@ public class EagleBoardImporter implements BoardImporter {
                                                                                         // it as
                                                                                         // "Polygon"
 
-                                if (((org.openpnp.model.eagle.xml.Polygon) e).getLayer()
+                                if (polygon.getLayer()
                                                                              .equalsIgnoreCase(
                                                                                      tCreamLayer)) {
                                     boardPad.setSide(Side.Top);

@@ -196,10 +196,10 @@ public abstract class AbstractActuator extends AbstractHeadMountable implements 
      * @param valueType
      */
     public static void suggestValueType(Actuator actuator, ActuatorValueType valueType) {
-        if (actuator instanceof AbstractActuator
-                && !((AbstractActuator) actuator).isValueTypeConfirmed()) {
-            ((AbstractActuator) actuator).setValueType(valueType);
-            ((AbstractActuator) actuator).setValueTypeConfirmed(true);
+        if (actuator instanceof AbstractActuator abstractActuator
+                && !abstractActuator.isValueTypeConfirmed()) {
+            abstractActuator.setValueType(valueType);
+            abstractActuator.setValueTypeConfirmed(true);
         }
     }
 
@@ -217,17 +217,17 @@ public abstract class AbstractActuator extends AbstractHeadMountable implements 
         // Tolerant conversion in case the user changed the type.
         switch (getValueType()) {
             case Boolean:
-                if (value instanceof Boolean) { 
-                    return (Boolean)value;
+                if (value instanceof Boolean boolean1) { 
+                    return boolean1;
                 }
-                else if (value instanceof Double) {
-                    return (Double)value != 0.0;
+                else if (value instanceof Double double1) {
+                    return double1 != 0.0;
                 }
-                else if (value instanceof String) {
+                else if (value instanceof String string) {
                     try {
-                        return !(((String)value).isEmpty() 
-                                || ((String)value).equals(Boolean.FALSE.toString()) 
-                                || Double.valueOf((String) value) == 0.0);
+                        return !(string.isEmpty() 
+                                || string.equals(Boolean.FALSE.toString()) 
+                                || Double.valueOf(string) == 0.0);
                     }
                     catch (NumberFormatException e) {
                         return false;
@@ -235,18 +235,18 @@ public abstract class AbstractActuator extends AbstractHeadMountable implements 
                 }
                 return false;
             case Double:
-                    if (value instanceof Boolean) { 
-                        return (Boolean)value ? getDefaultOnValue() : getDefaultOffValue();
+                    if (value instanceof Boolean boolean11) { 
+                        return boolean11 ? getDefaultOnValue() : getDefaultOffValue();
                     }
-                    else if (value instanceof Double) {
-                        return (Double)value;
+                    else if (value instanceof Double double11) {
+                        return double11;
                     }
-                    else if (value instanceof String) {
-                        if (((String)value).equals(Boolean.TRUE.toString())) {
+                    else if (value instanceof String string1) {
+                        if (string1.equals(Boolean.TRUE.toString())) {
                             return getDefaultOnValue();
                         }
                         try {
-                            return Double.valueOf((String) value);
+                            return Double.valueOf(string1);
                         }
                         catch (NumberFormatException e) {
                             return getDefaultOffValue();
@@ -254,8 +254,8 @@ public abstract class AbstractActuator extends AbstractHeadMountable implements 
                     }
                     return getDefaultOffValue();
             default:
-                if (value instanceof Boolean) { 
-                    return (Boolean)value ? getDefaultOnValue() : getDefaultOffValue();
+                if (value instanceof Boolean boolean12) { 
+                    return boolean12 ? getDefaultOnValue() : getDefaultOffValue();
                 }
                 return value.toString();
         }
@@ -269,8 +269,8 @@ public abstract class AbstractActuator extends AbstractHeadMountable implements 
      * @return
      */
     public static Object typedValue(Object value, Actuator actuator) {
-        if (actuator instanceof AbstractActuator) {
-            return ((AbstractActuator) actuator).typedValue(value);
+        if (actuator instanceof AbstractActuator abstractActuator) {
+            return abstractActuator.typedValue(value);
         }
         return null;
     }
@@ -387,8 +387,8 @@ public abstract class AbstractActuator extends AbstractHeadMountable implements 
     }
     
     static public void assertOnOffDefined(Actuator actuator) throws Exception {
-        if (actuator instanceof AbstractActuator) {
-            ((AbstractActuator) actuator).assertOnOffDefined();
+        if (actuator instanceof AbstractActuator abstractActuator) {
+            abstractActuator.assertOnOffDefined();
         }
     }
 

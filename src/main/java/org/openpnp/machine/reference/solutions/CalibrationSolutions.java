@@ -24,6 +24,7 @@ package org.openpnp.machine.reference.solutions;
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.opencv.core.Size;
 import org.openpnp.gui.MainFrame;
@@ -130,8 +131,7 @@ public class CalibrationSolutions implements Solutions.Subject {
     public void findIssues(Solutions solutions) {
         if (solutions.isTargeting(Milestone.Calibration)) {
             for (Head h : machine.getHeads()) {
-                if (h instanceof ReferenceHead) {
-                    ReferenceHead head = (ReferenceHead) h;
+                if (h instanceof ReferenceHead head) {
                     ReferenceCamera defaultCamera = null;
                     try {
                         defaultCamera = (ReferenceCamera)head.getDefaultCamera();
@@ -147,13 +147,13 @@ public class CalibrationSolutions implements Solutions.Subject {
                     }
                     if (defaultCamera != null) {
                         for (Camera camera : head.getCameras()) {
-                            if (camera instanceof ReferenceCamera) {
-                                perDownLookingCameraSolutions(solutions, head, defaultCamera, defaultNozzle, (ReferenceCamera) camera);
+                            if (camera instanceof ReferenceCamera referenceCamera) {
+                                perDownLookingCameraSolutions(solutions, head, defaultCamera, defaultNozzle, referenceCamera);
                             }
                         }
                         for (Nozzle nozzle : head.getNozzles()) {
-                            if (nozzle instanceof ReferenceNozzle) {
-                                perNozzleSolutions(solutions, head, defaultCamera, defaultNozzle, (ReferenceNozzle) nozzle);
+                            if (nozzle instanceof ReferenceNozzle referenceNozzle) {
+                                perNozzleSolutions(solutions, head, defaultCamera, defaultNozzle, referenceNozzle);
                             }
                         }
                         perHeadSolutions(solutions, head, defaultCamera);
@@ -172,8 +172,8 @@ public class CalibrationSolutions implements Solutions.Subject {
             }
             if (defaultCamera != null && defaultNozzle  != null) {
                 for (Camera camera : machine.getCameras()) {
-                    if (camera instanceof ReferenceCamera) {
-                        perUpLookingCameraSolutions(solutions, defaultCamera, defaultNozzle, (ReferenceCamera) camera);
+                    if (camera instanceof ReferenceCamera referenceCamera1) {
+                        perUpLookingCameraSolutions(solutions, defaultCamera, defaultNozzle, referenceCamera1);
                     }
                 }
             }
@@ -193,8 +193,7 @@ public class CalibrationSolutions implements Solutions.Subject {
                 CoordinateAxis rawAxisX = HeadSolutions.getRawAxis(machine, camera.getAxisX());
                 CoordinateAxis rawAxisY = HeadSolutions.getRawAxis(machine, camera.getAxisY());
                 for (CoordinateAxis rawAxis : new CoordinateAxis[] {rawAxisX, rawAxisY}) {
-                    if (rawAxis instanceof ReferenceControllerAxis) {
-                        ReferenceControllerAxis axis = (ReferenceControllerAxis)rawAxis;
+                    if (rawAxis instanceof ReferenceControllerAxis axis) {
                         BacklashCompensationMethod oldMethod = axis.getBacklashCompensationMethod();
                         Length oldOffset = axis.getBacklashOffset();
                         Length oldSneakUp = axis.getSneakUpOffset();
@@ -1034,7 +1033,7 @@ public class CalibrationSolutions implements Solutions.Subject {
         step = 0;
         for (double stepPos = -stepTestMm/2; stepPos < stepTestMm/2; stepPos += stepMm*fraction) {
             step++;
-            double randomDistance = Math.signum(Math.random()-0.5)*Math.exp(Math.random()*rangeLog + minLog);
+            double randomDistance = Math.signum(ThreadLocalRandom.current().nextDouble()-0.5)*Math.exp(ThreadLocalRandom.current().nextDouble()*rangeLog + minLog);
             Location startMoveLocation = displacedAxisLocation(movable, axis, location, 
                     randomDistance*mmAxis, false);
             movable.moveTo(startMoveLocation);

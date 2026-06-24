@@ -67,8 +67,8 @@ public class MovableUtils {
 
     public static void fireTargetedUserAction(HeadMountable hm, boolean jogging) {
         Machine machine = Configuration.get().getMachine();
-        if (machine instanceof AbstractMachine) {
-            ((AbstractMachine)machine).fireMachineTargetedUserAction(hm, jogging);
+        if (machine instanceof AbstractMachine abstractMachine) {
+            abstractMachine.fireMachineTargetedUserAction(hm, jogging);
         }
     }
 

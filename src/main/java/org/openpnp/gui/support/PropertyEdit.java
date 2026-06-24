@@ -1,5 +1,7 @@
 package org.openpnp.gui.support;
 
+import java.io.Serial;
+
 import javax.swing.undo.AbstractUndoableEdit;
 import javax.swing.undo.CannotRedoException;
 import javax.swing.undo.CannotUndoException;
@@ -7,6 +9,7 @@ import javax.swing.undo.CannotUndoException;
 import org.apache.commons.beanutils.PropertyUtils;
 
 public class PropertyEdit extends AbstractUndoableEdit {
+    @Serial
     private static final long serialVersionUID = 1L;
     
     final String presentationName;

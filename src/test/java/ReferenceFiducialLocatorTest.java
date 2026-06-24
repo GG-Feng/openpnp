@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.junit.jupiter.api.Test;
 import org.openpnp.machine.reference.vision.ReferenceFiducialLocator;
@@ -12,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ReferenceFiducialLocatorTest {
     static Placement createPlacement(double x, double y) {
         Location l = new Location(LengthUnit.Millimeters, x, y, 0, 0);
-        Placement p = new Placement(Math.random() + "");
+        Placement p = new Placement(ThreadLocalRandom.current().nextDouble() + "");
         p.setLocation(l);
         return p;
     }
@@ -49,7 +50,7 @@ public class ReferenceFiducialLocatorTest {
         points.add(createPlacement(100, 0));
         points.add(createPlacement(110, 40));
         for (int i = 0; i < 100; i++) {
-            points.add(createPlacement(Math.random() * 109, Math.random() * 49));
+            points.add(createPlacement(ThreadLocalRandom.current().nextDouble() * 109, ThreadLocalRandom.current().nextDouble() * 49));
         }
         long t = System.currentTimeMillis();
         List<Placement> results = ReferenceFiducialLocator.getBestFiducials(points);

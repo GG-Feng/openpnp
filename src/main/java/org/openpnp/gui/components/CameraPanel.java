@@ -112,8 +112,8 @@ public class CameraPanel extends JPanel {
             camerasCombo.insertItemAt(SHOW_ALL_ITEM_H, 1);
             camerasCombo.insertItemAt(SHOW_ALL_ITEM_V, 2);
         }
-        if (camera instanceof AbstractCamera) {
-            ((AbstractCamera) camera).addPropertyChangeListener("shownInMultiCameraView", 
+        if (camera instanceof AbstractCamera abstractCamera) {
+            abstractCamera.addPropertyChangeListener("shownInMultiCameraView", 
                     new PropertyChangeListener() {
                         
                         @Override
@@ -135,8 +135,7 @@ public class CameraPanel extends JPanel {
         }
         for (int i = 0; i < camerasCombo.getItemCount(); i++) {
             Object o = camerasCombo.getItemAt(i);
-            if (o instanceof CameraItem) {
-                CameraItem cameraItem = (CameraItem) o;
+            if (o instanceof CameraItem cameraItem) {
                 if (cameraItem.getCamera() == camera) {
                     camerasCombo.removeItemAt(i);
                     break;
@@ -180,8 +179,8 @@ public class CameraPanel extends JPanel {
         }
         for (int i = 0; i < camerasCombo.getItemCount(); i++) {
             Object o = camerasCombo.getItemAt(i);
-            if (o instanceof CameraItem) {
-                Camera c = ((CameraItem) o).getCamera();
+            if (o instanceof CameraItem item) {
+                Camera c = item.getCamera();
                 if (c == camera) {
                     camerasCombo.setSelectedIndex(i);
                     return selectedCameraView;

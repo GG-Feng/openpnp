@@ -53,7 +53,7 @@ public class SignalersPropertySheetHolder extends SimplePropertySheetHolder {
                 return;
             }
             try {
-                Signaler signaler = cls.newInstance();
+                Signaler signaler = cls.getDeclaredConstructor().newInstance();
 
                 machine.addSignaler(signaler);
             }

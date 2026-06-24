@@ -41,7 +41,7 @@ public class NozzleTipsPropertySheetHolder extends SimplePropertySheetHolder {
             Configuration configuration = Configuration.get();
             Class<? extends NozzleTip> cls = ReferenceNozzleTip.class;
             try {
-                NozzleTip nozzleTip = cls.newInstance();
+                NozzleTip nozzleTip = cls.getDeclaredConstructor().newInstance();
 
                 configuration.getMachine().addNozzleTip(nozzleTip);
             }

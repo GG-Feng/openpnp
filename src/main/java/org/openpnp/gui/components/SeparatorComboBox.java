@@ -154,8 +154,8 @@ public class SeparatorComboBox extends JComboBox implements KeyListener {
 
         public Component getListCellRendererComponent(JList list, Object value, int index,
                 boolean isSelected, boolean cellHasFocus) {
-            if (value instanceof JSeparator) {
-                return (JSeparator) value;
+            if (value instanceof JSeparator separator) {
+                return separator;
             }
             else {
                 return renderer.getListCellRendererComponent(list, value, index, isSelected,

@@ -148,8 +148,7 @@ public class PseudoPlacement extends Placement {
             super.propertyChange(evt);
             return;
         }
-        if (evt instanceof IndexedPropertyChangeEvent) {
-            IndexedPropertyChangeEvent iPCE = (IndexedPropertyChangeEvent) evt;
+        if (evt instanceof IndexedPropertyChangeEvent iPCE) {
             if (iPCE.getNewValue() == null && 
                     ((iPCE.getPropertyName().equals("placement") && leaf.definition.equals(((Placement) iPCE.getOldValue()).definition)) || 
                     (iPCE.getPropertyName().equals("child") && isInBranches((PlacementsHolderLocation<?>) iPCE.getOldValue())))) {

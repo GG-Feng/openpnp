@@ -175,7 +175,7 @@ public class ScriptingTest {
         int numThreads = 20;
         ExecutorService es = Executors.newCachedThreadPool();
         for (int threadId = 0; threadId < numThreads; threadId++) {
-            final Integer innerThreadId = new Integer(threadId);
+            final Integer innerThreadId = Integer.valueOf(threadId);
             es.execute(new Runnable() {
                 @Override
                 public void run() {

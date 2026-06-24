@@ -54,7 +54,7 @@ public class NozzlesPropertySheetHolder extends SimplePropertySheetHolder {
                 return;
             }
             try {
-                Nozzle nozzle = cls.newInstance();
+                Nozzle nozzle = cls.getDeclaredConstructor().newInstance();
 
                 head.addNozzle(nozzle);
             }

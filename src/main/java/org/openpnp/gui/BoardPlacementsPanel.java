@@ -545,7 +545,7 @@ public class BoardPlacementsPanel extends JPanel {
         
         BoardImporter boardImporter;
         try {
-            boardImporter = boardImporterClass.newInstance();
+            boardImporter = boardImporterClass.getDeclaredConstructor().newInstance();
         }
         catch (Exception e) {
             MessageBoxes.errorBox(getTopLevelAncestor(), Translations.getString("BoardsPanel.BoardPlacements.Importer.Fail"), e); //$NON-NLS-1$

@@ -149,8 +149,8 @@ public abstract class AbstractMachine extends AbstractModelObject implements Mac
             if (type != Axis.Type.Z) {
                 // Unless it's Z, we look for transforms on top.
                 for (Axis axis : getAxes()) {
-                    if (axis instanceof AbstractSingleTransformedAxis 
-                            && ((AbstractSingleTransformedAxis)axis).getInputAxis() == defaultAxis) {
+                    if (axis instanceof AbstractSingleTransformedAxis transformedAxis 
+                            && transformedAxis.getInputAxis() == defaultAxis) {
                         defaultAxis = (AbstractAxis) axis;
                         break;
                     }
@@ -158,8 +158,8 @@ public abstract class AbstractMachine extends AbstractModelObject implements Mac
             }
             // Look for linear transforms on top-
             for (Axis axis : getAxes()) {
-                if (axis instanceof ReferenceLinearTransformAxis 
-                        && ((ReferenceLinearTransformAxis)axis).getPrimaryInputAxis() == defaultAxis) {
+                if (axis instanceof ReferenceLinearTransformAxis transformAxis 
+                        && transformAxis.getPrimaryInputAxis() == defaultAxis) {
                     defaultAxis = (AbstractAxis) axis;
                     break;
                 }

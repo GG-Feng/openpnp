@@ -26,6 +26,7 @@ import java.awt.Graphics2D;
 import java.util.HashMap;
 import java.util.Map.Entry;
 import java.util.TreeMap;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.BiFunction;
 
 import org.openpnp.gui.MainFrame;
@@ -285,36 +286,36 @@ public class SimulationModeMachine extends ReferenceMachine {
 
     public void resetAllFeeders() {
         for (Feeder feeder : getFeeders()) {
-            if (feeder instanceof ReferenceStripFeeder) {
-                ((ReferenceStripFeeder) feeder).setFeedCount(0);
+            if (feeder instanceof ReferenceStripFeeder stripFeeder) {
+                stripFeeder.setFeedCount(0);
             }
-            if (feeder instanceof BlindsFeeder) {
-                ((BlindsFeeder) feeder).setFeedCount(0);
+            if (feeder instanceof BlindsFeeder blindsFeeder) {
+                blindsFeeder.setFeedCount(0);
             }
         }
     }
 
     public void setMachineTableZ(Length machineTableZ) {
         for (Feeder feeder : getFeeders()) {
-            if (feeder instanceof ReferenceFeeder) {
-                ((ReferenceFeeder) feeder)
-                .setLocation(((ReferenceFeeder) feeder).getLocation()
+            if (feeder instanceof ReferenceFeeder referenceFeeder) {
+                referenceFeeder
+                .setLocation(referenceFeeder.getLocation()
                         .derive(null, null, 
-                                machineTableZ.convertToUnits(((ReferenceFeeder) feeder).getLocation().getUnits())
+                                machineTableZ.convertToUnits(referenceFeeder.getLocation().getUnits())
                                 .getValue(), 
                                 null));
             }
-            if (feeder instanceof ReferenceStripFeeder) {
-                ((ReferenceStripFeeder) feeder)
-                .setReferenceHoleLocation(((ReferenceStripFeeder) feeder).getReferenceHoleLocation()
+            if (feeder instanceof ReferenceStripFeeder stripFeeder) {
+                stripFeeder
+                .setReferenceHoleLocation(stripFeeder.getReferenceHoleLocation()
                         .derive(null, null, 
-                                machineTableZ.convertToUnits(((ReferenceStripFeeder) feeder).getReferenceHoleLocation().getUnits())
+                                machineTableZ.convertToUnits(stripFeeder.getReferenceHoleLocation().getUnits())
                                 .getValue(), 
                                 null));
-                ((ReferenceStripFeeder) feeder)
-                .setLastHoleLocation(((ReferenceStripFeeder) feeder).getLastHoleLocation()
+                stripFeeder
+                .setLastHoleLocation(stripFeeder.getLastHoleLocation()
                         .derive(null, null, 
-                                machineTableZ.convertToUnits(((ReferenceStripFeeder) feeder).getLastHoleLocation().getUnits())
+                                machineTableZ.convertToUnits(stripFeeder.getLastHoleLocation().getUnits())
                                 .getValue(), 
                                 null));
             }
@@ -326,11 +327,11 @@ public class SimulationModeMachine extends ReferenceMachine {
                     null));
         }
         for (Camera camera : getCameras()) {
-            if (camera instanceof ReferenceCamera) {
-                ((ReferenceCamera) camera)
-                .setHeadOffsets(((ReferenceCamera) camera).getHeadOffsets()
+            if (camera instanceof ReferenceCamera referenceCamera) {
+                referenceCamera
+                .setHeadOffsets(referenceCamera.getHeadOffsets()
                         .derive(null, null, 
-                                machineTableZ.convertToUnits(((ReferenceCamera) camera).getHeadOffsets().getUnits())
+                                machineTableZ.convertToUnits(referenceCamera.getHeadOffsets().getUnits())
                                 .getValue(), 
                                 null));
             }
@@ -340,8 +341,8 @@ public class SimulationModeMachine extends ReferenceMachine {
     public static SimulationModeMachine getSimulationModeMachine() {
         Machine machine = Configuration.get()
                 .getMachine();
-        if (machine instanceof SimulationModeMachine) {
-            return (SimulationModeMachine) machine;
+        if (machine instanceof SimulationModeMachine modeMachine) {
+            return modeMachine;
         }
         return null;
     }
@@ -366,8 +367,8 @@ public class SimulationModeMachine extends ReferenceMachine {
                     Camera camera = actuator.getHead().getDefaultCamera();
                     if (camera instanceof ImageCamera) {
                         for (Nozzle nozzle : actuator.getHead().getNozzles()) {
-                            if (nozzle instanceof ReferenceNozzle 
-                                    && ((ReferenceNozzle) nozzle).getVacuumActuator() == actuator) {
+                            if (nozzle instanceof ReferenceNozzle referenceNozzle 
+                                    && referenceNozzle.getVacuumActuator() == actuator) {
                                 // Got the vacuum actuator, which is a signal to check for pick/place.
                                 if (nozzle.getPart() != null) {
                                     if ((Boolean)value == true) {
@@ -435,9 +436,9 @@ public class SimulationModeMachine extends ReferenceMachine {
         SimulationModeMachine machine = getSimulationModeMachine();
         if (machine == null || machine.getSimulationMode() == SimulationMode.Off) {
             // Not a simulation machine. Just take the momentary nominal location.
-            if (plainMachine instanceof ReferenceMachine) {
+            if (plainMachine instanceof ReferenceMachine referenceMachine) {
                 double cameraTime = NanosecondTime.getRuntimeSeconds();
-                Motion momentary = ((ReferenceMachine)plainMachine).getMotionPlanner()
+                Motion momentary = referenceMachine.getMotionPlanner()
                         .getMomentaryMotion(cameraTime);
                 AxesLocation axesLocation = momentary.getMomentaryLocation(cameraTime - momentary.getPlannedTime0());
                 try {
@@ -535,13 +536,13 @@ public class SimulationModeMachine extends ReferenceMachine {
                         LocationOption.SuppressStaticCompensation,
                         LocationOption.SuppressDynamicCompensation);
                 // If the part rotation is wanted, we need to adjust the 
-                if (partRotation && hm instanceof Nozzle) {
+                if (partRotation && hm instanceof Nozzle nozzle) {
                     Double rotationOffset = rotationModeOffsetAtPick.get(hm);
                     if (rotationOffset != null) {
                         location = location.derive(null, null, null, location.getRotation() + rotationOffset);
                     }
                     else {
-                        rotationOffset = ((Nozzle)hm).getRotationModeOffset();
+                        rotationOffset = nozzle.getRotationModeOffset();
                         if (rotationOffset != null) {
                             location = location.derive(null, null, null, location.getRotation() + rotationOffset);
                         }
@@ -560,13 +561,13 @@ public class SimulationModeMachine extends ReferenceMachine {
         if (looking == Looking.Down) {
             // This is a down-looking camera, apply the homing error. 
             for (Driver driver : mappedAxes.getAxesDrivers(machine)) {
-                if (driver instanceof NullDriver) {
-                    AxesLocation homingOffsets = ((NullDriver)driver).getHomingOffsets();
+                if (driver instanceof NullDriver nullDriver) {
+                    AxesLocation homingOffsets = nullDriver.getHomingOffsets();
                     // Apply homing offset
                     axesLocation = axesLocation.subtract(homingOffsets);
                 }
-                else if (driver instanceof GcodeDriver) {
-                    ReferenceDriverCommunications comms = ((GcodeDriver) driver).getCommunications();
+                else if (driver instanceof GcodeDriver gcodeDriver) {
+                    ReferenceDriverCommunications comms = gcodeDriver.getCommunications();
                     GcodeServer server = comms.getGcodeServer();
                     if (server != null) {
                         AxesLocation homingOffsets = server.getHomingOffsets();
@@ -587,8 +588,8 @@ public class SimulationModeMachine extends ReferenceMachine {
         AxesLocation axesLocation = function.apply(momentary, cameraTime - momentary.getPlannedTime0());
         // Then override this with location data from any GcodeDriver that runs in simulation. 
         for (Driver driver : machine.getDrivers()) {
-            if (driver instanceof GcodeDriver) {
-                ReferenceDriverCommunications comms = ((GcodeDriver) driver).getCommunications();
+            if (driver instanceof GcodeDriver gcodeDriver) {
+                ReferenceDriverCommunications comms = gcodeDriver.getCommunications();
                 GcodeServer server = comms.getGcodeServer();
                 if (server != null) {
                     momentary = server
@@ -651,11 +652,11 @@ public class SimulationModeMachine extends ReferenceMachine {
                 }
             }
             if (machine.getSimulatedCameraNoise() > 0) { 
-                for (int noise = (int) (Math.random()*machine.getSimulatedCameraNoise()); noise > 0; noise--) {
-                    int x = (int) (Math.random()*width) - 1;
-                    int y = (int) (Math.random()*height) - 1;
-                    gFrame.setColor(new Color(255, 255, 255, (int)(Math.random()*16)));
-                    gFrame.drawLine(x, y, x+(int)(Math.random()*3-1.0), y+(int)(Math.random()*3-1.0));
+                for (int noise = (int) (ThreadLocalRandom.current().nextDouble()*machine.getSimulatedCameraNoise()); noise > 0; noise--) {
+                    int x = (int) (ThreadLocalRandom.current().nextDouble()*width) - 1;
+                    int y = (int) (ThreadLocalRandom.current().nextDouble()*height) - 1;
+                    gFrame.setColor(new Color(255, 255, 255, (int)(ThreadLocalRandom.current().nextDouble()*16)));
+                    gFrame.drawLine(x, y, x+(int)(ThreadLocalRandom.current().nextDouble()*3-1.0), y+(int)(ThreadLocalRandom.current().nextDouble()*3-1.0));
                 }
             }
         }

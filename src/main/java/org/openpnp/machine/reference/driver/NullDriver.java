@@ -20,6 +20,7 @@
 package org.openpnp.machine.reference.driver;
 
 import java.io.IOException;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.openpnp.Translations;
 import org.openpnp.gui.support.Wizard;
@@ -73,8 +74,8 @@ public class NullDriver extends AbstractDriver {
     public void home(Machine machine) throws Exception {
         Logger.debug("home()"); //$NON-NLS-1$
         checkEnabled();
-        if (machine instanceof SimulationModeMachine) {
-            Location homingError = ((SimulationModeMachine) machine).getHomingError(); 
+        if (machine instanceof SimulationModeMachine modeMachine) {
+            Location homingError = modeMachine.getHomingError(); 
             homingOffsets = new AxesLocation(machine, this, (axis) 
                     -> (axis.getType() == Axis.Type.X ? homingError.getLengthX() :
                         axis.getType() == Axis.Type.Y ? homingError.getLengthY() : 
@@ -178,7 +179,7 @@ public class NullDriver extends AbstractDriver {
 
     @Override
     public String actuatorRead(Actuator actuator) throws Exception {
-        return Math.random() + ""; //$NON-NLS-1$
+        return ThreadLocalRandom.current().nextDouble() + ""; //$NON-NLS-1$
     }
 
     @Override
@@ -234,22 +235,22 @@ public class NullDriver extends AbstractDriver {
     @Override
     public void migrateDriver(Machine machine) throws Exception {
         machine.addDriver(this);
-        if (machine instanceof ReferenceMachine) {
-            createAxisMappingDefaults((ReferenceMachine) machine);
+        if (machine instanceof ReferenceMachine referenceMachine) {
+            createAxisMappingDefaults(referenceMachine);
             // Migrate feedrates etc.
             for (Axis axis : machine.getAxes()) {
-                if (axis instanceof ReferenceControllerAxis) {
+                if (axis instanceof ReferenceControllerAxis controllerAxis) {
                     double feedRateMmPerMinute = this.feedRateMmPerMinute;
                     if (axis.getType() ==Type.Rotation) { 
                         // like in the original NullDriver simulation, rotation is at 10 x speed
                         feedRateMmPerMinute *= 10.0;
                     }
                     // Migrate the feedrate to the axes but change to mm/s.
-                    ((ReferenceControllerAxis) axis).setFeedratePerSecond(new Length(feedRateMmPerMinute/60.0, getUnits()));
+                    controllerAxis.setFeedratePerSecond(new Length(feedRateMmPerMinute/60.0, getUnits()));
                     // Assume 0.5s average acceleration to reach top speed. v = a*t => a = v/t
-                    ((ReferenceControllerAxis) axis).setAccelerationPerSecond2(new Length(feedRateMmPerMinute/60/0.5, getUnits()));
+                    controllerAxis.setAccelerationPerSecond2(new Length(feedRateMmPerMinute/60/0.5, getUnits()));
                     // Switch off jerk by default.
-                    ((ReferenceControllerAxis) axis).setJerkPerSecond3(new Length(0, getUnits()));
+                    controllerAxis.setJerkPerSecond3(new Length(0, getUnits()));
                 }
             }
             // Switch the driver limit off, only the axes' limits remains.

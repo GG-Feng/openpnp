@@ -32,9 +32,9 @@ public class ConvertModelToKeyPoints extends CvStage {
         }
         Result result = pipeline.getExpectedResult(modelStageName);
         Object model = result.model;
-        if (model instanceof List) {
+        if (model instanceof List list) {
             List<KeyPoint> points = new ArrayList<>();
-            for (Object o : ((List) model)) {
+            for (Object o : list) {
                 points.add(convertToKeyPoint(o));
             }
             return new Result(null, points);
@@ -46,21 +46,17 @@ public class ConvertModelToKeyPoints extends CvStage {
     }
 
     private static KeyPoint convertToKeyPoint(Object keyPointHolder) throws Exception {
-        if (keyPointHolder instanceof Result.Circle) {
-            Result.Circle circle = (Result.Circle) keyPointHolder;
+        if (keyPointHolder instanceof Result.Circle circle) {
             return new KeyPoint((float) circle.x, (float) circle.y, (float) circle.diameter);
         }
-        else if (keyPointHolder instanceof Point) {
-            Point point = (Point) keyPointHolder;
+        else if (keyPointHolder instanceof Point point) {
             return new KeyPoint((float) point.x, (float) point.y, 0);
         }
-        else if (keyPointHolder instanceof RotatedRect) {
-            RotatedRect rotatedRect = (RotatedRect) keyPointHolder;
+        else if (keyPointHolder instanceof RotatedRect rotatedRect) {
             return new KeyPoint((float) rotatedRect.center.x, (float) rotatedRect.center.y, 0,
                     (float) rotatedRect.angle);
         }
-        else if (keyPointHolder instanceof TemplateMatch) {
-            TemplateMatch templateMatch = (TemplateMatch) keyPointHolder;
+        else if (keyPointHolder instanceof TemplateMatch templateMatch) {
             float width = (float) templateMatch.width;
             float height = (float) templateMatch.height;
             float x = (float) templateMatch.x + (width / 2);

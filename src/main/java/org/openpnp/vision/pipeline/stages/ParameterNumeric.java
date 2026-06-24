@@ -141,11 +141,11 @@ public class ParameterNumeric extends CvAbstractScalarParameterStage {
             case MillimetersToPixels:
             case SquareMillimetersToPixels:
                 Camera camera = (Camera) pipeline.getProperty("camera");
-                if (value instanceof Length) {
-                    return VisionUtils.toPixels((Length) value, camera);
+                if (value instanceof Length length) {
+                    return VisionUtils.toPixels(length, camera);
                 }
-                else if (value instanceof Area) {
-                    return VisionUtils.toPixels((Area) value, camera);
+                else if (value instanceof Area area) {
+                    return VisionUtils.toPixels(area, camera);
                 }
         }
         return asNumeric(value); 
@@ -186,17 +186,17 @@ public class ParameterNumeric extends CvAbstractScalarParameterStage {
 
     protected double asNumeric(Object value) {
         double num;
-        if (value instanceof Double) {
-            num = (double)value;
+        if (value instanceof Double double1) {
+            num = double1;
         }
-        else if (value instanceof Integer) {
-            num = (double)(int)value;
+        else if (value instanceof Integer integer) {
+            num = (double)(int)integer;
         }
-        else if (value instanceof Length) {
-            num = ((Length)value).convertToUnits(LengthUnit.Millimeters).getValue();
+        else if (value instanceof Length length) {
+            num = length.convertToUnits(LengthUnit.Millimeters).getValue();
         }
-        else if (value instanceof Area) {
-            num = ((Area)value).convertToUnits(AreaUnit.SquareMillimeters).getValue();
+        else if (value instanceof Area area) {
+            num = area.convertToUnits(AreaUnit.SquareMillimeters).getValue();
         }
         else {
             num = getDefaultValue();
@@ -214,11 +214,11 @@ public class ParameterNumeric extends CvAbstractScalarParameterStage {
 
     @Override
     public String displayValue(Object value) {
-        if (value instanceof Length) {
-            return new LengthConverter().convertForward(((Length)value));
+        if (value instanceof Length length) {
+            return new LengthConverter().convertForward(length);
         }
-        else if (value instanceof Area) {
-            return new AreaConverter("%.4f").convertForward(((Area)value));
+        else if (value instanceof Area area) {
+            return new AreaConverter("%.4f").convertForward(area);
         }
         return String.valueOf(value);
     }

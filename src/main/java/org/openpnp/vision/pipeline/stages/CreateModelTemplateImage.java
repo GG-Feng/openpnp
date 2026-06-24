@@ -76,17 +76,17 @@ public class CreateModelTemplateImage extends CvStage {
             return null;
         }
 
-        if (modelResult.model instanceof RotatedRect) {
+        if (modelResult.model instanceof RotatedRect rotatedRect) {
 
-            rect = ((RotatedRect) modelResult.model).clone();
+            rect = rotatedRect.clone();
 
         }
         else if (
 
-        modelResult.model instanceof List<?>
+        modelResult.model instanceof List<?> list
                 && ((List<?>) modelResult.model).get(0) instanceof RotatedRect) {
 
-            rect = ((RotatedRect) ((List<?>) modelResult.model).get(0)).clone();
+            rect = ((RotatedRect) list.get(0)).clone();
         }
         else {
             // we only handle RotatedRects

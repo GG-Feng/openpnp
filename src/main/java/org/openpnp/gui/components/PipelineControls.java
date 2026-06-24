@@ -380,8 +380,7 @@ public abstract class PipelineControls extends JPanel {
         int formRow = 2;
         for (CvAbstractParameterStage parameter : parameterStages) {
             //Logger.trace("    rebuild "+parameter.getParameterName()+" invokation "+invokation);
-            if (parameter instanceof CvAbstractScalarParameterStage) {
-                CvAbstractScalarParameterStage scalarParameter = (CvAbstractScalarParameterStage) parameter;
+            if (parameter instanceof CvAbstractScalarParameterStage scalarParameter) {
                 try {
                     JLabel lbl = new JLabel(parameter.getParameterLabel());
                     lbl.setToolTipText(parameter.getParameterDescription());

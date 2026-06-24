@@ -108,9 +108,9 @@ public abstract class AbstractDriver extends AbstractModelObject implements Driv
     public List<ControllerAxis> getAxes(ReferenceMachine machine) {
         List<ControllerAxis> list = new ArrayList<>(); 
         for (org.openpnp.spi.Axis axis : machine.getAxes()) {
-            if (axis instanceof ControllerAxis) {
-                if (((ControllerAxis) axis).getDriver() == this) {
-                    list.add((ControllerAxis) axis);
+            if (axis instanceof ControllerAxis controllerAxis) {
+                if (controllerAxis.getDriver() == this) {
+                    list.add(controllerAxis);
                 }
             }
         }
@@ -133,15 +133,15 @@ public abstract class AbstractDriver extends AbstractModelObject implements Driv
                 // care about shared/dedicated axes or a single nozzle test GcodeDriver.  
                 ReferenceControllerAxis axisZ = migrateAxis(machine, Axis.Type.Z, hm.getName());
                 ReferenceControllerAxis axisRotation = migrateAxis(machine, Axis.Type.Rotation, hm.getName());
-                if (hm instanceof ReferenceNozzle) {
-                    axisRotation.setLimitRotation(((ReferenceNozzle) hm).isLimitRotation());
+                if (hm instanceof ReferenceNozzle nozzle) {
+                    axisRotation.setLimitRotation(nozzle.isLimitRotation());
                 }
                 ((AbstractHeadMountable)hm).setAxisX(axisX);
                 ((AbstractHeadMountable)hm).setAxisY(axisY);
                 ((AbstractHeadMountable)hm).setAxisZ(axisZ);
                 ((AbstractHeadMountable)hm).setAxisRotation(axisRotation);
-                if (hm instanceof ReferenceNozzle) {
-                    ((ReferenceNozzle)hm).migrateSafeZ();
+                if (hm instanceof ReferenceNozzle nozzle1) {
+                    nozzle1.migrateSafeZ();
                 }
             }
             // No movable actuators mapped for these test drivers.

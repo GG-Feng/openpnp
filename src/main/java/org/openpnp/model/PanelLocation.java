@@ -144,8 +144,8 @@ public class PanelLocation extends PlacementsHolderLocation<PanelLocation> {
     public static void setParentsOfAllDescendants(PanelLocation panelLocation) {
         for (PlacementsHolderLocation<?> child : panelLocation.getChildren() ) {
             child.setParent(panelLocation);
-            if (child instanceof PanelLocation) {
-                PanelLocation.setParentsOfAllDescendants((PanelLocation) child);
+            if (child instanceof PanelLocation panelLocation1) {
+                PanelLocation.setParentsOfAllDescendants(panelLocation1);
             }
         }
     }
@@ -196,11 +196,11 @@ public class PanelLocation extends PlacementsHolderLocation<PanelLocation> {
                 leader = "    " + leader;
             }
             for (PlacementsHolderLocation<?> child : getPanel().getChildren()) {
-                if (child instanceof PanelLocation) {
-                    ((PanelLocation) child).dump(leader);
+                if (child instanceof PanelLocation panelLocation) {
+                    panelLocation.dump(leader);
                 }
-                if (child instanceof BoardLocation) {
-                    ((BoardLocation) child).dump(leader);
+                if (child instanceof BoardLocation boardLocation) {
+                    boardLocation.dump(leader);
                 }
             }
         }

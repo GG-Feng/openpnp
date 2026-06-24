@@ -195,12 +195,12 @@ public class Panel extends PlacementsHolder<Panel> implements PropertyChangeList
         version = panel.version;
         checkFids = panel.checkFids;
         for (PlacementsHolderLocation<?> child : panel.getChildren()) {
-            if (child instanceof PanelLocation) {
-                PanelLocation newPanelLocation = new PanelLocation((PanelLocation) child);
+            if (child instanceof PanelLocation location1) {
+                PanelLocation newPanelLocation = new PanelLocation(location1);
                 addChild(newPanelLocation);
             }
-            else if (child instanceof BoardLocation) {
-                BoardLocation newboardLocation = new BoardLocation((BoardLocation) child);
+            else if (child instanceof BoardLocation location) {
+                BoardLocation newboardLocation = new BoardLocation(location);
                 addChild(newboardLocation);
             }
         }
@@ -270,11 +270,11 @@ public class Panel extends PlacementsHolder<Panel> implements PropertyChangeList
                     + "children from a Panel definition - use addChild or removeChild instead.");
         }
         if (child != null) {
-            if (child instanceof BoardLocation) {
+            if (child instanceof BoardLocation location1) {
                 child = new BoardLocation((BoardLocation) child.getDefinition());
                 if (MainFrame.get().getJobTab().getJob().getRootPanelLocation().getPanel().isMember(this)) {
                     try {
-                        Configuration.get().resolveBoard(MainFrame.get().getJobTab().getJob(), (BoardLocation) child);
+                        Configuration.get().resolveBoard(MainFrame.get().getJobTab().getJob(), location1);
                     }
                     catch (Exception e) {
                         // TODO Auto-generated catch block
@@ -282,11 +282,11 @@ public class Panel extends PlacementsHolder<Panel> implements PropertyChangeList
                     }
                 }
             }
-            else if (child instanceof PanelLocation) {
+            else if (child instanceof PanelLocation location) {
                 child = new PanelLocation((PanelLocation) child.getDefinition());
                 if (MainFrame.get().getJobTab().getJob().getRootPanelLocation().getPanel().isMember(this)) {
                     try {
-                        Configuration.get().resolvePanel(MainFrame.get().getJobTab().getJob(), (PanelLocation) child);
+                        Configuration.get().resolvePanel(MainFrame.get().getJobTab().getJob(), location);
                     }
                     catch (Exception e) {
                         // TODO Auto-generated catch block
@@ -632,8 +632,8 @@ public class Panel extends PlacementsHolder<Panel> implements PropertyChangeList
                     ret.add(child);
                     return new Pair<List<PlacementsHolderLocation<?>>, Placement>(ret, placement);
                 }
-                if (child instanceof PanelLocation) {
-                    Pair<List<PlacementsHolderLocation<?>>, Placement> ret = ((PanelLocation) child).getPanel().getDescendantPlacement(remainderId);
+                if (child instanceof PanelLocation location) {
+                    Pair<List<PlacementsHolderLocation<?>>, Placement> ret = location.getPanel().getDescendantPlacement(remainderId);
                     if (ret != null) {
                         ret.first.add(0, child);
                         return ret;
@@ -691,8 +691,8 @@ public class Panel extends PlacementsHolder<Panel> implements PropertyChangeList
     public List<BoardLocation> getDescendantBoardLocations() {
         List<BoardLocation> retList = new ArrayList<>();
         for (PlacementsHolderLocation<?> child : children) {
-            if (child instanceof BoardLocation) {
-                retList.add((BoardLocation) child);
+            if (child instanceof BoardLocation location) {
+                retList.add(location);
             }
             else if (child instanceof PanelLocation) {
                 retList.addAll(((Panel) child.getPlacementsHolder()).getDescendantBoardLocations());
@@ -708,8 +708,8 @@ public class Panel extends PlacementsHolder<Panel> implements PropertyChangeList
     public List<PanelLocation> getDescendantPanelLocations() {
         List<PanelLocation> retList = new ArrayList<>();
         for (PlacementsHolderLocation<?> child : children) {
-            if (child instanceof PanelLocation) {
-                retList.add((PanelLocation) child);
+            if (child instanceof PanelLocation location) {
+                retList.add(location);
                 retList.addAll(((Panel) child.getPlacementsHolder()).getDescendantPanelLocations());
             }
         }
@@ -744,8 +744,8 @@ public class Panel extends PlacementsHolder<Panel> implements PropertyChangeList
             if (child.getPlacementsHolder().isDefinition(placementsHolder.getDefinition())) {
                 instanceCount++;
             }
-            else if (child instanceof PanelLocation) {
-                instanceCount += ((PanelLocation) child).getPanel().getInstanceCount(placementsHolder);
+            else if (child instanceof PanelLocation location) {
+                instanceCount += location.getPanel().getInstanceCount(placementsHolder);
             }
         }
         return instanceCount;
@@ -761,7 +761,7 @@ public class Panel extends PlacementsHolder<Panel> implements PropertyChangeList
             if (child.getPlacementsHolder() == placementsHolder) {
                 return true;
             }
-            else if (child instanceof PanelLocation && ((PanelLocation) child).getPanel().isMember(placementsHolder)) {
+            else if (child instanceof PanelLocation location && location.getPanel().isMember(placementsHolder)) {
                 return true;
             }
         }

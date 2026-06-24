@@ -133,12 +133,12 @@ public class ClosestModel extends CvStage {
                                                        .equals("")) {
 
             Result filterResult = pipeline.getExpectedResult(filterStageName);
-            if (filterResult.model instanceof RotatedRect) {
-                frect = ((RotatedRect) filterResult.model);
+            if (filterResult.model instanceof RotatedRect rect) {
+                frect = rect;
             }
-            else if (filterResult.model instanceof List<?>
+            else if (filterResult.model instanceof List<?> list
             && ((List<?>) filterResult.model).get(0) instanceof RotatedRect) {
-                frect = ((RotatedRect) ((List<?>) filterResult.model).get(0));
+                frect = ((RotatedRect) list.get(0));
             }
             else {
                 // we only handle RotatedRect filters

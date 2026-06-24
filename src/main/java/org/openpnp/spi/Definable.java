@@ -103,10 +103,10 @@ public interface Definable<T> extends PropertyChangeListener {
             //has changed
             if (evt.getSource() == definition && this != definition) {
                 try {
-                    if (evt instanceof IndexedPropertyChangeEvent) {
+                    if (evt instanceof IndexedPropertyChangeEvent event) {
                         //Call the setPropertyName(index, newValue) method on the defined object.
                         PropertyUtils.setIndexedProperty(this, evt.getPropertyName(), 
-                            ((IndexedPropertyChangeEvent) evt).getIndex(), evt.getNewValue());
+                            event.getIndex(), evt.getNewValue());
                     }
                     else {
                         //Call the setPropertyName(newValue) method on the defined object.

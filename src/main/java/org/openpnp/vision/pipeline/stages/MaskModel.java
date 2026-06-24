@@ -76,9 +76,7 @@ public class MaskModel extends CvStage {
         ArrayList<MatOfPoint> poly = new ArrayList<MatOfPoint>();
 
         Result result = pipeline.getExpectedResult(modelStageName);
-        if (result.model instanceof RotatedRect) {
-            // just one RotatedRect
-            RotatedRect rect = (RotatedRect) result.model;
+        if (result.model instanceof RotatedRect rect) {
             // we need this to extract the points
             Point[] points = new Point[4];
             // get the 4 points
@@ -91,16 +89,12 @@ public class MaskModel extends CvStage {
             Imgproc.fillPoly(mask, poly, new Scalar(255, 255, 255));
 
         }
-        else if (result.model instanceof Result.Circle) {
-            // just one circle
-            Result.Circle circle = (Result.Circle) result.model;
+        else if (result.model instanceof Result.Circle circle) {
             Imgproc.circle(mask, new Point(circle.x, circle.y), (int) circle.diameter / 2,
                     new Scalar(255, 255, 255), -1);
 
         }
-        else if (result.model instanceof List<?>) {
-            // we've got multiple Circles or RotatedRects, or contours
-            List multi = (List) result.model;
+        else if (result.model instanceof List multi) {
             if (multi.get(0) instanceof Result.Circle) {
                 // a collection of circles
                 for (int i = 0; i < multi.size(); i++) {

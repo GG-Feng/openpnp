@@ -1321,8 +1321,8 @@ public class NeoDen4Driver extends AbstractReferenceDriver {
     @Override
     public void migrateDriver(Machine machine) throws Exception {
         machine.addDriver(this);
-        if (machine instanceof ReferenceMachine) {
-            createAxisMappingDefaults((ReferenceMachine) machine);
+        if (machine instanceof ReferenceMachine referenceMachine) {
+            createAxisMappingDefaults(referenceMachine);
             AxesLocation homeLocation = new AxesLocation(machine, this, (axis) -> ( axis.getHomeCoordinate() ));
             for (ControllerAxis axis : homeLocation.getAxes(this)) {
                 if (axis.getType() == Axis.Type.X) {

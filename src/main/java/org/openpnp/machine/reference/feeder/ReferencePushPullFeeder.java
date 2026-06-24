@@ -1428,8 +1428,7 @@ public class ReferencePushPullFeeder extends ReferenceFeeder {
         // Get all the feeders with the right type.
         List<ReferencePushPullFeeder> list = new ArrayList<>();
         for (Feeder feeder : pool) {
-            if (feeder instanceof ReferencePushPullFeeder) {
-                ReferencePushPullFeeder pushPullFeeder = (ReferencePushPullFeeder) feeder;
+            if (feeder instanceof ReferencePushPullFeeder pushPullFeeder) {
                 list.add(pushPullFeeder);
             }
         }

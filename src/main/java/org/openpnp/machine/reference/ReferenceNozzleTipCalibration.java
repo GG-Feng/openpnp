@@ -701,8 +701,8 @@ public class ReferenceNozzleTipCalibration extends AbstractModelObject {
 
         Camera camera = VisionUtils.getBottomVisionCamera();
         ReferenceCamera referenceCamera = null;
-        if (camera instanceof ReferenceCamera) {
-            referenceCamera = (ReferenceCamera)camera;
+        if (camera instanceof ReferenceCamera referenceCamera1) {
+            referenceCamera = referenceCamera1;
         }
 
         // Note: we do not apply the tool specific calibration offset here
@@ -889,8 +889,8 @@ public class ReferenceNozzleTipCalibration extends AbstractModelObject {
     public static void resetAllNozzleTips() {
         // Reset all nozzle tip calibrations, as they have become invalid due to some machine configuration change.
         for (NozzleTip nt: Configuration.get().getMachine().getNozzleTips()) {
-            if (nt instanceof ReferenceNozzleTip) {
-                ((ReferenceNozzleTip)nt).getCalibration().resetAll();
+            if (nt instanceof ReferenceNozzleTip tip) {
+                tip.getCalibration().resetAll();
             }
         }
     }
@@ -959,16 +959,16 @@ public class ReferenceNozzleTipCalibration extends AbstractModelObject {
                 return null;
             }
             for (Object result : results) {
-                if ((result) instanceof Result.Circle) {
-                    Result.Circle circle = ((Result.Circle) result);
+                if ((result) instanceof Result.Circle circle1) {
+                    Result.Circle circle = circle1;
                     locations.add(VisionUtils.getPixelCenterOffsets(camera, circle.x, circle.y));
                 }
-                else if ((result) instanceof KeyPoint) {
-                    KeyPoint keyPoint = ((KeyPoint) result);
+                else if ((result) instanceof KeyPoint point) {
+                    KeyPoint keyPoint = point;
                     locations.add(VisionUtils.getPixelCenterOffsets(camera, keyPoint.pt.x, keyPoint.pt.y));
                 }
-                else if ((result) instanceof RotatedRect) {
-                    RotatedRect rect = ((RotatedRect) result);
+                else if ((result) instanceof RotatedRect rotatedRect) {
+                    RotatedRect rect = rotatedRect;
                     locations.add(VisionUtils.getPixelCenterOffsets(camera, rect.center.x, rect.center.y));
                 }
                 else {

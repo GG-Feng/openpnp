@@ -249,19 +249,19 @@ public class Motion {
                 ControllerAxis axis = entry.getKey();
                 double sMin = Double.NEGATIVE_INFINITY;
                 double sMax = Double.POSITIVE_INFINITY;
-                if (axis instanceof ReferenceControllerAxis) {
-                    if (((ReferenceControllerAxis) axis).isSoftLimitLowEnabled()) {
-                        sMin = ((ReferenceControllerAxis) axis).getSoftLimitLow().convertToUnits(AxesLocation.getUnits()).getValue();
+                if (axis instanceof ReferenceControllerAxis controllerAxis) {
+                    if (controllerAxis.isSoftLimitLowEnabled()) {
+                        sMin = controllerAxis.getSoftLimitLow().convertToUnits(AxesLocation.getUnits()).getValue();
                     }
-                    if (((ReferenceControllerAxis) axis).isSoftLimitHighEnabled()) {
-                        sMax = ((ReferenceControllerAxis) axis).getSoftLimitHigh().convertToUnits(AxesLocation.getUnits()).getValue();
+                    if (controllerAxis.isSoftLimitHighEnabled()) {
+                        sMax = controllerAxis.getSoftLimitHigh().convertToUnits(AxesLocation.getUnits()).getValue();
                     }
                     if (hasOption(MotionOption.LimitToSafeZone)) {
-                        if (((ReferenceControllerAxis) axis).isSafeZoneLowEnabled()) {
-                            sMin = ((ReferenceControllerAxis) axis).getSafeZoneLow().convertToUnits(AxesLocation.getUnits()).getValue();
+                        if (controllerAxis.isSafeZoneLowEnabled()) {
+                            sMin = controllerAxis.getSafeZoneLow().convertToUnits(AxesLocation.getUnits()).getValue();
                         }
-                        if (((ReferenceControllerAxis) axis).isSafeZoneHighEnabled()) {
-                            sMax = ((ReferenceControllerAxis) axis).getSafeZoneHigh().convertToUnits(AxesLocation.getUnits()).getValue();
+                        if (controllerAxis.isSafeZoneHighEnabled()) {
+                            sMax = controllerAxis.getSafeZoneHigh().convertToUnits(AxesLocation.getUnits()).getValue();
                         }
                     }
                 }
@@ -472,19 +472,19 @@ public class Motion {
                         /euclideanDistance;
                 double sMin = Double.NEGATIVE_INFINITY;
                 double sMax = Double.POSITIVE_INFINITY;
-                if (axis instanceof ReferenceControllerAxis) {
-                    if (((ReferenceControllerAxis) axis).isSoftLimitLowEnabled()) {
-                        sMin = ((ReferenceControllerAxis) axis).getSoftLimitLow().convertToUnits(AxesLocation.getUnits()).getValue();
+                if (axis instanceof ReferenceControllerAxis controllerAxis1) {
+                    if (controllerAxis1.isSoftLimitLowEnabled()) {
+                        sMin = controllerAxis1.getSoftLimitLow().convertToUnits(AxesLocation.getUnits()).getValue();
                     }
-                    if (((ReferenceControllerAxis) axis).isSoftLimitHighEnabled()) {
-                        sMax = ((ReferenceControllerAxis) axis).getSoftLimitHigh().convertToUnits(AxesLocation.getUnits()).getValue();
+                    if (controllerAxis1.isSoftLimitHighEnabled()) {
+                        sMax = controllerAxis1.getSoftLimitHigh().convertToUnits(AxesLocation.getUnits()).getValue();
                     }
                     if (hasOption(MotionOption.LimitToSafeZone)) {
-                        if (((ReferenceControllerAxis) axis).isSafeZoneLowEnabled()) {
-                            sMin = ((ReferenceControllerAxis) axis).getSafeZoneLow().convertToUnits(AxesLocation.getUnits()).getValue();
+                        if (controllerAxis1.isSafeZoneLowEnabled()) {
+                            sMin = controllerAxis1.getSafeZoneLow().convertToUnits(AxesLocation.getUnits()).getValue();
                         }
-                        if (((ReferenceControllerAxis) axis).isSafeZoneHighEnabled()) {
-                            sMax = ((ReferenceControllerAxis) axis).getSafeZoneHigh().convertToUnits(AxesLocation.getUnits()).getValue();
+                        if (controllerAxis1.isSafeZoneHighEnabled()) {
+                            sMax = controllerAxis1.getSafeZoneHigh().convertToUnits(AxesLocation.getUnits()).getValue();
                         }
                     }
                 }

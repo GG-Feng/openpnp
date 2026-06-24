@@ -101,8 +101,7 @@ public class StandaloneEditor extends JFrame {
                     return;
                 }
                 CvStage stage = pipeline.getStages().get(0);
-                if (stage instanceof ImageRead) {
-                    ImageRead imageRead = (ImageRead) stage;
+                if (stage instanceof ImageRead imageRead) {
                     imageRead.setFile(file);
                     editor.process();
                 }

@@ -112,8 +112,7 @@ public class BacklashCompensationConfigurationWizard extends AbstractConfigurati
             applyAction.actionPerformed(e);
             UiUtils.submitUiMachineTask(() -> {
                 HeadMountable hm = ((AbstractControllerAxis) axis).getDefaultHeadMountable();
-                if (hm instanceof ReferenceCamera) {
-                    ReferenceCamera camera = (ReferenceCamera) hm;
+                if (hm instanceof ReferenceCamera camera) {
                     if (camera.getHead() != null && camera.getLooking() == Looking.Down) {
                         if (Configuration.get().getMachine() instanceof ReferenceMachine) {
                             ReferenceMachine refMachine = (ReferenceMachine) Configuration.get().getMachine();

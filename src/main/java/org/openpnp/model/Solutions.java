@@ -180,11 +180,11 @@ public class Solutions extends AbstractTableModel {
         public default void findIssues(Solutions solutions) {
         }
         public default String getSubjectText() {
-            if (this instanceof Named) {
-                return (this.getClass().getSimpleName()+(((Named) this).getName() != null ? " "+((Named) this).getName() : ""));
+            if (this instanceof Named named) {
+                return (this.getClass().getSimpleName()+(named.getName() != null ? " "+named.getName() : ""));
             }
-            else if (this instanceof Identifiable) {
-                return (this.getClass().getSimpleName()+" "+((Identifiable) this).getId());
+            else if (this instanceof Identifiable identifiable) {
+                return (this.getClass().getSimpleName()+" "+identifiable.getId());
             }
             else {
                 return (this.getClass().getSimpleName());
@@ -192,8 +192,8 @@ public class Solutions extends AbstractTableModel {
         }
         public default Icon getSubjectIcon() {
             Icon icon = null;
-            if (this instanceof PropertySheetHolder) {
-                icon = ((PropertySheetHolder)this).getPropertySheetHolderIcon();
+            if (this instanceof PropertySheetHolder holder) {
+                icon = holder.getPropertySheetHolderIcon();
             }
             if (icon == null) {
                 icon = Icons.solutions;
@@ -877,9 +877,9 @@ public class Solutions extends AbstractTableModel {
                 targetMilestone = Milestone.Connect;
             }
             for (Axis axis : getMachine().getAxes()) {
-                if (axis instanceof ControllerAxis) {
-                    if (((ControllerAxis) axis).getDriver() == null 
-                            || ((ControllerAxis) axis).getLetter().isEmpty()) {
+                if (axis instanceof ControllerAxis controllerAxis) {
+                    if (controllerAxis.getDriver() == null 
+                            || controllerAxis.getLetter().isEmpty()) {
                         targetMilestone = Milestone.Basics;
                     }
                 }

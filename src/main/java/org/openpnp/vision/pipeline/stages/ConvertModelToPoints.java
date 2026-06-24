@@ -34,9 +34,9 @@ public class ConvertModelToPoints extends CvStage {
             return null;
         }
         Object model = result.model;
-        if (model instanceof List) {
+        if (model instanceof List list) {
             List<Point> points = new ArrayList<>();
-            for (Object o : ((List) model)) {
+            for (Object o : list) {
                 points.add(convertToPoint(o));
             }
             return new Result(null, points);
@@ -48,16 +48,13 @@ public class ConvertModelToPoints extends CvStage {
     }
 
     private static Point convertToPoint(Object pointHolder) throws Exception {
-        if (pointHolder instanceof Result.Circle) {
-            Result.Circle circle = (Result.Circle) pointHolder;
+        if (pointHolder instanceof Result.Circle circle) {
             return new Point(circle.x, circle.y);
         }
-        else if (pointHolder instanceof KeyPoint) {
-            KeyPoint keyPoint = (KeyPoint) pointHolder;
+        else if (pointHolder instanceof KeyPoint keyPoint) {
             return keyPoint.pt;
         }
-        else if (pointHolder instanceof RotatedRect) {
-            RotatedRect rotatedRect = (RotatedRect) pointHolder;
+        else if (pointHolder instanceof RotatedRect rotatedRect) {
             return rotatedRect.center;
         }
         else {

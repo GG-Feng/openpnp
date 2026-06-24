@@ -292,8 +292,7 @@ public class ReferenceNozzleTip extends AbstractNozzleTip {
                                 .getMachine()
                                 .getDefaultHead()
                                 .getDefaultNozzle();
-                        if (nozzle instanceof ReferenceNozzle) {
-                            ReferenceNozzle refNozzle = (ReferenceNozzle) nozzle;
+                        if (nozzle instanceof ReferenceNozzle refNozzle) {
                             partOffProbingMilliseconds += refNozzle.getPickDwellMilliseconds();
                         } 
                     }
@@ -524,12 +523,12 @@ public class ReferenceNozzleTip extends AbstractNozzleTip {
     public ReferenceNozzle getNozzleWhereLoaded() {
         for (Head head : Configuration.get().getMachine().getHeads()) {
             for (Nozzle nozzle : head.getNozzles()) {
-                if (nozzle instanceof ReferenceNozzle) {
+                if (nozzle instanceof ReferenceNozzle referenceNozzle) {
                     // Note this also includes support for the "unloaded" nozzle tip stand-in to calibrate the
                     // naked nozzle. But it will default to the first naked nozzle
                     // See also: ReferenceNozzleTipCalibration.getUiCalibrationNozzle().
-                    if (this == ((ReferenceNozzle)nozzle).getCalibrationNozzleTip()) {
-                        return ((ReferenceNozzle)nozzle);
+                    if (this == referenceNozzle.getCalibrationNozzleTip()) {
+                        return referenceNozzle;
                     }
                 }
             }
@@ -689,9 +688,9 @@ public class ReferenceNozzleTip extends AbstractNozzleTip {
             // Make sure, only one nozzle tip is template. 
             for (NozzleTip nt : Configuration.get().getMachine().getNozzleTips()) {
                 if (nt != this
-                        && nt instanceof ReferenceNozzleTip
-                        && ((ReferenceNozzleTip) nt).isTemplateNozzleTip()) {
-                    ((ReferenceNozzleTip) nt).setTemplateNozzleTip(false);
+                        && nt instanceof ReferenceNozzleTip tip
+                        && tip.isTemplateNozzleTip()) {
+                    tip.setTemplateNozzleTip(false);
                 }
             }
         }
@@ -726,8 +725,8 @@ public class ReferenceNozzleTip extends AbstractNozzleTip {
     public Length getCalibrationOffsetZ() {
         Length offsetZ = null;
         Nozzle nozzle = getNozzleWhereLoaded();
-        if (nozzle instanceof ContactProbeNozzle) {
-            offsetZ = ((ContactProbeNozzle) nozzle).getCalibrationOffsetZ();
+        if (nozzle instanceof ContactProbeNozzle probeNozzle) {
+            offsetZ = probeNozzle.getCalibrationOffsetZ();
         }
         return offsetZ;
     }
@@ -1034,9 +1033,9 @@ public class ReferenceNozzleTip extends AbstractNozzleTip {
 
     public static ReferenceNozzleTip getTemplateNozzleTip() throws Exception {
         for (NozzleTip nt : Configuration.get().getMachine().getNozzleTips()) {
-            if (nt instanceof ReferenceNozzleTip
-                    && ((ReferenceNozzleTip)nt).isTemplateNozzleTip()) {
-                return (ReferenceNozzleTip)nt;
+            if (nt instanceof ReferenceNozzleTip tip
+                    && tip.isTemplateNozzleTip()) {
+                return tip;
             }
         }
         throw new Exception("No Nozzle Tip is defined as template.");

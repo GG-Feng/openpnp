@@ -101,8 +101,8 @@ public class UiUtils {
         // Go through all causes, creating a combined continuation
         Thrunnable combinedContinuation = null;
         for (Throwable cause = t; cause != null; cause = cause.getCause()) {
-            if (cause instanceof ExceptionWithContinuation) {
-                Thrunnable continuation = ((ExceptionWithContinuation)cause).getContinuation();
+            if (cause instanceof ExceptionWithContinuation withContinuation) {
+                Thrunnable continuation = withContinuation.getContinuation();
                 if (continuation != null) {
                     if (combinedContinuation == null) {
                         combinedContinuation = continuation; // just take the first one
@@ -375,7 +375,7 @@ public class UiUtils {
 
     public static boolean isModalDialogBoxOpen() {
         for( Window w : Window.getWindows() ) {
-            if( w.isShowing() && w instanceof Dialog && ((Dialog)w).isModal() ) {
+            if( w.isShowing() && w instanceof Dialog dialog && dialog.isModal() ) {
                 return true;
             }
         }

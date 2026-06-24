@@ -129,8 +129,8 @@ public abstract class AbstractVisionSettings extends AbstractModelObject impleme
 
         @Override
         public BottomVisionSettings getBottomVisionSettings() {
-            if (AbstractVisionSettings.this instanceof BottomVisionSettings) {
-                return (BottomVisionSettings) AbstractVisionSettings.this;
+            if (AbstractVisionSettings.this instanceof BottomVisionSettings settings) {
+                return settings;
             }
             return null;
         }
@@ -150,8 +150,8 @@ public abstract class AbstractVisionSettings extends AbstractModelObject impleme
 
         @Override
         public FiducialVisionSettings getFiducialVisionSettings() {
-            if (AbstractVisionSettings.this instanceof FiducialVisionSettings) {
-                return (FiducialVisionSettings) AbstractVisionSettings.this;
+            if (AbstractVisionSettings.this instanceof FiducialVisionSettings settings) {
+                return settings;
             }
             return null;
         }

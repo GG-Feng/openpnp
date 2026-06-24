@@ -60,8 +60,7 @@ public abstract class AbstractModelObject {
     
     public boolean isListener(String propertyName, PropertyChangeListener possibleListener) {
         for (PropertyChangeListener listener : propertyChangeSupport.getPropertyChangeListeners()) {
-            if (propertyName != null && listener instanceof PropertyChangeListenerProxy) {
-                PropertyChangeListenerProxy proxy = (PropertyChangeListenerProxy) listener;
+            if (propertyName != null && listener instanceof PropertyChangeListenerProxy proxy) {
                 if (proxy.getPropertyName().equals(propertyName) && proxy.getListener() == possibleListener) {
                     return true;
                 }
@@ -80,8 +79,7 @@ public abstract class AbstractModelObject {
      */
     public void dispose() {
        for (PropertyChangeListener listener : propertyChangeSupport.getPropertyChangeListeners()) {
-           if (listener instanceof PropertyChangeListenerProxy) {
-               PropertyChangeListenerProxy proxy = (PropertyChangeListenerProxy) listener;
+           if (listener instanceof PropertyChangeListenerProxy proxy) {
                Logger.warn(String.format("During disposal of %s @%08x - removed listener: %s @%08x", 
                        this.getClass().getSimpleName(), this.hashCode(), proxy.getListener(), 
                        proxy.getListener().hashCode()));
@@ -102,8 +100,7 @@ public abstract class AbstractModelObject {
     public void dumpListeners() {
         Logger.trace(String.format("Dump of %s @%08x listeners:", this.getClass().getSimpleName(), this.hashCode()));
         for (PropertyChangeListener listener : propertyChangeSupport.getPropertyChangeListeners()) {
-            if (listener instanceof PropertyChangeListenerProxy) {
-                PropertyChangeListenerProxy proxy = (PropertyChangeListenerProxy) listener;
+            if (listener instanceof PropertyChangeListenerProxy proxy) {
                 Logger.trace(String.format("    +-- prop:%s %s @%08x", proxy.getPropertyName(), 
                         proxy.getListener(), proxy.getListener().hashCode()));
             }

@@ -72,8 +72,7 @@ public class NozzleTipSolutions implements Solutions.Subject  {
         if (solutions.isTargeting(Milestone.Kinematics)) {
             for (Head head : machine.getHeads()) {
                 for (Nozzle n : head.getNozzles()) {
-                    if (n instanceof ReferenceNozzle) {
-                        ReferenceNozzle nozzle = (ReferenceNozzle) n;
+                    if (n instanceof ReferenceNozzle nozzle) {
                         if (!nozzle.getManualNozzleTipChangeLocation().isInitialized()) {
                             solutions.add(new Solutions.Issue(
                                     nozzle, 
@@ -121,8 +120,7 @@ public class NozzleTipSolutions implements Solutions.Subject  {
         }
         if (solutions.isTargeting(Milestone.Calibration)) {
             for (NozzleTip nt : machine.getNozzleTips()) {
-                if (nt instanceof ReferenceNozzleTip && !((ReferenceNozzleTip) nt).isUnloadedNozzleTipStandin()) {
-                    ReferenceNozzleTip nozzleTip = (ReferenceNozzleTip) nt;
+                if (nt instanceof ReferenceNozzleTip nozzleTip && !nozzleTip.isUnloadedNozzleTipStandin()) {
                     try {
                         Camera camera = VisionUtils.getBottomVisionCamera();
                         Nozzle defaultNozzle = nozzleTip.getNozzleWhereLoaded();

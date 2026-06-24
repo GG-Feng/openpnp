@@ -1,5 +1,6 @@
 package org.openpnp.util;
 
+import java.io.Serial;
 import java.util.ArrayList;
 
 import org.openpnp.model.Identifiable;
@@ -15,6 +16,7 @@ import org.openpnp.model.Identifiable;
  * @param <E>
  */
 public class IdentifiableList<E extends Identifiable> extends ArrayList<E> {
+    @Serial
     private static final long serialVersionUID = -2350184908321182804L;
     
     public IdentifiableList() {

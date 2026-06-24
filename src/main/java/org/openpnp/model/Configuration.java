@@ -28,7 +28,7 @@ import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -646,7 +646,7 @@ public class Configuration extends AbstractModelObject {
             File singleBackupDirectory = new File(backupsDirectory, DateTimeFormatter.ofPattern("yyyy-MM-dd_HH.mm.ss").format(now));
             singleBackupDirectory.mkdirs();
             File backupFile = new File(singleBackupDirectory, fileName);
-            Files.copy(Paths.get(file.toURI()), Paths.get(backupFile.toURI()), 
+            Files.copy(Path.of(file.toURI()), Path.of(backupFile.toURI()), 
                     StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.COPY_ATTRIBUTES);
         }
         return file;
@@ -1023,11 +1023,11 @@ public class Configuration extends AbstractModelObject {
                     JOptionPane.YES_NO_CANCEL_OPTION);
             if (result == JOptionPane.YES_OPTION) {
                 try {
-                    if (placementsHolder instanceof Board) {
-                        saveBoard((Board) placementsHolder);
+                    if (placementsHolder instanceof Board board) {
+                        saveBoard(board);
                     }
-                    else if (placementsHolder instanceof Panel) {
-                        savePanel((Panel)placementsHolder);
+                    else if (placementsHolder instanceof Panel panel) {
+                        savePanel(panel);
                     }
                     else {
                         throw new UnsupportedOperationException("Instance type " + placementsHolder.getClass() + " not supported.");
@@ -1247,7 +1247,7 @@ public class Configuration extends AbstractModelObject {
         String fileName = file.getName();
         String backupFileName = fileName.substring(0, fileName.indexOf(".job.xml")) + ".legacy.job.xml";
         File backupFile = new File(file.getParentFile(), backupFileName);
-        Files.copy(Paths.get(file.toURI()), Paths.get(backupFile.toURI()), 
+        Files.copy(Path.of(file.toURI()), Path.of(backupFile.toURI()), 
                 StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.COPY_ATTRIBUTES);
         Logger.info("A backup of the legacy job file has been copied to: " + backupFile.getCanonicalPath());
     }
@@ -1340,13 +1340,11 @@ public class Configuration extends AbstractModelObject {
 
         //Recursively resolve all the panel's children
         for (PlacementsHolderLocation<?> child : panel.getChildren()) {
-            if (child instanceof PanelLocation) {
-                PanelLocation childPanelLocation = (PanelLocation) child;
+            if (child instanceof PanelLocation childPanelLocation) {
                 childPanelLocation.setParent(panelLocation);
                 resolvePanel(job, childPanelLocation);
             }
-            else if (child instanceof BoardLocation) {
-                BoardLocation boardLocation = (BoardLocation) child;
+            else if (child instanceof BoardLocation boardLocation) {
                 boardLocation.setParent(panelLocation);
                 resolveBoard(job, boardLocation);
             }
@@ -1411,8 +1409,8 @@ public class Configuration extends AbstractModelObject {
                                 job.storeErrorHandlingState(child, placement, placement.getErrorHandling());
                             }
                         }
-                        if (child instanceof PanelLocation) {
-                            saveJobEnabledAndErrorHandlingSettings(job, (PanelLocation) child);
+                        if (child instanceof PanelLocation location) {
+                            saveJobEnabledAndErrorHandlingSettings(job, location);
                         }
                     }
                     else {
@@ -1443,8 +1441,8 @@ public class Configuration extends AbstractModelObject {
                                 placement.setErrorHandling(job.retrieveErrorHandlingState(child, placement));
                             }
                         }
-                        if (child instanceof PanelLocation) {
-                            restoreJobEnabledAndErrorHandlingSettings(job, (PanelLocation) child);
+                        if (child instanceof PanelLocation location) {
+                            restoreJobEnabledAndErrorHandlingSettings(job, location);
                         }
                     }
                     else {
@@ -1507,9 +1505,9 @@ public class Configuration extends AbstractModelObject {
                 if (child instanceof BoardLocation) {
                     child.setPlacementsHolder(new Board(getBoard(childFile)));
                 }
-                else if (child instanceof PanelLocation) {
+                else if (child instanceof PanelLocation location) {
                     child.setPlacementsHolder(new Panel(getPanel(childFile)));
-                    PanelLocation.setParentsOfAllDescendants((PanelLocation) child);
+                    PanelLocation.setParentsOfAllDescendants(location);
                 }
                 else {
                     throw new UnsupportedOperationException("Instance type " + child.getClass() + " not supported.");

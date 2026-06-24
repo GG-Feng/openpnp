@@ -67,8 +67,8 @@ public class AlphaImageIcon extends ImageIcon {
    */
   @Override
   public void setImage(Image image) {
-    if (icon instanceof ImageIcon) {
-      ((ImageIcon) icon).setImage(image);
+    if (icon instanceof ImageIcon imageIcon) {
+      imageIcon.setImage(image);
     }
   }
 
@@ -80,8 +80,8 @@ public class AlphaImageIcon extends ImageIcon {
    */
   @Override
   public int getImageLoadStatus() {
-    if (icon instanceof ImageIcon) {
-      return ((ImageIcon) icon).getImageLoadStatus();
+    if (icon instanceof ImageIcon imageIcon) {
+      return imageIcon.getImageLoadStatus();
     }
     return 0;
   }
@@ -94,8 +94,8 @@ public class AlphaImageIcon extends ImageIcon {
    */
   @Override
   public ImageObserver getImageObserver() {
-    if (icon instanceof ImageIcon) {
-      return ((ImageIcon) icon).getImageObserver();
+    if (icon instanceof ImageIcon imageIcon) {
+      return imageIcon.getImageObserver();
     }
     return null;
   }
@@ -108,8 +108,8 @@ public class AlphaImageIcon extends ImageIcon {
    */
   @Override
   public void setImageObserver(ImageObserver observer) {
-    if (icon instanceof ImageIcon) {
-      ((ImageIcon) icon).setImageObserver(observer);
+    if (icon instanceof ImageIcon imageIcon) {
+      imageIcon.setImageObserver(observer);
     }
   }
 
@@ -139,8 +139,8 @@ public class AlphaImageIcon extends ImageIcon {
    */
   @Override
   public void paintIcon(Component c, Graphics g, int x, int y) {
-    if (icon instanceof ImageIcon) {
-      image = ((ImageIcon) icon).getImage();
+    if (icon instanceof ImageIcon imageIcon) {
+      image = imageIcon.getImage();
     } else {
       image = null;
     }

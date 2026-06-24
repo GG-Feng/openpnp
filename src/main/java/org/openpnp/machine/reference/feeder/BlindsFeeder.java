@@ -1286,8 +1286,7 @@ public class BlindsFeeder extends ReferenceFeeder {
         // Filter out all the BlindsFeeders  
         List<BlindsFeeder> feederList = new ArrayList<>();
         for (Feeder feeder : feederPool)  {
-            if (feeder instanceof BlindsFeeder) {
-                BlindsFeeder blindsFeeder = (BlindsFeeder)feeder;
+            if (feeder instanceof BlindsFeeder blindsFeeder) {
                 // Take only those with blinds cover.
                 if (blindsFeeder.getCoverType() == CoverType.BlindsCover) {
                     // Filter by cover actuation.
@@ -1870,8 +1869,7 @@ public class BlindsFeeder extends ReferenceFeeder {
         list.add(defaultGroupName);
 
         for (Feeder feeder : Configuration.get().getMachine().getFeeders()) {
-            if (feeder instanceof BlindsFeeder) {
-                BlindsFeeder blindsFeeder = (BlindsFeeder) feeder;
+            if (feeder instanceof BlindsFeeder blindsFeeder) {
                 String feederGroupName = blindsFeeder.getFeederGroupName();
                 if (!list.contains(feederGroupName)) {
                     list.add(feederGroupName);
@@ -1884,8 +1882,7 @@ public class BlindsFeeder extends ReferenceFeeder {
     public static List<BlindsFeeder> getBlindsFeedersWithGroupName(String groupName) {
         List<BlindsFeeder> list = new ArrayList<>();
         for (Feeder feeder : Configuration.get().getMachine().getFeeders()) {
-            if (feeder instanceof BlindsFeeder) {
-                BlindsFeeder blindsFeeder = (BlindsFeeder) feeder;
+            if (feeder instanceof BlindsFeeder blindsFeeder) {
                 if(blindsFeeder.getFeederGroupName().equals(groupName)) {
                     list.add(blindsFeeder);
                 }
@@ -1898,8 +1895,7 @@ public class BlindsFeeder extends ReferenceFeeder {
         // Get all the BlindsFeeder instances on the machine.
         List<BlindsFeeder> list = new ArrayList<>();
         for (Feeder feeder : Configuration.get().getMachine().getFeeders()) {
-            if (feeder instanceof BlindsFeeder) {
-                BlindsFeeder blindsFeeder = (BlindsFeeder) feeder;
+            if (feeder instanceof BlindsFeeder blindsFeeder) {
                 list.add(blindsFeeder);
             }
         }
@@ -1910,8 +1906,7 @@ public class BlindsFeeder extends ReferenceFeeder {
         // Get all the feeders with connected by location.
         List<BlindsFeeder> list = new ArrayList<>();
         for (Feeder feeder : Configuration.get().getMachine().getFeeders()) {
-            if (feeder instanceof BlindsFeeder) {
-                BlindsFeeder blindsFeeder = (BlindsFeeder) feeder;
+            if (feeder instanceof BlindsFeeder blindsFeeder) {
                 if (blindsFeeder.isLocationInFeeder(location, fiducial1MatchOnly)) {
                     list.add(blindsFeeder);
                 }
@@ -1921,7 +1916,7 @@ public class BlindsFeeder extends ReferenceFeeder {
         Collections.sort(list, new Comparator<BlindsFeeder>() {
             @Override
             public int compare(BlindsFeeder feeder1, BlindsFeeder feeder2) {
-                return new Double(feeder1.getPocketCenterline().getValue()).compareTo(feeder2.getPocketCenterline()
+                return Double.valueOf(feeder1.getPocketCenterline().getValue()).compareTo(feeder2.getPocketCenterline()
                         .convertToUnits(feeder1.getPocketCenterline().getUnits()).getValue());
             }
         });
@@ -1932,8 +1927,7 @@ public class BlindsFeeder extends ReferenceFeeder {
         // Get all the feeders with connected by location.
         List<BlindsFeeder> list = new ArrayList<>();
         for (Feeder feeder : feeders) {
-            if (feeder instanceof BlindsFeeder) {
-                BlindsFeeder blindsFeeder = (BlindsFeeder) feeder;
+            if (feeder instanceof BlindsFeeder blindsFeeder) {
                 if (blindsFeeder.feederGroupName.equals(groupName)) {
                     list.add(blindsFeeder);
                 }

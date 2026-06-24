@@ -56,24 +56,20 @@ public class DilateModel extends CvStage {
 
         Result inStage = pipeline.getExpectedResult(modelStageName);
 
-        if (inStage.model instanceof RotatedRect) {
+        if (inStage.model instanceof RotatedRect rect) {
             // just one RotatedRect
-            RotatedRect model = dilateRotatedRect((RotatedRect) inStage.model);
+            RotatedRect model = dilateRotatedRect(rect);
             return new Result(pipeline.getWorkingImage(), model);
 
         }
-        else if (inStage.model instanceof Result.Circle) {
-            // just one circle
-            Result.Circle circle = (Result.Circle) inStage.model;
+        else if (inStage.model instanceof Result.Circle circle) {
             // do the expansion by increasing the diameter
             Result.Circle model =
                     new Result.Circle(circle.x, circle.y, circle.diameter + dilate * 2);
             return new Result(pipeline.getWorkingImage(), model);
 
         }
-        else if (inStage.model instanceof List<?>) {
-            // we've got multiple Circles or RotatedRects
-            List multi = (List) inStage.model;
+        else if (inStage.model instanceof List multi) {
             if (multi.get(0) instanceof Result.Circle) {
                 // a collection of circles
                 ArrayList<Result.Circle> model = new ArrayList<Result.Circle>();

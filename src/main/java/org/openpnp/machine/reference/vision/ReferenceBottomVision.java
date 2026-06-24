@@ -92,8 +92,8 @@ public class ReferenceBottomVision extends AbstractPartAlignment {
                 if (bottomVisionSettings == null) {
                     // Recovery mode, take any setting.
                     for (AbstractVisionSettings settings : configuration.getVisionSettings()) {
-                        if (settings instanceof BottomVisionSettings) {
-                            bottomVisionSettings = (BottomVisionSettings) settings;
+                        if (settings instanceof BottomVisionSettings visionSettings) {
+                            bottomVisionSettings = visionSettings;
                             break;
                         }
                     }
@@ -499,8 +499,8 @@ public class ReferenceBottomVision extends AbstractPartAlignment {
                     .multiply(1.2)); // Allow for some tolerance, we will check the result later.
             // mask the corner
             pipeline.setProperty("MaskCircle.diameter", new Length(shot.getMaxMaskRadius()*2, composite.getUnits()));
-            if (nozzleTip instanceof ReferenceNozzleTip) {
-                ReferenceNozzleTipCalibration calibration = ((ReferenceNozzleTip) nozzleTip).getCalibration();
+            if (nozzleTip instanceof ReferenceNozzleTip tip) {
+                ReferenceNozzleTipCalibration calibration = tip.getCalibration();
                 if (calibration != null 
                         && calibration.getBackgroundCalibrationMethod() != BackgroundCalibrationMethod.None) {
                     samplingSize = calibration.getMinimumDetailSize().multiply(0.5);

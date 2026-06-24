@@ -149,13 +149,13 @@ public class MatchPartTemplate extends CvStage {
         Result result = new Result(originalImage);
         RotatedRect rrect = null;
 
-        if (model instanceof RotatedRect) {
+        if (model instanceof RotatedRect rect) {
 
-            rrect = ((RotatedRect) model).clone();
+            rrect = rect.clone();
 
         }
-        else if (model instanceof List<?> && ((List<?>) model).get(0) instanceof RotatedRect) {
-            rrect = ((RotatedRect) ((List<?>) model).get(0)).clone();
+        else if (model instanceof List<?> list && ((List<?>) model).get(0) instanceof RotatedRect) {
+            rrect = ((RotatedRect) list.get(0)).clone();
 
         }
         else {

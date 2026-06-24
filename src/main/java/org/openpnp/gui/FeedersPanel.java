@@ -298,8 +298,8 @@ public class FeedersPanel extends JPanel implements WizardContainer {
                     Feeder feeder = getSelection();
 
                     for (Component comp : configurationPanel.getComponents()) {
-                        if (comp instanceof AbstractConfigurationWizard) {
-                            ((AbstractConfigurationWizard) comp).dispose();
+                        if (comp instanceof AbstractConfigurationWizard wizard) {
+                            wizard.dispose();
                         }
                     }
                     configurationPanel.removeAll();
@@ -308,8 +308,7 @@ public class FeedersPanel extends JPanel implements WizardContainer {
                         PropertySheet[] propertySheets = feeder.getPropertySheets();
                         for (PropertySheet ps : propertySheets) {
                             JPanel panel = ps.getPropertySheetPanel();
-                            if(panel instanceof AbstractConfigurationWizard) {
-                                AbstractConfigurationWizard wizard = (AbstractConfigurationWizard) panel;
+                            if(panel instanceof AbstractConfigurationWizard wizard) {
                                 wizard.setWizardContainer(FeedersPanel.this);
                             }
                             configurationPanel.addTab(ps.getPropertySheetTitle(), panel);
@@ -359,8 +358,8 @@ public class FeedersPanel extends JPanel implements WizardContainer {
         }
         boolean feederConfigurationIsDirty = false;
         for (Component component : configurationPanel.getComponents()) {
-            if(component instanceof AbstractConfigurationWizard) {
-                feederConfigurationIsDirty = ((AbstractConfigurationWizard) component).isDirty();
+            if(component instanceof AbstractConfigurationWizard wizard) {
+                feederConfigurationIsDirty = wizard.isDirty();
                 if(feederConfigurationIsDirty) {
                     break;
                 }
@@ -385,8 +384,7 @@ public class FeedersPanel extends JPanel implements WizardContainer {
             switch (selection) {
                 case JOptionPane.YES_OPTION:
                     for (Component component : configurationPanel.getComponents()) {
-                        if(component instanceof AbstractConfigurationWizard) {
-                            AbstractConfigurationWizard wizard = (AbstractConfigurationWizard) component;
+                        if(component instanceof AbstractConfigurationWizard wizard) {
                             if(wizard.isDirty()) {
                                 wizard.apply();
                             }
@@ -529,7 +527,7 @@ public class FeedersPanel extends JPanel implements WizardContainer {
         try {
             priorFeederId = null;
             
-            Feeder feeder = feederClass.newInstance();
+            Feeder feeder = feederClass.getDeclaredConstructor().newInstance();
 
             feeder.setPart(part == null ? Configuration.get().getParts().get(0) : part);
 
@@ -739,8 +737,8 @@ public class FeedersPanel extends JPanel implements WizardContainer {
                 placementLocation.getX(), 
                 placementLocation.getY(), 
                 placementLocation.getZ(), 
-                (aligner instanceof ReferenceBottomVision ? 
-                        ((ReferenceBottomVision)aligner).getTestAlignmentAngle() 
+                (aligner instanceof ReferenceBottomVision rbv ? 
+                        rbv.getTestAlignmentAngle() 
                         : 0.0));
         return placementLocation;
     }
@@ -899,8 +897,8 @@ public class FeedersPanel extends JPanel implements WizardContainer {
         @Override
         public void actionPerformed(ActionEvent arg0) {
             for (Feeder f : getSelections()) {
-                if (f instanceof ReferenceFeeder) {
-                    ((ReferenceFeeder)f).setFeedOptions(value);
+                if (f instanceof ReferenceFeeder feeder) {
+                    feeder.setFeedOptions(value);
                 }
             }
             table.repaint();

@@ -521,8 +521,8 @@ public class CameraConfigurationWizard extends AbstractConfigurationWizard {
 
     @Override
     public void createBindings() {
-        if (camera instanceof ReferenceCamera) {
-            addWrappedBinding(((ReferenceCamera) camera).getAdvancedCalibration(), 
+        if (camera instanceof ReferenceCamera referenceCamera) {
+            addWrappedBinding(referenceCamera.getAdvancedCalibration(), 
                     "overridingOldTransformsAndDistortionCorrectionSettings", 
                 this, "overriddenClassicTransforms");
         }

@@ -161,8 +161,8 @@ public class SvgIcon implements Icon {
          * Set the dimensions to be used for the image.
          */
         public void setDimensions(int w, int h) {
-            hints.put(KEY_WIDTH, new Float(w));
-            hints.put(KEY_HEIGHT, new Float(h));
+            hints.put(KEY_WIDTH, Float.valueOf(w));
+            hints.put(KEY_HEIGHT, Float.valueOf(h));
         }
     }
 }

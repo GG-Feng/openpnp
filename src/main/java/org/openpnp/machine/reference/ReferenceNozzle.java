@@ -166,9 +166,9 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
                 // try to clone from other nozzle. 
                 try {
                     for (Nozzle nozzle : configuration.getMachine().getDefaultHead().getNozzles()) {
-                        if (nozzle instanceof ReferenceNozzle) {
-                            if (!((ReferenceNozzle) nozzle).isManualNozzleTipChangeLocationUndefined()) {
-                                manualNozzleTipChangeLocation = ((ReferenceNozzle) nozzle).getManualNozzleTipChangeLocation();
+                        if (nozzle instanceof ReferenceNozzle referenceNozzle) {
+                            if (!referenceNozzle.isManualNozzleTipChangeLocationUndefined()) {
+                                manualNozzleTipChangeLocation = referenceNozzle.getManualNozzleTipChangeLocation();
                                 break;
                             }
                         }
@@ -180,8 +180,8 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
             if (isManualNozzleTipChangeLocationUndefined()) {
                 // Migrate from old setting.
                 for (NozzleTip nt : configuration.getMachine().getNozzleTips()) {
-                    if (nt instanceof ReferenceNozzleTip) { 
-                        manualNozzleTipChangeLocation = ((ReferenceNozzleTip) nt).getChangerEndLocation();
+                    if (nt instanceof ReferenceNozzleTip tip) { 
+                        manualNozzleTipChangeLocation = tip.getChangerEndLocation();
                         break;
                     }
                 }
@@ -437,8 +437,7 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
 
     protected ReferenceNozzleTip getUnloadedNozzleTipStandin() {
         for (NozzleTip nozzleTip : this.getCompatibleNozzleTips()) {
-            if (nozzleTip instanceof ReferenceNozzleTip) {
-                ReferenceNozzleTip referenceNozzleTip = (ReferenceNozzleTip)nozzleTip;
+            if (nozzleTip instanceof ReferenceNozzleTip referenceNozzleTip) {
                 if (referenceNozzleTip.isUnloadedNozzleTipStandin()) {
                     return referenceNozzleTip;
                 }
@@ -451,8 +450,8 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
         if (nozzleTip != null) {
             // normally we have the loaded nozzle tip as the calibration nozzle tip
             ReferenceNozzleTip calibrationNozzleTip = null;
-            if (nozzleTip instanceof ReferenceNozzleTip) {
-                calibrationNozzleTip = (ReferenceNozzleTip)nozzleTip;
+            if (nozzleTip instanceof ReferenceNozzleTip tip) {
+                calibrationNozzleTip = tip;
             }
             return calibrationNozzleTip;
         } else {
@@ -569,8 +568,7 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
     public void home() throws Exception {
         Logger.debug("{}.home()", getName());
         for (NozzleTip attachedNozzleTip : this.getCompatibleNozzleTips()) {
-            if (attachedNozzleTip instanceof ReferenceNozzleTip) {
-                ReferenceNozzleTip calibrationNozzleTip = (ReferenceNozzleTip)attachedNozzleTip;
+            if (attachedNozzleTip instanceof ReferenceNozzleTip calibrationNozzleTip) {
                 if (calibrationNozzleTip.getCalibration().isRecalibrateOnHomeNeeded(this)) {
                     if (calibrationNozzleTip == this.getCalibrationNozzleTip()) {
                         // The currently mounted nozzle tip.
@@ -1396,8 +1394,7 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
                 // If at least one nozzle tip uses vacuum sensing, require a sensing actuator.
                 boolean needsSensing = false;
                 for (NozzleTip tip : Configuration.get().getMachine().getNozzleTips()) {
-                    if (tip instanceof ReferenceNozzleTip) {
-                        ReferenceNozzleTip referenceNozzleTip = (ReferenceNozzleTip) tip;
+                    if (tip instanceof ReferenceNozzleTip referenceNozzleTip) {
                         if (referenceNozzleTip.getMethodPartOn() != VacuumMeasurementMethod.None
                                 || referenceNozzleTip.getMethodPartOff() != VacuumMeasurementMethod.None) {
                             needsSensing = true;
@@ -1423,8 +1420,7 @@ public class ReferenceNozzle extends AbstractNozzle implements HeadMountable {
             safeZ = new Length(0, LengthUnit.Millimeters);
         }
         CoordinateAxis coordAxis = getCoordinateAxisZ();
-        if (coordAxis instanceof ReferenceControllerAxis) {
-            ReferenceControllerAxis rawAxis = (ReferenceControllerAxis) coordAxis; 
+        if (coordAxis instanceof ReferenceControllerAxis rawAxis) { 
             try {
                 Length rawZ = headMountableToRawZ(rawAxis, safeZ);
                 rawAxis.setSafeZoneLow(rawZ);

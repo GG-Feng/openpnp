@@ -425,8 +425,8 @@ public class ChildFiducialSelectorDialog extends JDialog {
                     e.printStackTrace();
                 }
             }
-            if (child instanceof PanelLocation) {
-                generateAllPseudoPlacementsList((PanelLocation) child);
+            if (child instanceof PanelLocation location) {
+                generateAllPseudoPlacementsList(location);
             }
         }
     }

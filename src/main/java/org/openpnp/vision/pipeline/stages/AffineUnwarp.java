@@ -62,35 +62,35 @@ public class AffineUnwarp extends CvStage {
             model = result.getModel();
         }
 
-        if (model instanceof List) {
+        if (model instanceof List list) {
             List newList = null;
-            for (Object item : (List)model) {
-                if ((item) instanceof Result.Circle) {
-                    Result.Circle circle = ((Result.Circle) item);
+            for (Object item : list) {
+                if ((item) instanceof Result.Circle circle1) {
+                    Result.Circle circle = circle1;
                     circle = transformCircle(transformInverse, circle);
                     if (newList == null) {
                         newList = new ArrayList<Result.Circle>();
                     }
                     newList.add(circle);
                 }
-                else if ((item) instanceof RotatedRect) {
-                    RotatedRect rect = ((RotatedRect) item);
+                else if ((item) instanceof RotatedRect rotatedRect) {
+                    RotatedRect rect = rotatedRect;
                     rect = transformRotatedRect(transformInverse, rect);
                     if (newList == null) {
                         newList = new ArrayList<RotatedRect>();
                     }
                     newList.add(rect);
                 }
-                else if ((item) instanceof TemplateMatch) {
-                    TemplateMatch match = ((TemplateMatch) item);
+                else if ((item) instanceof TemplateMatch templateMatch) {
+                    TemplateMatch match = templateMatch;
                     match = transformTemplateMatch(transformInverse, match);
                     if (newList == null) {
                         newList = new ArrayList<TemplateMatch>();
                     }
                     newList.add(match);
                 }
-                else if ((item) instanceof KeyPoint) {
-                    KeyPoint keyPoint = ((KeyPoint) item);
+                else if ((item) instanceof KeyPoint point) {
+                    KeyPoint keyPoint = point;
                     keyPoint = transformKeyPoint(transformInverse, keyPoint);
                     if (newList == null) {
                         newList = new ArrayList<KeyPoint>();
@@ -107,23 +107,23 @@ public class AffineUnwarp extends CvStage {
             }
             return null;
         }
-        else if ((model) instanceof Result.Circle) {
-            Result.Circle circle = ((Result.Circle) model);
+        else if ((model) instanceof Result.Circle circle11) {
+            Result.Circle circle = circle11;
             circle = transformCircle(transformInverse, circle);
             return new Result(null, circle);
         }
-        else if ((model) instanceof RotatedRect) {
-            RotatedRect rect = ((RotatedRect) model);
+        else if ((model) instanceof RotatedRect rotatedRect1) {
+            RotatedRect rect = rotatedRect1;
             rect = transformRotatedRect(transformInverse, rect);
             return new Result(null, rect);
         }
-        else if ((model) instanceof TemplateMatch) {
-            TemplateMatch match = ((TemplateMatch) model);
+        else if ((model) instanceof TemplateMatch templateMatch1) {
+            TemplateMatch match = templateMatch1;
             match = transformTemplateMatch(transformInverse, match);
             return new Result(null, match);
         }
-        else if ((model) instanceof KeyPoint) {
-            KeyPoint keyPoint = ((KeyPoint) model);
+        else if ((model) instanceof KeyPoint point1) {
+            KeyPoint keyPoint = point1;
             keyPoint = transformKeyPoint(transformInverse, keyPoint);
             return new Result(null, keyPoint);
         }

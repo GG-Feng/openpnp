@@ -146,20 +146,20 @@ public class MatchPartsTemplate extends CvStage {
         Result result  = new Result(pipeline.getWorkingImage(), new ArrayList<RotatedRect>());
 
 
-        if (model instanceof RotatedRect) {
+        if (model instanceof RotatedRect rect1) {
             Mat originalImage = pipeline.getWorkingImage()
                     .clone();
-            RotatedRect res = handleSingleRectangle(originalImage, template, ((RotatedRect) model).clone());
+            RotatedRect res = handleSingleRectangle(originalImage, template, rect1.clone());
             originalImage.release();
             if (res != null) {
                 ((List<RotatedRect>) result.model).add(res);
             }
-        } else if (model instanceof List<?> ) {
+        } else if (model instanceof List<?> list ) {
             Mat originalImage = pipeline.getWorkingImage()
                     .clone();
-            for (Object rect: ((List<?>) model)) {
-                if (rect instanceof RotatedRect) {
-                    RotatedRect res = handleSingleRectangle(originalImage, template, (RotatedRect)rect);
+            for (Object rect: list) {
+                if (rect instanceof RotatedRect rotatedRect) {
+                    RotatedRect res = handleSingleRectangle(originalImage, template, rotatedRect);
                     if (res != null) {
                         ((List<RotatedRect>) result.model).add(res);
                     }

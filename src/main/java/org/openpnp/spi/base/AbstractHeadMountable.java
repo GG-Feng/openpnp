@@ -178,8 +178,7 @@ public abstract class AbstractHeadMountable extends AbstractModelObject implemen
         Length safeZLow = null;
         Length safeZHigh = null;
         CoordinateAxis coordAxis = getCoordinateAxisZ();
-        if (coordAxis instanceof ReferenceControllerAxis) {
-            ReferenceControllerAxis rawAxis = (ReferenceControllerAxis) coordAxis; 
+        if (coordAxis instanceof ReferenceControllerAxis rawAxis) { 
             if (rawAxis.isSafeZoneLowEnabled()) {
                 // We have a lower Safe Z Zone limit.
                 Length z = rawAxis.getSafeZoneLow();
@@ -289,8 +288,8 @@ public abstract class AbstractHeadMountable extends AbstractModelObject implemen
     @Override
     public void waitForCompletion(CompletionType completionType) throws Exception {
         Machine machine = getMachine();
-        if (machine.isEnabled() && machine instanceof ReferenceMachine) {
-            ((ReferenceMachine) machine)
+        if (machine.isEnabled() && machine instanceof ReferenceMachine referenceMachine) {
+            referenceMachine
                 .getMotionPlanner().waitForCompletion(getHead() == null ? null : this, completionType);
         }
     }
@@ -299,13 +298,13 @@ public abstract class AbstractHeadMountable extends AbstractModelObject implemen
     public void delay(int milliseconds, HeadMountable... hms) throws Exception {
         if (milliseconds > 0) {
              Machine machine = getMachine();
-            if (machine.isEnabled() && machine instanceof ReferenceMachine) {
+            if (machine.isEnabled() && machine instanceof ReferenceMachine referenceMachine) {
                 // if this actuator has an associated head, add it to the list of
                 // head mountables to respect when executing the delay.
                 if (getHead() != null) {
                     hms = ArrayUtils.add(hms, this);
                 }
-                ((ReferenceMachine) machine)
+                referenceMachine
                     .getMotionPlanner().delay(milliseconds, hms);
             }
         }
@@ -418,8 +417,7 @@ public abstract class AbstractHeadMountable extends AbstractModelObject implemen
         AxesLocation currentRawLocation = toRaw(currentHeadLocation);
         // Evaluate the Keep options. 
         for (Axis axis : desiredRawLocation.getAxes()) {
-            if (axis instanceof ControllerAxis) {
-                ControllerAxis rawAxis = (ControllerAxis)axis;
+            if (axis instanceof ControllerAxis rawAxis) {
                 if ((rawAxis.getType() == Axis.Type.X && oplist.contains(LocationOption.KeepX)) 
                         && (rawAxis.getType() == Axis.Type.Y && oplist.contains(LocationOption.KeepY)) 
                         && (rawAxis.getType() == Axis.Type.Z && oplist.contains(LocationOption.KeepZ)) 
@@ -434,8 +432,7 @@ public abstract class AbstractHeadMountable extends AbstractModelObject implemen
                 desiredRawLocation = desiredRawLocation
                         .put(new AxesLocation(axis, new Length(0.0, LengthUnit.Millimeters)));
             }
-            if (axis instanceof ReferenceControllerAxis) {
-                ReferenceControllerAxis rawAxis = (ReferenceControllerAxis) axis;
+            if (axis instanceof ReferenceControllerAxis rawAxis) {
                 if (oplist.contains(LocationOption.ApplySoftLimits)) {
                     double softLimitLow = rawAxis.getSoftLimitLow().convertToUnits(AxesLocation.getUnits()).getValue();
                     double softLimitHigh = rawAxis.getSoftLimitHigh().convertToUnits(AxesLocation.getUnits()).getValue();

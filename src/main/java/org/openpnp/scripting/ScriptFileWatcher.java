@@ -219,8 +219,8 @@ public class ScriptFileWatcher {
 
         // Synchronize all of the sub-menus with their directories
         for (JMenuItem item : getScriptMenuItems(menu)) {
-            if (item instanceof JMenu) {
-                synchronizeMenu((JMenu) item, new File(directory, item.getText()));
+            if (item instanceof JMenu jMenu) {
+                synchronizeMenu(jMenu, new File(directory, item.getText()));
             }
         }
     }

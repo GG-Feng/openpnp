@@ -140,12 +140,12 @@ public abstract class CvAbstractParameterStage extends CvStage {
         pd = new PropertyDescriptor(propertyName, stage.getClass());
         // Implicitly cast double to int.
         if (pd.getPropertyType() == int.class
-                && parameterValue instanceof Double) {
-            parameterValue = (int)Math.round((double)parameterValue);
+                && parameterValue instanceof Double double2) {
+            parameterValue = (int)Math.round(double2);
         }
         else if (pd.getPropertyType() == Integer.class
-                && parameterValue instanceof Double) {
-            parameterValue = (Integer)(int)Math.round((double)parameterValue);
+                && parameterValue instanceof Double double1) {
+            parameterValue = (Integer)(int)Math.round(double1);
         }
         Method setter = pd.getWriteMethod();
         setter.invoke(stage, parameterValue);

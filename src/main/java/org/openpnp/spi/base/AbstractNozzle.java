@@ -159,8 +159,7 @@ public abstract class AbstractNozzle extends AbstractHeadMountable implements No
         double limit1 = 180;
         CoordinateAxis coordinateAxis = getAxisRotation().getCoordinateAxes(getMachine())
                 .getAxis(Axis.Type.Rotation);
-        if (coordinateAxis instanceof ReferenceControllerAxis) {
-            ReferenceControllerAxis refAxis = (ReferenceControllerAxis) coordinateAxis;
+        if (coordinateAxis instanceof ReferenceControllerAxis refAxis) {
             if (refAxis.isLimitRotation()) {
                 // Lower limit.
                 AxesLocation axesLimitLow = getMappedAxes(getMachine())

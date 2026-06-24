@@ -116,8 +116,8 @@ public class DrawRotatedRects extends CvStage {
         Mat mat = pipeline.getWorkingImage();
         List<RotatedRect> rects = new ArrayList();
 
-        if (result.model instanceof RotatedRect) {
-            rects.add((RotatedRect) result.model);
+        if (result.model instanceof RotatedRect rect) {
+            rects.add(rect);
         }
         else if (result.model instanceof List<?>) {
             rects = (List<RotatedRect>) result.model;

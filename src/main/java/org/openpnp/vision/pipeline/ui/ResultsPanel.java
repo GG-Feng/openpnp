@@ -237,9 +237,9 @@ public class ResultsPanel extends JPanel {
             }
         }
 
-        if (model instanceof List) {
+        if (model instanceof List list) {
             String s = "";
-            for (Object o : ((List) model)) {
+            for (Object o : list) {
                 if (o != null) {
                     s += o.toString();
                 }
@@ -295,8 +295,8 @@ public class ResultsPanel extends JPanel {
             }
         }
 
-        if (model instanceof List) {
-            for (Object o : (List) model) {
+        if (model instanceof List list) {
+            for (Object o : list) {
                 if (isModelAtPoint(o, p)) {
                     return o;
                 }
@@ -311,20 +311,17 @@ public class ResultsPanel extends JPanel {
     }
     
     private boolean isModelAtPoint(Object model, Point p) {
-        if (model instanceof RotatedRect) {
-            RotatedRect r = (RotatedRect) model;
+        if (model instanceof RotatedRect r) {
             if (Math.abs(p.x - r.center.x) < 5 && Math.abs(p.y - r.center.y) < 5) {
                 return true;
             }
         }
-        else if (model instanceof KeyPoint) {
-            KeyPoint kp = (KeyPoint) model;
+        else if (model instanceof KeyPoint kp) {
             if (Math.abs(p.x - kp.pt.x) < 5 && Math.abs(p.y - kp.pt.y) < 5) {
                 return true;
             }
         }
-        else if (model instanceof Circle) {
-            Circle c = (Circle) model;
+        else if (model instanceof Circle c) {
             if (Math.abs(p.x - c.x) < 5 && Math.abs(p.y - c.y) < 5) {
                 return true;
             }

@@ -515,13 +515,13 @@ public class BottomVisionSettingsConfigurationWizard extends AbstractConfigurati
             pkg = part.getPackage();
             packageSource = "selected through part "+part.getId()+" loaded on "+nozzle.getName();
         }
-        else if (settingsHolder instanceof Part) {
-            part = (Part) settingsHolder;
+        else if (settingsHolder instanceof Part part1) {
+            part = part1;
             pkg = part.getPackage();
             packageSource = "selected through part "+part.getId()+" here";
         }
-        else if (settingsHolder instanceof Package) {
-            pkg = (Package) settingsHolder;
+        else if (settingsHolder instanceof Package package1) {
+            pkg = package1;
             packageSource = "selected here";
         }
         else if (MainFrame.get().getPartsTab().getSelectedPart() != null) {

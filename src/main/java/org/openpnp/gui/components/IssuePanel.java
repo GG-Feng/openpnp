@@ -226,8 +226,7 @@ public class IssuePanel extends JPanel {
             formRow++;
         }
         for (Solutions.Issue.CustomProperty property : issue.getProperties()) {
-            if (property instanceof StringProperty) {
-                StringProperty stringProperty = (StringProperty) property;
+            if (property instanceof StringProperty stringProperty) {
                 JLabel lbl = new JLabel(property.getLabel());
                 lbl.setToolTipText(property.getToolTip());
                 panel.add(lbl, "2, "+(formRow*2)+", right, default");
@@ -327,8 +326,7 @@ public class IssuePanel extends JPanel {
                     panel.add(textField, "4, "+(formRow*2)+", left, default");
                 }
             }
-            else if (property instanceof BooleanProperty) {
-                BooleanProperty booleanProperty = (BooleanProperty) property;
+            else if (property instanceof BooleanProperty booleanProperty) {
                 JLabel lbl = new JLabel(property.getLabel());
                 lbl.setToolTipText(property.getToolTip());
                 panel.add(lbl, "2, "+(formRow*2)+", right, default");
@@ -351,8 +349,7 @@ public class IssuePanel extends JPanel {
                 button.setEnabled(issue.getState() == Solutions.State.Open);
                 panel.add(button, "4, "+(formRow*2)+", left, default");
             }
-            else if (property instanceof IntegerProperty) {
-                IntegerProperty intProperty = (IntegerProperty) property;
+            else if (property instanceof IntegerProperty intProperty) {
                 JLabel lbl = new JLabel(property.getLabel());
                 lbl.setToolTipText(property.getToolTip());
                 panel.add(lbl, "2, "+(formRow*2)+", right, default");
@@ -375,8 +372,7 @@ public class IssuePanel extends JPanel {
                 spinner.setEnabled(issue.getState() == Solutions.State.Open);
                 panel.add(spinner, "4, "+(formRow*2)+", left, default");
             }
-            else if (property instanceof DoubleProperty) {
-                DoubleProperty doubleProperty = (DoubleProperty) property;
+            else if (property instanceof DoubleProperty doubleProperty) {
                 JLabel lbl = new JLabel(property.getLabel());
                 lbl.setToolTipText(property.getToolTip());
                 panel.add(lbl, "2, "+(formRow*2)+", right, default");
@@ -399,8 +395,7 @@ public class IssuePanel extends JPanel {
                 slider.setEnabled(issue.getState() == Solutions.State.Open);
                 panel.add(slider, "4, "+(formRow*2)+", left, default");
             }
-            else if (property instanceof LengthProperty) {
-                LengthProperty lengthProperty = (LengthProperty) property;
+            else if (property instanceof LengthProperty lengthProperty) {
                 JLabel lbl = new JLabel(lengthProperty.getLabel());
                 lbl.setToolTipText(lengthProperty.getToolTip());
                 panel.add(lbl, "2, "+(formRow*2)+", right, default");
@@ -431,8 +426,7 @@ public class IssuePanel extends JPanel {
                 });
                 panel.add(textField, "4, "+(formRow*2)+", left, default");
             }
-            else if (property instanceof ActionProperty) {
-                ActionProperty actionProperty = (ActionProperty) property;
+            else if (property instanceof ActionProperty actionProperty) {
                 JLabel lbl = new JLabel(actionProperty.getLabel());
                 lbl.setToolTipText(actionProperty.getToolTip());
                 panel.add(lbl, "2, "+(formRow*2)+", right, default");

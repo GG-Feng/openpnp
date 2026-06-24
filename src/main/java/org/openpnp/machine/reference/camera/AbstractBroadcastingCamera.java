@@ -103,9 +103,9 @@ public abstract class AbstractBroadcastingCamera extends AbstractSettlingCamera 
                         public void machineTargetedUserAction(Machine machine, HeadMountable hm, boolean jogging) {
                             // Find the nearest camera.
                             Camera nearestCamera = null;
-                            if (hm instanceof Camera) {
+                            if (hm instanceof Camera camera1) {
                                 // That's easy.
-                                nearestCamera = (Camera) hm;
+                                nearestCamera = camera1;
                             }
                             else if (hm != null) {
                                 // This is not a Camera but it may be a camera subject. Get the nearest camera looking at it.   

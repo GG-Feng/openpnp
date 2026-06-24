@@ -303,8 +303,8 @@ public class RapidFeederConfigurationWizard
                      */
                     RapidFeeder feeder = null;
                     for (Feeder f : machine.getFeeders()) {
-                        if (f instanceof RapidFeeder && f.getName().equals(qr.text)) {
-                            feeder = (RapidFeeder) f;
+                        if (f instanceof RapidFeeder rapidFeeder && f.getName().equals(qr.text)) {
+                            feeder = rapidFeeder;
                             break;
                         }
                     }

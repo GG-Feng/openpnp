@@ -302,13 +302,13 @@ public class ReferenceLinearTransformAxis extends AbstractTransformedAxis {
         ReferenceLinearTransformAxis [] linearAxes = new ReferenceLinearTransformAxis [4]; 
         AbstractAxis [] inputAxes = new AbstractAxis [4];  
         for (Axis axis : location.getAxes()) {
-            if (axis instanceof ReferenceLinearTransformAxis) {
+            if (axis instanceof ReferenceLinearTransformAxis transformAxis) {
                 int i = axis.getType().ordinal();
                 if (linearAxes[i] != null) {
                     throw new Exception("Axes "+linearAxes[i].getName()+" and "+axis.getName()
                     +" both have the same type in a linear transformation.");
                 }
-                linearAxes[i] = (ReferenceLinearTransformAxis) axis;
+                linearAxes[i] = transformAxis;
                 consolidateInputAxes(axis, linearAxes[i].inputAxisX, Axis.Type.X, inputAxes);
                 consolidateInputAxes(axis, linearAxes[i].inputAxisY, Axis.Type.Y, inputAxes);
                 consolidateInputAxes(axis, linearAxes[i].inputAxisZ, Axis.Type.Z, inputAxes);

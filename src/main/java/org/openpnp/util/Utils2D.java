@@ -230,8 +230,7 @@ public class Utils2D {
         if (locatable instanceof Placement) {
             placementLocation = locatable.getLocation();
         }
-        else if (locatable instanceof PlacementsHolderLocation) {
-            PlacementsHolderLocation<?> placementsHolderLocation = (PlacementsHolderLocation<?>) locatable;
+        else if (locatable instanceof PlacementsHolderLocation<?> placementsHolderLocation) {
             Placement dummy = new Placement("dummy");
             dummy.removePropertyChangeListener(dummy);
             if (placementsHolderLocation.getGlobalSide() == Side.Bottom) {

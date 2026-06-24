@@ -247,8 +247,8 @@ public class NeoDen4FeederActuatorConfigurationWizard extends AbstractActuatorCo
         NeoDen4Driver driver = null;
 
         for (Driver d : Configuration.get().getMachine().getDrivers()) {
-            if (d instanceof NeoDen4Driver) {
-                driver = (NeoDen4Driver) d;
+            if (d instanceof NeoDen4Driver den4Driver) {
+                driver = den4Driver;
                 break;
             }
         }

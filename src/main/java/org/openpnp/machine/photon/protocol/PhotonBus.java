@@ -31,7 +31,7 @@ public class PhotonBus implements PhotonBusInterface{
 
         Optional<Packet> optionalPacket = Packet.decode(responseString);
 
-        if(! optionalPacket.isPresent()) {
+        if(optionalPacket.isEmpty()) {
             return Optional.empty();
         }
 

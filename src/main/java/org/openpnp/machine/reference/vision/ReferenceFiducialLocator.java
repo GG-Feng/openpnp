@@ -102,8 +102,8 @@ public class ReferenceFiducialLocator extends AbstractPartSettingsHolder impleme
                 if (fiducialVisionSettings == null) {
                     // Recovery mode, take any setting.
                     for (AbstractVisionSettings settings : configuration.getVisionSettings()) {
-                        if (settings instanceof FiducialVisionSettings) {
-                            fiducialVisionSettings = (FiducialVisionSettings) settings;
+                        if (settings instanceof FiducialVisionSettings visionSettings) {
+                            fiducialVisionSettings = visionSettings;
                             break;
                         }
                     }
@@ -508,11 +508,11 @@ public class ReferenceFiducialLocator extends AbstractPartSettingsHolder impleme
         pipeline.resetReusedPipeline();
         org.openpnp.model.Package pkg = null;
         Footprint footprint = null;
-        if (partSettingsHolder instanceof Part) {
-            pkg = ((Part) partSettingsHolder).getPackage();
+        if (partSettingsHolder instanceof Part part) {
+            pkg = part.getPackage();
         }
-        else if (partSettingsHolder instanceof org.openpnp.model.Package) {
-            pkg = (org.openpnp.model.Package) partSettingsHolder;
+        else if (partSettingsHolder instanceof org.openpnp.model.Package package1) {
+            pkg = package1;
         }
         if (pkg == null) {
             // If we're editing non-specific vision settings, i.e. when we are not on the Parts or Packages tab,
@@ -682,8 +682,8 @@ public class ReferenceFiducialLocator extends AbstractPartSettingsHolder impleme
     private static IdentifiableList<Placement> getFiducials(PlacementsHolderLocation<?> placementsHolderLocation) {
         PlacementsHolder<?> placementsHolder = placementsHolderLocation.getPlacementsHolder();
         IdentifiableList<Placement> placements = new IdentifiableList<>(placementsHolder.getPlacements());
-        if (placementsHolder instanceof Panel) {
-            placements.addAll(((Panel) placementsHolder).getPseudoPlacements());
+        if (placementsHolder instanceof Panel panel) {
+            placements.addAll(panel.getPseudoPlacements());
         }
         IdentifiableList<Placement> fiducials = new IdentifiableList<>();
         for (Placement placement : placements) {
@@ -765,8 +765,8 @@ public class ReferenceFiducialLocator extends AbstractPartSettingsHolder impleme
 
     @Override
     public PartSettingsHolder getParentHolder(PartSettingsHolder partSettingsHolder) {
-        if (partSettingsHolder instanceof Part) {
-            return ((Part) partSettingsHolder).getPackage();
+        if (partSettingsHolder instanceof Part part) {
+            return part.getPackage();
         }
         else if (partSettingsHolder instanceof org.openpnp.model.Package) {
             return this;

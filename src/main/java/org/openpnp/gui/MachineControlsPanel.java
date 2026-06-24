@@ -118,11 +118,11 @@ public class MachineControlsPanel extends JPanel {
     }
 
     public Nozzle getSelectedNozzle() {
-        if (selectedTool instanceof Nozzle) {
-            return (Nozzle) selectedTool;
+        if (selectedTool instanceof Nozzle nozzle) {
+            return nozzle;
         }
-        if (lastSelectedNonCamera instanceof Nozzle) {
-            return (Nozzle) lastSelectedNonCamera;
+        if (lastSelectedNonCamera instanceof Nozzle nozzle1) {
+            return nozzle1;
         }
         try {
             return configuration.getMachine().getDefaultHead().getDefaultNozzle();
@@ -229,9 +229,9 @@ public class MachineControlsPanel extends JPanel {
                 String subject = hm.getClass().getSimpleName()+" "+hm.getName();
                 // Consider the safe distance.
                 Length safeDistance = new Length(1.0, LengthUnit.Millimeters);
-                if (hm instanceof Nozzle) { 
-                    NozzleTip nozzleTip = ((Nozzle) hm).getNozzleTip();
-                    Part part = ((Nozzle) hm).getPart();
+                if (hm instanceof Nozzle nozzle) { 
+                    NozzleTip nozzleTip = nozzle.getNozzleTip();
+                    Part part = nozzle.getPart();
                     if(nozzleTip != null) {
                         if (part != null 
                                 && nozzleTip.getMaxPartDiameter().compareTo(nozzleTip.getDiameterLow()) > 0) {

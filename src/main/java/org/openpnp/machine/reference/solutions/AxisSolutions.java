@@ -114,8 +114,7 @@ public class AxisSolutions implements Solutions.Subject {
                     && !(axis.getLetter().equals("E") && axis.getDriver().isSupportingPreMove())) {
                 ArrayList<String> duplicates = new ArrayList<>();
                 for (Axis otherAxis : machine.getAxes()) {
-                    if (otherAxis instanceof AbstractControllerAxis) {
-                        AbstractControllerAxis otherControllerAxis = (AbstractControllerAxis) otherAxis;
+                    if (otherAxis instanceof AbstractControllerAxis otherControllerAxis) {
                         if (otherControllerAxis.getDriver() == axis.getDriver()
                                 && otherControllerAxis.getLetter().equals(axis.getLetter())) {
                             duplicates.add(otherControllerAxis.getName());
@@ -229,8 +228,7 @@ public class AxisSolutions implements Solutions.Subject {
                     if (!isUnlimitedArticulation) {
                         // Checking that ReferenceBottomVision has pre-rotate enabled. 
                         for (PartAlignment partAlignment : machine.getPartAlignments()) {
-                            if (partAlignment instanceof ReferenceBottomVision) {
-                                ReferenceBottomVision referenceBottomVision = (ReferenceBottomVision) partAlignment;
+                            if (partAlignment instanceof ReferenceBottomVision referenceBottomVision) {
                                 if (!referenceBottomVision.isPreRotate()) {
                                     solutions.add(new Solutions.Issue(
                                             referenceBottomVision, 
@@ -250,10 +248,10 @@ public class AxisSolutions implements Solutions.Subject {
                                 List<BottomVisionSettings> visionSettings = new ArrayList<>();
                                 List<String> items = new ArrayList<>();
                                 for (AbstractVisionSettings settings : Configuration.get().getVisionSettings()) {
-                                    if (settings instanceof BottomVisionSettings
-                                            && ((BottomVisionSettings) settings).getPreRotateUsage() == PreRotateUsage.AlwaysOff) {
+                                    if (settings instanceof BottomVisionSettings bottomVisionSettings
+                                            && bottomVisionSettings.getPreRotateUsage() == PreRotateUsage.AlwaysOff) {
                                         items.add(settings.getName());
-                                        visionSettings.add((BottomVisionSettings) settings);
+                                        visionSettings.add(bottomVisionSettings);
                                     }
                                 }
                                 items.sort(null);
@@ -436,8 +434,7 @@ public class AxisSolutions implements Solutions.Subject {
                             for (String axisLetter : getValidAxisLetters()) {
                                 boolean taken = false;
                                 for (Axis otherAxis : machine.getAxes()) {
-                                    if (otherAxis != axis && otherAxis instanceof AbstractControllerAxis) {
-                                        AbstractControllerAxis otherControllerAxis = (AbstractControllerAxis) otherAxis;
+                                    if (otherAxis != axis && otherAxis instanceof AbstractControllerAxis otherControllerAxis) {
                                         if (otherControllerAxis.getDriver() == axis.getDriver()
                                                 && otherControllerAxis.getLetter().equals(axisLetter)) {
                                             taken = true;

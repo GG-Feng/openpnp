@@ -53,11 +53,11 @@ public class ActuatorsComboBoxModel extends DefaultComboBoxModel implements Prop
         }
     }
     public ActuatorsComboBoxModel(Object actuatorsBase) {
-        if (actuatorsBase instanceof Head) {
-            this.actuatorsHead = (Head)actuatorsBase;
+        if (actuatorsBase instanceof Head head) {
+            this.actuatorsHead = head;
         }
-        else if (actuatorsBase instanceof Machine) {
-            this.actuatorsMachine = (Machine)actuatorsBase;
+        else if (actuatorsBase instanceof Machine machine) {
+            this.actuatorsMachine = machine;
         }
         init();
     }

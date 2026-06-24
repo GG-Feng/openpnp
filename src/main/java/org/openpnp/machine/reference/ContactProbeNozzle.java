@@ -667,13 +667,13 @@ public class ContactProbeNozzle extends ReferenceNozzle {
         firePropertyChange("calibrationOffsetZ", oldValue, calibrationOffsetZ);
         if (calibrationOffsetZ != oldValue) {
             NozzleTip nt = getCalibrationNozzleTip();
-            if (nt instanceof ReferenceNozzleTip) {
+            if (nt instanceof ReferenceNozzleTip tip) {
                 // Pseudo setter also fires in the name of the nozzle tip.
-                ((ReferenceNozzleTip) nt).setCalibrationOffsetZ(calibrationOffsetZ);
+                tip.setCalibrationOffsetZ(calibrationOffsetZ);
             }
             Machine machine = Configuration.get().getMachine();
-            if (machine instanceof ReferenceMachine) {
-                ((ReferenceMachine)machine).fireMachineHeadActivity(getHead());
+            if (machine instanceof ReferenceMachine referenceMachine) {
+                referenceMachine.fireMachineHeadActivity(getHead());
             }
         }
     }
@@ -738,14 +738,14 @@ public class ContactProbeNozzle extends ReferenceNozzle {
         probeNozzle.calibrateZ(templateNozzleTip);
         for (NozzleTip nt : Configuration.get().getMachine().getNozzleTips()) {
             if (nt != templateNozzleTip 
-                    && nt instanceof ReferenceNozzleTip) {
-                Location touchLocation = ((ReferenceNozzleTip) nt).getTouchLocation();
+                    && nt instanceof ReferenceNozzleTip tip) {
+                Location touchLocation = tip.getTouchLocation();
                 if (touchLocation.getLinearDistanceTo(Location.origin) != 0
-                        && !((ReferenceNozzleTip) nt).isUnloadedNozzleTipStandin()) {
+                        && !tip.isUnloadedNozzleTipStandin()) {
                     Location probedLocation = probeNozzle.contactProbeCycle(touchLocation);
 
                     Logger.info("Nozzle tip "+nt.getName()+" touch location Z set to "+probedLocation.getLengthZ()+" (previously "+touchLocation.getLengthZ()+")");
-                    ((ReferenceNozzleTip) nt).setTouchLocation(probedLocation);
+                    tip.setTouchLocation(probedLocation);
                 }
             }
         }
@@ -790,9 +790,9 @@ public class ContactProbeNozzle extends ReferenceNozzle {
         Machine machine = Configuration.get().getMachine();
         for (Head head : machine.getHeads()) {
             for (Nozzle nozzle : head.getNozzles()) {
-                if (nozzle instanceof ContactProbeNozzle) {
-                    if (((ContactProbeNozzle) nozzle).getContactProbeMethod() != ContactProbeMethod.None) {
-                        return (ContactProbeNozzle) nozzle;
+                if (nozzle instanceof ContactProbeNozzle probeNozzle) {
+                    if (probeNozzle.getContactProbeMethod() != ContactProbeMethod.None) {
+                        return probeNozzle;
                     }
                 }
             }
@@ -856,8 +856,8 @@ public class ContactProbeNozzle extends ReferenceNozzle {
                                 }
                             });
                         }
-                        if (driver instanceof GcodeAsyncDriver) {
-                            if (!((GcodeAsyncDriver) driver).isReportedLocationConfirmation()) { 
+                        if (driver instanceof GcodeAsyncDriver asyncDriver) {
+                            if (!asyncDriver.isReportedLocationConfirmation()) { 
                                 solutions.add(new Solutions.Issue(
                                         this, 
                                         "Z driver "+driver.getName()+" must use Location Confirmation for the probe actuator to work.", 
@@ -867,7 +867,7 @@ public class ContactProbeNozzle extends ReferenceNozzle {
 
                                     @Override
                                     public void setState(Solutions.State state) throws Exception {
-                                        ((GcodeAsyncDriver) driver).setReportedLocationConfirmation((state == Solutions.State.Solved));
+                                        asyncDriver.setReportedLocationConfirmation((state == Solutions.State.Solved));
                                         super.setState(state);
                                     }
                                 });
@@ -981,7 +981,7 @@ public class ContactProbeNozzle extends ReferenceNozzle {
         }
         else {
             // Conservative settings. 
-            if (nozzle instanceof ContactProbeNozzle) {
+            if (nozzle instanceof ContactProbeNozzle probeNozzle) {
                 solutions.add(new Solutions.Issue(
                         nozzle, 
                         "Converting the ContactProbeNozzle back to a plain ReferenceNozzle may simplify the machine setup.", 
@@ -1005,7 +1005,7 @@ public class ContactProbeNozzle extends ReferenceNozzle {
                     @Override
                     public void setState(Solutions.State state) throws Exception {
                         if (state == Solutions.State.Solved) {
-                            ReferenceNozzle referenceNozzle = convertToReferenceNozzle((ContactProbeNozzle) nozzle);
+                            ReferenceNozzle referenceNozzle = convertToReferenceNozzle(probeNozzle);
                             replaceNozzle(referenceNozzle);
                         }
                         else if (getState() == Solutions.State.Solved) {

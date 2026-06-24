@@ -52,7 +52,7 @@ public class AxesPropertySheetHolder extends SimplePropertySheetHolder {
                 return;
             }
             try {
-                Axis axis = axisClass.newInstance();
+                Axis axis = axisClass.getDeclaredConstructor().newInstance();
 
                 if (axis.getType() == null) {
                     axis.setType(Axis.Type.X);

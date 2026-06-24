@@ -52,7 +52,7 @@ public class ActuatorsPropertySheetHolder extends SimplePropertySheetHolder {
                 return;
             }
             try {
-                Actuator actuator = cls.newInstance();
+                Actuator actuator = cls.getDeclaredConstructor().newInstance();
 
                 if (head != null) {
                     head.addActuator(actuator);

@@ -107,8 +107,7 @@ public class EagleLoader {
                 System.out.println(String.format("<footprint units=\"Millimeters\">"));
                 for (Object o : pkg
                         .getPolygonOrWireOrTextOrDimensionOrCircleOrRectangleOrFrameOrHoleOrPadOrSmd()) {
-                    if (o instanceof Smd) {
-                        Smd smd = (Smd) o;
+                    if (o instanceof Smd smd) {
                         System.out.println(
                                 String.format("<pad x=\"%s\" y=\"%s\" width=\"%s\" height=\"%s\"/>",
                                         smd.getX(), smd.getY(), smd.getDx(), smd.getDy()));

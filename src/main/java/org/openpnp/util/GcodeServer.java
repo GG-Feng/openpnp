@@ -510,8 +510,7 @@ public class GcodeServer extends Thread {
                 AxesLocation axesGiven = AxesLocation.zero;
                 Map<Axis, String> letterMap = new HashMap<>();
                 for (Axis axis : machine.getAxes()) {
-                    if (axis instanceof ControllerAxis) {
-                        ControllerAxis controllerAxis = (ControllerAxis) axis;
+                    if (axis instanceof ControllerAxis controllerAxis) {
                         if (controllerAxis.getDriver() == getDriver()) {
                             String letter = controllerAxis.getLetter(); 
                             if (letter.isEmpty() || letter.length() > 1) {
@@ -565,10 +564,10 @@ public class GcodeServer extends Thread {
                         reportedLocation = motion.getMomentaryLocation(now - motion.getPlannedTime0());
                     }
                     for (Axis axis : machine.getAxes()) {
-                        if (axis instanceof ControllerAxis) {
-                            if (((ControllerAxis) axis).getDriver() == getDriver()) {
+                        if (axis instanceof ControllerAxis controllerAxis1) {
+                            if (controllerAxis1.getDriver() == getDriver()) {
                                 response.append(' ');
-                                response.append(letterMap.get((ControllerAxis) axis));
+                                response.append(letterMap.get(controllerAxis1));
                                 response.append(':');
                                 response.append(String.format(Locale.US, "%.4f", reportedLocation.getCoordinate(axis, lengthUnit)));
                             }
@@ -686,8 +685,8 @@ public class GcodeServer extends Thread {
                         // Handle like a move. 
                         // But restore the simulated homing error.
                         Location homingError;
-                        if (machine instanceof SimulationModeMachine) {
-                            homingError = ((SimulationModeMachine) machine).getHomingError();
+                        if (machine instanceof SimulationModeMachine modeMachine) {
+                            homingError = modeMachine.getHomingError();
                         }
                         else {
                             homingError = new Location(AxesLocation.getUnits());

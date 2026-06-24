@@ -556,8 +556,8 @@ public abstract class AbstractCamera extends AbstractHeadMountable implements Ca
         // Anti-glare: switch off opposite looking cameras.
         for (Camera camera : Configuration.get().getMachine().getAllCameras()) {
             if (camera != this
-                    && (camera instanceof AbstractCamera)
-                    && ((AbstractCamera) camera).isAntiGlareLightOff() 
+                    && (camera instanceof AbstractCamera abstractCamera)
+                    && abstractCamera.isAntiGlareLightOff() 
                     && camera.getLooking() != this.getLooking()) {
                 Actuator lightActuator = camera.getLightActuator();
                 if (lightActuator != null 

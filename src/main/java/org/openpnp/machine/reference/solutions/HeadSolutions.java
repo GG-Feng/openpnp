@@ -199,8 +199,8 @@ public class HeadSolutions implements Solutions.Subject {
                     for (HeadMountable hm : head.getHeadMountables()) {
                         addInconsistentAxisIssue(solutions, camera, hm, Axis.Type.X);
                         addInconsistentAxisIssue(solutions, camera, hm, Axis.Type.Y);
-                        if (hm instanceof Nozzle) {
-                            perNozzleSolutions(solutions, (Nozzle) hm);
+                        if (hm instanceof Nozzle nozzle) {
+                            perNozzleSolutions(solutions, nozzle);
                         }
                     }
                 }
@@ -397,27 +397,26 @@ public class HeadSolutions implements Solutions.Subject {
         LinkedHashSet<Actuator> valveActuators = new LinkedHashSet<>();
         LinkedHashSet<Actuator> senseActuators = new LinkedHashSet<>();
         for (Nozzle nozzle : head.getNozzles()) {
-            if (nozzle instanceof AbstractNozzle) { 
+            if (nozzle instanceof AbstractNozzle abstractNozzle) { 
                 Axis axisZ = nozzle.getAxisZ();
                 Axis axisC = nozzle.getAxisRotation();
                 // Collect nozzle.
-                nozzles.add((AbstractNozzle) nozzle);
+                nozzles.add(abstractNozzle);
                 // Collect the underlying raw axes. 
                 axesZ.add((AbstractAxis) getRawAxis(head.getMachine(), axisZ));
                 axesC.add((AbstractAxis) getRawAxis(head.getMachine(), axisC));
                 // Collect the transformed axes.
-                if (axisZ instanceof ReferenceMappedAxis) {
-                    axesNegated.add((ReferenceMappedAxis) axisZ);
+                if (axisZ instanceof ReferenceMappedAxis axis) {
+                    axesNegated.add(axis);
                 }
-                if (axisZ instanceof ReferenceCamCounterClockwiseAxis) {
-                    axesCam1.add((ReferenceCamCounterClockwiseAxis) axisZ);
+                if (axisZ instanceof ReferenceCamCounterClockwiseAxis axis1) {
+                    axesCam1.add(axis1);
                 }
-                if (axisZ instanceof ReferenceCamClockwiseAxis) {
-                    axesCam2.add((ReferenceCamClockwiseAxis) axisZ);
+                if (axisZ instanceof ReferenceCamClockwiseAxis axis2) {
+                    axesCam2.add(axis2);
                 }
             }
-            if (nozzle instanceof ReferenceNozzle) {
-                ReferenceNozzle refNozzle = (ReferenceNozzle) nozzle;
+            if (nozzle instanceof ReferenceNozzle refNozzle) {
                 senseActuators.add(refNozzle.getVacuumSenseActuator());
                 // Sensing and valve actuator were sometimes shared, but we want to regenerate these as separate Actuators,
                 // so only add the valve actuator, if not shared.
@@ -507,8 +506,7 @@ public class HeadSolutions implements Solutions.Subject {
     public void assignVacuumActuators(AbstractNozzle n, 
             LinkedHashSet<Actuator> valveActuators, LinkedHashSet<Actuator> senseActuators,
             String suffix) throws Exception {
-        if (n instanceof ReferenceNozzle) {
-            ReferenceNozzle nozzle = (ReferenceNozzle) n;
+        if (n instanceof ReferenceNozzle nozzle) {
             nozzle.setVacuumActuator(reuseOrCreateActuator(valveActuators, "VAC"+suffix));
             nozzle.setVacuumSenseActuator(reuseOrCreateActuator(senseActuators, "VACS"+suffix));
             Actuator vacuumSenseActuator = nozzle.getVacuumSenseActuator();
@@ -526,9 +524,9 @@ public class HeadSolutions implements Solutions.Subject {
     }
 
     public static CoordinateAxis getRawAxis(Machine machine, Axis axis) { 
-        if (axis instanceof AbstractAxis) {
+        if (axis instanceof AbstractAxis abstractAxis) {
             try {
-                return ((AbstractAxis) axis).getCoordinateAxes(machine).getAxis(axis.getType());
+                return abstractAxis.getCoordinateAxes(machine).getAxis(axis.getType());
             }
             catch (Exception e) {
             }
@@ -564,7 +562,7 @@ public class HeadSolutions implements Solutions.Subject {
             break;
         }
         if (axis == null) {
-            axis = cls.newInstance();
+            axis = cls.getDeclaredConstructor().newInstance();
             axis.setType(type);
             ReferenceMachine machine = head.getMachine();
             int pos = machine.getAxes().size();
@@ -573,19 +571,19 @@ public class HeadSolutions implements Solutions.Subject {
                 head.getMachine().permutateAxis(axis, -1);
                 pos--;
             }
-            if (axis instanceof AbstractControllerAxis  
+            if (axis instanceof AbstractControllerAxis controllerAxis  
                     && camera.getAxisX() instanceof AbstractControllerAxis) {
                 // Inherit the driver.
-                ((AbstractControllerAxis) axis).setDriver(((AbstractControllerAxis) camera.getAxisX()).getDriver());
+                controllerAxis.setDriver(((AbstractControllerAxis) camera.getAxisX()).getDriver());
             }
-            if (axis instanceof ReferenceControllerAxis) {
+            if (axis instanceof ReferenceControllerAxis controllerAxis1) {
                 if (type == Type.Rotation) {
-                    ((ReferenceControllerAxis) axis).setLimitRotation(true);
-                    ((ReferenceControllerAxis) axis).setSoftLimitLow(new Length(-180, AxesLocation.getUnits()));
-                    ((ReferenceControllerAxis) axis).setSoftLimitHigh(new Length(+180, AxesLocation.getUnits()));
-                    ((ReferenceControllerAxis) axis).setFeedratePerSecond(new Length(200000.0/60, AxesLocation.getUnits()));
-                    ((ReferenceControllerAxis) axis).setAccelerationPerSecond2(new Length(2*200000.0/60, AxesLocation.getUnits()));
-                    ((ReferenceControllerAxis) axis).setJerkPerSecond3(new Length(0, AxesLocation.getUnits()));
+                    controllerAxis1.setLimitRotation(true);
+                    controllerAxis1.setSoftLimitLow(new Length(-180, AxesLocation.getUnits()));
+                    controllerAxis1.setSoftLimitHigh(new Length(+180, AxesLocation.getUnits()));
+                    controllerAxis1.setFeedratePerSecond(new Length(200000.0/60, AxesLocation.getUnits()));
+                    controllerAxis1.setAccelerationPerSecond2(new Length(2*200000.0/60, AxesLocation.getUnits()));
+                    controllerAxis1.setJerkPerSecond3(new Length(0, AxesLocation.getUnits()));
                 }
             }
         }
